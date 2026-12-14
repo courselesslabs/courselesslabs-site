@@ -14,7 +14,7 @@
 const INSTAGRAM_URL = "https://www.instagram.com/courselesslabs/";
 
 /* ============================================================
-   PRODUCTS  — one object per card. To add a new game or app,
+   PRODUCTS  — one object per card. To add a new simulator or app,
    copy an object below, edit it, and put it where you want it in
    the list. No other code changes needed.
      status:  "live" (lime badge) | "soon" (grey badge, dashed card)
@@ -26,7 +26,7 @@ const PRODUCTS = [
     name: "Curb Appeal",
     status: "live",
     badge: "In development",
-    pitch: "A property-investing game with a pseudo-realistic look. Fix up houses, run the numbers, buy and rent, all at your own pace.",
+    pitch: "A real-estate investing simulator with a pseudo-realistic look. Fix up houses, run the numbers, buy and rent, all at your own pace.",
     art: "house",
     cta: { label: "Explore Curb Appeal", href: "curb-appeal/" }
   },
@@ -34,7 +34,7 @@ const PRODUCTS = [
     name: "More coming",
     status: "soon",
     badge: "Coming later",
-    pitch: "More games and apps that turn real-world money skills into something you actually want to play.",
+    pitch: "More simulators and apps that let you practice real-world decisions before you risk the real thing.",
     art: "soon",
     cta: { label: "Follow for updates", href: INSTAGRAM_URL }
   },

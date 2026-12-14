@@ -16,7 +16,7 @@ var LINKS = [
   // Un-hide X and YouTube once the accounts exist (set the real URL, then hidden: false).
   { title: "X", sub: "@courselesslabs", href: "https://x.com/courselesslabs", icon: "x", external: true, hidden: true },
   { title: "YouTube", sub: "@courselesslabs", href: "https://www.youtube.com/@courselesslabs", icon: "youtube", external: true, hidden: true },
-  { title: "More coming soon", sub: "New games and apps are in the lab", icon: "plus", muted: true }
+  { title: "More coming soon", sub: "New simulators and apps are in the lab", icon: "plus", muted: true }
 ];
 
 var ICONS = {
