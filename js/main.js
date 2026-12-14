@@ -19,6 +19,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/courselesslabs/";
    the list. No other code changes needed.
      status:  "live" (accent badge) | "soon" (grey badge, dashed card)
      art:     "house" | "soon"   (the little illustration; add more in ART)
+     img:     optional { path, alt, label } — path without extension; needs path.webp, path.jpg, path-640.webp and path-640.jpg in /images (replaces art)
      cta:     { label, href }  — an https:// href opens in a new tab; "#id" scrolls on this page
    ============================================================ */
 const PRODUCTS = [
@@ -28,6 +29,7 @@ const PRODUCTS = [
     badge: "In development",
     pitch: "A real-estate investing simulator with a pseudo-realistic look. Fix up houses, run the numbers, buy and rent, all at your own pace.",
     art: "house",
+    img: { path: "images/curb-appeal-thumb", alt: "Concept art: a person holding a tablet on a golden-hour suburban street, looking at a run-down house among well-kept neighbors.", label: "Concept art" },
     cta: { label: "Explore Curb Appeal", href: "curb-appeal/" }
   },
   {
@@ -55,6 +57,13 @@ const ART = {
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
+function cardImg(i){
+  var sizes = "(min-width:900px) 360px, (min-width:640px) 50vw, 100vw";
+  return '<picture><source type="image/webp" srcset="' + esc(i.path) + '-640.webp 640w, ' + esc(i.path) + '.webp 1280w" sizes="' + sizes + '">' +
+    '<img src="' + esc(i.path) + '.jpg" srcset="' + esc(i.path) + '-640.jpg 640w, ' + esc(i.path) + '.jpg 1280w" sizes="' + sizes + '" width="1280" height="720" alt="' + esc(i.alt) + '" loading="lazy" decoding="async"></picture>' +
+    (i.label ? '<span class="concept-tag">' + esc(i.label) + '</span>' : "");
+}
+
 function renderProducts(){
   var grid = document.getElementById("product-grid");
   if(!grid) return;
@@ -63,7 +72,7 @@ function renderProducts(){
     var h = p.cta.href;
     var scroll = h.charAt(0) === "#" ? ' data-scroll="' + esc(h.slice(1)) + '"' : (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : "");
     return '<article class="card' + (soon ? " soon" : "") + '">' +
-      '<div class="card-art">' + (ART[p.art] || ART.soon) + '</div>' +
+      '<div class="card-art">' + (p.img ? cardImg(p.img) : (ART[p.art] || ART.soon)) + '</div>' +
       '<div class="card-body">' +
         '<span class="badge ' + (soon ? "badge-soon" : "badge-live") + '">' + esc(p.badge) + '</span>' +
         '<h3>' + esc(p.name) + '</h3>' +

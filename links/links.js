@@ -5,12 +5,13 @@
      title, sub    — button text and its one-line subtitle
      href          — "../curb-appeal/" style paths for pages on this site, or a full https:// URL
      icon          — one of the keys in ICONS below
+     thumb         — optional image URL shown instead of the icon (add thumbAlt for its alt text)
      external      — true opens in a new tab
      hidden        — true keeps the entry off the page until you flip it to false
      muted         — true shows a dimmed, non-clickable card (no href needed)
 */
 var LINKS = [
-  { title: "Curb Appeal", sub: "In development — follow the build", href: "../curb-appeal/", icon: "house" },
+  { title: "Curb Appeal", sub: "In development — follow the build", href: "../curb-appeal/", icon: "house", thumb: "../images/curb-appeal-thumb-640.jpg", thumbAlt: "Concept art for Curb Appeal" },
   { title: "Our website", sub: "courselesslabs.com", href: "../", icon: "globe" },
   { title: "Instagram", sub: "@courselesslabs", href: "https://www.instagram.com/courselesslabs/", icon: "instagram", external: true },
   // Un-hide X and YouTube once the accounts exist (set the real URL, then hidden: false).
@@ -34,7 +35,7 @@ function render(){
   var list = document.getElementById("links-list");
   if(!list) return;
   list.innerHTML = LINKS.filter(function(l){ return !l.hidden; }).map(function(l){
-    var inner = '<span class="link-icon">' + (ICONS[l.icon] || "") + '</span>' +
+    var inner = (l.thumb ? '<span class="link-thumb"><img src="' + esc(l.thumb) + '" alt="' + esc(l.thumbAlt || "") + '" width="64" height="64" loading="lazy"></span>' : '<span class="link-icon">' + (ICONS[l.icon] || "") + '</span>') +
       '<span class="link-text"><strong>' + esc(l.title) + '</strong><span>' + esc(l.sub) + '</span></span>' +
       (l.muted ? "" : '<span class="link-arrow" aria-hidden="true">→</span>');
     if(l.muted || !l.href) return '<div class="link-btn is-muted">' + inner + '</div>';
