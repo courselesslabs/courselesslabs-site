@@ -1,5 +1,5 @@
 /* /links page — mobile-first, builds on ../css/style.css */
-.links-page{background:var(--lime);min-height:100vh}
+.links-page{background:var(--accent);min-height:100vh}
 .links-wrap{max-width:520px;margin:0 auto;padding:44px 20px 32px;display:flex;flex-direction:column;min-height:100vh}
 .links-head{text-align:center;margin-bottom:30px}
 .links-mark{width:96px;height:96px;margin:0 auto 18px;border-radius:24px}
@@ -7,17 +7,19 @@
 .links-tag{font-family:Unbounded,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin-top:10px}
 .links-list{display:flex;flex-direction:column;gap:14px;flex:1}
 .link-btn{display:flex;align-items:center;gap:14px;width:100%;background:var(--ink);color:#fff;text-decoration:none;border:2px solid var(--ink);border-radius:20px;padding:14px 16px;transition:transform .15s,box-shadow .15s}
-a.link-btn:hover,a.link-btn:focus-visible{transform:translateY(-2px);box-shadow:0 6px 0 rgba(10,10,10,.25)}
-.link-icon{flex:none;width:46px;height:46px;border-radius:13px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center}
+a.link-btn:hover,a.link-btn:focus-visible{transform:translateY(-2px);box-shadow:0 6px 0 rgba(11,11,11,.25)}
+.link-icon{flex:none;width:46px;height:46px;border-radius:13px;background:var(--accent);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .link-icon svg{width:26px;height:26px}
 .link-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .link-text strong{font-family:Unbounded,sans-serif;font-weight:800;font-size:1rem;line-height:1.2}
 .link-text span{font-size:.88rem;color:#c9c9c9;line-height:1.35}
-.link-arrow{flex:none;color:var(--lime);font-weight:800;font-size:1.2rem}
-.link-btn.is-muted{background:transparent;border:2px dashed rgba(10,10,10,.45);color:var(--ink)}
-.link-btn.is-muted .link-icon{background:rgba(10,10,10,.12);color:var(--ink)}
-.link-btn.is-muted .link-text span{color:rgba(10,10,10,.65)}
+.link-arrow{flex:none;color:var(--accent);font-weight:800;font-size:1.2rem}
+.link-btn.is-muted{background:transparent;border:2px dashed rgba(11,11,11,.6);color:var(--ink)}
+.link-btn.is-muted .link-icon{background:rgba(11,11,11,.12);color:var(--ink)}
+.link-btn.is-muted .link-text span{color:rgba(11,11,11,.82)}
 .links-list noscript{display:contents}
 .links-foot{text-align:center;margin-top:36px;font-size:.85rem}
 .links-foot a{font-weight:600;border-bottom:2px solid var(--ink);text-decoration:none}
 @media(min-width:900px){.links-wrap{padding-top:72px}}
+
+.link-btn:focus-visible{outline:3px solid var(--ink);outline-offset:4px}

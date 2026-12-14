@@ -17,7 +17,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/courselesslabs/";
    PRODUCTS  — one object per card. To add a new simulator or app,
    copy an object below, edit it, and put it where you want it in
    the list. No other code changes needed.
-     status:  "live" (lime badge) | "soon" (grey badge, dashed card)
+     status:  "live" (accent badge) | "soon" (grey badge, dashed card)
      art:     "house" | "soon"   (the little illustration; add more in ART)
      cta:     { label, href }  — an https:// href opens in a new tab; "#id" scrolls on this page
    ============================================================ */
@@ -49,8 +49,8 @@ const PRODUCTS = [
 ];
 
 const ART = {
-  house: '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="200" fill="#141414"/><rect y="160" width="320" height="40" fill="#1e1e1e"/><rect y="154" width="320" height="8" fill="#A6FF00"/><path d="M60 154V90l70-50 70 50v64z" fill="#A6FF00"/><path d="M48 94l82-60 82 60" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="112" y="108" width="36" height="46" rx="3" fill="#0A0A0A"/><rect x="164" y="102" width="26" height="26" rx="2" fill="#0A0A0A"/><rect x="226" y="110" width="10" height="50" fill="#3a3a3a"/><circle cx="231" cy="98" r="26" fill="#6fae00"/><circle cx="256" cy="112" r="16" fill="#8fd100"/></svg>',
-  soon: '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="200" fill="#141414"/><g fill="none" stroke="#3a3a3a" stroke-width="3" stroke-dasharray="8 8"><rect x="96" y="40" width="128" height="120" rx="16"/></g><text x="160" y="118" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="56" fill="#A6FF00">?</text></svg>'
+  house: '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="200" fill="#141414"/><rect y="160" width="320" height="40" fill="#1e1e1e"/><rect y="154" width="320" height="8" fill="#FF5A1F"/><path d="M60 154V90l70-50 70 50v64z" fill="#FF5A1F"/><path d="M48 94l82-60 82 60" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="112" y="108" width="36" height="46" rx="3" fill="#0B0B0B"/><rect x="164" y="102" width="26" height="26" rx="2" fill="#0B0B0B"/><rect x="226" y="110" width="10" height="50" fill="#3a3a3a"/><circle cx="231" cy="98" r="26" fill="#B43A0F"/><circle cx="256" cy="112" r="16" fill="#D9480F"/></svg>',
+  soon: '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="200" fill="#141414"/><g fill="none" stroke="#3a3a3a" stroke-width="3" stroke-dasharray="8 8"><rect x="96" y="40" width="128" height="120" rx="16"/></g><text x="160" y="118" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="56" fill="#FF5A1F">?</text></svg>'
 };
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -68,7 +68,7 @@ function renderProducts(){
         '<span class="badge ' + (soon ? "badge-soon" : "badge-live") + '">' + esc(p.badge) + '</span>' +
         '<h3>' + esc(p.name) + '</h3>' +
         '<p>' + esc(p.pitch) + '</p>' +
-        '<a class="btn btn-sm ' + (soon ? "btn-lime btn-ghost" : "btn-lime") + '" href="' + esc(p.cta.href) + '"' + scroll + '>' + esc(p.cta.label) + '</a>' +
+        '<a class="btn btn-sm ' + (soon ? "btn-accent btn-ghost" : "btn-accent") + '" href="' + esc(p.cta.href) + '"' + scroll + '>' + esc(p.cta.label) + '</a>' +
       '</div></article>';
   }).join("");
 }
