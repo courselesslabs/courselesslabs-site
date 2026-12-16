@@ -140,7 +140,14 @@ var L = {
     paystd: { t: "payment standard", d: "The amount a housing authority uses to work out its share of the rent. It’s usually set between 90% and 110% of the FMR." },
     rentreason: { t: "rent reasonableness", d: "The housing authority’s check that your rent is in line with similar unassisted units nearby." },
     inspection: { t: "inspection", d: "The housing authority’s check that the unit meets health and safety standards before and during the lease." },
-    tenantshare: { t: "tenant share", d: "The part of the rent the tenant pays, usually around 30% of their adjusted income, with the housing authority paying the rest." }
+    tenantshare: { t: "tenant share", d: "The part of the rent the tenant pays, usually around 30% of their adjusted income, with the housing authority paying the rest." },
+    mls: { t: "MLS", d: "Multiple listing service. A database agents use to share homes for sale in an area." },
+    probate: { t: "probate", d: "The court process for settling a person’s estate after they die, including who inherits property." },
+    llc: { t: "LLC", d: "Limited liability company. A business entity formed under state law that can own property separately from its owners." },
+    dueonsale: { t: "due-on-sale clause", d: "A mortgage term that lets the lender demand full repayment if the property is sold or transferred." },
+    taxlien: { t: "tax lien", d: "A legal claim on a property for unpaid property taxes. In some states the claim is sold to investors as a certificate." },
+    taxdeed: { t: "tax deed", d: "A deed issued after a property is sold for unpaid taxes. It may not give clean or insurable title." },
+    redemption: { t: "redemption period", d: "The time the owner, and sometimes others, can pay what is owed to keep or recover the property after a tax sale." },
   },
   hub: {
     title: "Real Estate Calculators: Run the Numbers Yourself",
@@ -367,11 +374,152 @@ var L = {
         { h: "Hosting", b: "This site is hosted on GitHub Pages. GitHub may collect technical information, such as IP addresses, to run and secure the service. See GitHub’s privacy statement for details." },
         { h: "No trackers or embeds", b: "We don’t use analytics, ads, cookies, tracking pixels or third-party embeds. Our fonts are served from our own site. Links to Instagram and other sites only take you there when you click them." },
         { h: "Suggestion form", b: "If you send a suggestion through the “What’s your guru selling?” form, the message and optional email are sent through a third-party form service (FormSubmit) to our inbox and used only to read suggestions and, if you gave an email, tell you when the tool is live." },
+        { h: "Pack notifications", b: "If you choose to leave an email on the Packs page, it is sent with the pack name through the same third-party form service (FormSubmit) to our inbox and used only to tell you when that pack is available. The email is optional." },
         { h: "Questions", b: "Message us on <a href=\"https://www.instagram.com/courselesslabs/\" rel=\"noopener\">Instagram</a>. A contact email will be added after legal review." }
       ]
     },
     legalUpdated: "Last updated: December 16, 2026"
+  },
+
+  /* ---- resources-v2 ---- */
+  ui2: {
+    navPacks: "Packs",
+    trackerTitle: "Lead tracker",
+    trackerIntro: "Keep a simple list of leads. It is saved only in this browser.",
+    trAddress: "Address or lead", trSource: "Source", trStatus: "Status", trNotes: "Notes", trAdd: "Add lead", trRemove: "Remove", trEmpty: "No leads yet.",
+    trStatuses: ["New", "Contacted", "Talking", "Offer made", "Dead"],
+    trSources: ["Driving for dollars", "Agent / MLS", "Wholesaler", "Direct mail", "Probate", "Expired listing", "Other"],
+    packCardLink: "See the packs",
+    stepsTitle: "Steps"
+  },
+  guides: {
+    sourcing: {
+      title: "Deal Sourcing Guide: How to Find Real Estate Deals",
+      desc: "Six ways investors find properties, from driving for dollars to probate, with honest pros and cons, plus a simple lead tracker that stays in your browser.",
+      crumb: "Deal Sourcing", h1: "Deal Sourcing",
+      lead: "Where investors find properties, and what each way really costs.",
+      intro: "A “deal” usually means a property you can buy at a price that leaves room for repairs, costs and profit or cash flow. Good deals are rarely listed at that price, so investors look in several places. Each source trades money, time and competition differently.",
+      sections: [
+        { h: "Driving for dollars", b: "You drive or walk neighborhoods and note houses that look vacant or neglected: overgrown yards, boarded windows, piled-up mail. Then you look up the owner and reach out. <strong>Pros:</strong> cheap, and you see the property yourself. <strong>Cons:</strong> slow, many owners aren’t interested, and you must follow local rules on contacting people and on trespassing." },
+        { h: "MLS and agents", b: "The {{mls}} is where agents list homes for sale. An investor-friendly agent can set up alerts and point out price drops. <strong>Pros:</strong> clear information, photos and disclosures, and normal financing and inspections. <strong>Cons:</strong> the most competition, so deep discounts are rare. Look at days on market and price cuts." },
+        { h: "Wholesalers", b: "A wholesaler puts a property under contract and sells that contract to an investor for a fee. <strong>Pros:</strong> deals can come to you, sometimes below retail. <strong>Cons:</strong> the fee is built into the price, photos can hide problems, and you often get little time to inspect. Always run your own numbers and check the contract terms. See the <a href=\"/resources/wholesaling/\">Wholesaling guide</a>." },
+        { h: "Direct mail", b: "You mail letters or postcards to owners on a list, such as absentee owners, owners with long ownership or properties with code issues. <strong>Pros:</strong> you pick the audience and can repeat it. <strong>Cons:</strong> costs add up per letter, response rates are usually low, and marketing calls and texts are regulated, so check the rules before you contact anyone by phone." },
+        { h: "Probate", b: "When someone dies, their property may go through {{probate}}, the court process for settling an estate. Heirs sometimes want to sell quickly. <strong>Pros:</strong> less competition than the open market. <strong>Cons:</strong> slow court timelines, several heirs who must agree, and it involves grieving families, so be respectful and never pressure anyone. Rules differ by state." },
+        { h: "Expired listings", b: "An expired listing is a home that was listed with an agent but didn’t sell before the listing ended. <strong>Pros:</strong> the owner has already shown they want to sell. <strong>Cons:</strong> the owner may have an unrealistic price in mind or be tired of sales pitches, and access to this data often comes through an agent or paid service." }
+      ],
+      steps: [
+        "Pick one or two sources that fit your time and budget, and work them every week.",
+        "Log every lead in the tracker below with its source and status.",
+        "Follow up politely. Most deals come from follow-up, not the first contact.",
+        "Run the numbers with the <a href=\"/resources/deal-calculator/\">Deal Calculator</a> before you make an offer.",
+        "Track which source actually produces deals, and drop the ones that don’t."
+      ],
+      faq: [
+        { q: "Which source is best for beginners?", a: "There isn’t one best source. Many beginners start with an agent and the MLS because the information is clear, and add one low-cost source like driving for dollars." },
+        { q: "Is it legal to contact owners directly?", a: "Usually yes, but rules on calls, texts, mail and door-knocking vary by place. Check local rules, respect do-not-call requests, and never mislead anyone about who you are." },
+        { q: "Does the tracker send my leads anywhere?", a: "No. The tracker saves only in your own browser. Clearing browser data removes it." }
+      ]
+    },
+    llc: {
+      title: "LLC Basics for Real Estate: When It Helps, When It Doesn't",
+      desc: "Plain-English LLC basics for landlords: when an LLC helps, when it doesn't, the due-on-sale clause, why insurance comes first, and what to ask a CPA.",
+      crumb: "LLC Basics", h1: "LLC Basics",
+      lead: "What an LLC does and doesn’t do for a rental.",
+      notice: "General information, not legal or tax advice. LLC, tax and lending rules vary by state and by lender. Talk to a CPA or attorney before you form or transfer anything.",
+      intro: "An {{llc}} is a business entity formed under state law. Some landlords hold rentals in an LLC to separate the property from their personal finances. It can help in some situations and do little in others, and it is not a replacement for good insurance.",
+      sections: [
+        { h: "When an LLC can help", b: "An LLC can keep the property’s contracts, bank account and records separate from your own, which can make bookkeeping cleaner. If it is set up and run properly, it may help limit your personal liability for some claims tied to the property. It can also make it easier to bring in partners." },
+        { h: "When an LLC doesn’t help much", b: "An LLC doesn’t protect you from your own negligence, and it doesn’t stop a lender from requiring a personal guarantee, which many do for small loans. Protection can be lost if you mix personal and business money or skip required filings. It also adds costs: state filing fees, annual reports, and sometimes extra taxes or fees depending on the state." },
+        { h: "Insurance comes first", b: "Liability insurance, such as a landlord policy and possibly an umbrella policy, is usually the first line of protection for a rental. An LLC is a second layer at most. Talk to an insurance agent about coverage that fits how the property is owned." },
+        { h: "The mortgage due-on-sale caveat", b: "Most mortgages have a {{dueonsale}} clause that lets the lender demand full repayment if the property is transferred. A federal law lets lenders enforce it, with some exceptions, such as certain transfers to a living trust where the borrower remains a beneficiary. Moving a mortgaged property into an LLC is not clearly covered by those exceptions. Some lenders don’t act, but some can. Ask your lender in writing and talk to an attorney before transferring." },
+        { h: "Financing and taxes", b: "Loans to an LLC can have different rates, down payments or requirements than loans to a person, and some lenders won’t lend to a new LLC at all. Taxes depend on how the LLC is set up and how many owners it has. A CPA can explain what applies to you." },
+        { h: "Talk to a CPA or attorney", b: "Before forming an LLC or moving a property into one, ask: What does it cost to form and keep up in my state? How will it be taxed? Will my lender or insurer have a problem with the transfer? What insurance should I carry either way?" }
+      ],
+      faq: [
+        { q: "Do I need an LLC to own a rental?", a: "No. Many landlords own rentals in their own name and rely on insurance. Whether an LLC makes sense depends on your situation, state and lender." },
+        { q: "Can I move my mortgaged rental into an LLC?", a: "You can try, but the due-on-sale clause may allow the lender to call the loan. Ask the lender and an attorney first." },
+        { q: "Does an LLC replace insurance?", a: "No. Insurance is usually the first protection. An LLC is not a substitute for it." }
+      ]
+    },
+    taxdeeds: {
+      title: "Tax Deeds and Tax Liens: How Auctions Work and the Risks",
+      desc: "How tax deed and lien auctions work, risks like title problems, redemption periods and occupied homes, and due-diligence steps. Rules vary by state.",
+      crumb: "Tax Deeds & Liens", h1: "Tax Deeds & Liens",
+      lead: "How tax sales work, what can go wrong, and what to check first.",
+      notice: "General information, not legal advice. Tax sale rules, redemption periods and deadlines vary widely by state and county. Check the county’s rules and talk to a local attorney or title company before bidding.",
+      intro: "When a property owner doesn’t pay property taxes, the local government can eventually sell the tax debt or the property to recover it. These sales are public auctions, often online. They can look cheap, but the risks are real.",
+      sections: [
+        { h: "Tax lien vs. tax deed", b: "In a {{taxlien}} sale, you buy a certificate for the unpaid taxes. You don’t own the property. If the owner pays the taxes plus interest and costs within the allowed time, you get your money back with interest set by law. If not, you may later be able to start a process to get the deed, depending on the state. In a {{taxdeed}} sale, the property itself is sold, usually after required notices and waiting periods." },
+        { h: "How auctions work", b: "Counties publish a list of properties or liens before the sale, with a date, deposit rules and payment deadlines. Bidding may raise the price, or in lien sales it may lower the interest rate. Winners usually must pay quickly, often by cashier’s check or wire, and some sales are final with no inspection period." },
+        { h: "Risk: redemption periods", b: "Owners, and sometimes others with an interest, may have a {{redemption}} period to pay what’s owed and keep or recover the property. In some places redemption is only possible before the sale; in others there is a period after it. Until it ends, you may not be able to take possession, insure or improve the property safely." },
+        { h: "Risk: title issues", b: "A tax deed doesn’t always give clean, insurable title. Some liens, like certain government liens, can survive, and mistakes in notice can lead to the sale being challenged. Many buyers need a quiet title action, a court process, before a title company will insure the property or a buyer will purchase it. That takes time and money." },
+        { h: "Risk: condition and occupancy", b: "You often can’t go inside before bidding, so the property may need major repairs. It may also be occupied by the owner or tenants. Removing occupants usually requires a legal process, which takes time and must follow local law." },
+        { h: "Due-diligence steps", b: "Get the county’s list and read its sale rules. Check the redemption rules for that state. Search the title or hire a title company to see other liens. Look up the property on the county assessor and GIS maps, and view it from the street without trespassing. Estimate repairs and other costs, then set a maximum bid and stick to it. Budget extra for legal work, cleanup and time." }
+      ],
+      faq: [
+        { q: "Are tax sale properties always cheap?", a: "No. Bidding can push prices up, and repairs, legal costs, liens and time can erase the discount." },
+        { q: "Do I own the property right after winning?", a: "Not always. Redemption rights, paperwork and title issues can delay ownership or possession. Rules vary by state." },
+        { q: "Should I get professional help?", a: "For title and legal questions, yes. A local real estate attorney or title company can review a property before or after a sale." }
+      ]
+    }
+  },
+  packs: {
+    title: "Optional Packs: Spreadsheets and Checklists from $4.97",
+    desc: "Optional ready-made spreadsheets and checklists for real estate deals. One-time purchase, $4.97 to $9.97, no subscription. Every tool here stays free.",
+    h1: "Packs",
+    lead: "Optional, ready-made files that save you setup time.",
+    intro: "Every calculator and guide on this site works fully, with no signup. Packs are for people who would rather start from a finished spreadsheet or checklist.",
+    priceNote: "One-time purchase. No subscription.",
+    inside: "What’s inside", notTitle: "What it’s not",
+    notify: "Coming soon — get notified",
+    emailLabel: "Email", emailOpt: "(optional)",
+    emailHelp: "Only if you want one email when this pack is available. Leave it blank to just see the details.",
+    send: "Notify me",
+    ok: "Thanks. If you left an email, we’ll let you know when it’s available.",
+    okNoEmail: "Noted. Nothing was sent, because no email was entered.",
+    errEmail: "That email doesn’t look right.",
+    errSend: "Couldn’t send right now. Please try again later.",
+    items: [
+      { id: "starter", name: "Starter Bundle", price: "$4.97", tag: "Bundle",
+        d: "A small starter set to try the format.",
+        inside: ["Deal Analyzer spreadsheet (starter version)", "One-page deal checklist", "Plain-English notes on each input"],
+        not: ["Not a course", "No coaching or calls", "No income promises"] },
+      { id: "analyzer", name: "Deal Analyzer Spreadsheet Pack", price: "$5.97", tag: "Pack",
+        d: "Spreadsheets for rental, flip and BRRRR numbers.",
+        inside: ["Rental analyzer tab: cash flow, cap rate, cash-on-cash", "Flip analyzer tab with the 70% rule", "BRRRR tab: cash left in after refinance", "Deal comparison tab for up to 5 properties"],
+        not: ["Not a course", "No coaching or calls", "Not financial advice"] },
+      { id: "landlord", name: "Landlord Toolkit", price: "$6.97", tag: "Pack",
+        d: "Templates for screening tenants and tracking a rental.",
+        inside: ["Tenant screening checklist", "Move-in and move-out inspection checklist", "Rent ledger spreadsheet", "Maintenance log"],
+        not: ["Not a course", "No legal forms for your state", "No coaching or calls"] },
+      { id: "sourcing", name: "Deal Sourcing Scripts and Tracker", price: "$4.97", tag: "Pack",
+        d: "Ready-to-edit outreach drafts and a lead tracker.",
+        inside: ["Polite call and letter drafts for owners", "Follow-up message drafts", "Lead tracker spreadsheet by source and status", "Weekly sourcing checklist"],
+        not: ["Not a course", "No lead lists", "No coaching or calls"] },
+      { id: "diligence", name: "Due-Diligence Checklist Pack", price: "$7.97", tag: "Pack",
+        d: "Checklists for tax deed and wholesale deals.",
+        inside: ["Tax deed and lien due-diligence checklist", "Wholesale deal checklist", "Title and lien questions to ask", "Repair estimate worksheet"],
+        not: ["Not a course", "Not legal advice", "No coaching or calls"] },
+      { id: "everything", name: "Everything Bundle", price: "$9.97", tag: "Bundle",
+        d: "All four packs in one download.",
+        inside: ["Deal Analyzer Spreadsheet Pack", "Landlord Toolkit", "Deal Sourcing Scripts and Tracker", "Due-Diligence Checklist Pack"],
+        not: ["Not a course", "No coaching or calls", "No upsells after purchase"] }
+    ],
+    whyH: "Why we charge anything",
+    why: "The tools stay free. Packs are optional time-savers for people who want a finished file. There is no upsell ladder, no “mastermind,” and nothing on this site costs more than $10. If a pack isn’t useful to you, you don’t need it.",
+    cards: {
+      deal: { t: "Want this as a ready-made spreadsheet?", p: "Deal Analyzer Spreadsheet Pack · $5.97" },
+      brrrr: { t: "Want the BRRRR numbers in a spreadsheet?", p: "Deal Analyzer Spreadsheet Pack · $5.97" },
+      wholesaling: { t: "Want a wholesale due-diligence checklist?", p: "Due-Diligence Checklist Pack · $7.97" },
+      section8: { t: "Want landlord templates ready to use?", p: "Landlord Toolkit · $6.97" },
+      sourcing: { t: "Want outreach drafts and a tracker spreadsheet?", p: "Deal Sourcing Scripts and Tracker · $4.97" },
+      llc: { t: "Want landlord templates ready to use?", p: "Landlord Toolkit · $6.97" },
+      taxdeeds: { t: "Want a tax sale due-diligence checklist?", p: "Due-Diligence Checklist Pack · $7.97" }
+    },
+    cardNote: "Optional. Everything on this page stays free.",
+    cardLink: "See packs"
   }
+
 };
 if (typeof module === "object" && module.exports) module.exports = L;
 else { root.CL_I18N = root.CL_I18N || {}; root.CL_I18N.en = L; }

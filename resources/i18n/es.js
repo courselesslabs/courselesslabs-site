@@ -134,7 +134,14 @@ var L = {
     paystd: { t: "estándar de pago", d: "La cantidad que usa la autoridad de vivienda para calcular su parte de la renta. Normalmente se fija entre el 90% y el 110% de la FMR." },
     rentreason: { t: "renta razonable", d: "La revisión que hace la autoridad de vivienda para confirmar que tu renta va de acuerdo con viviendas parecidas sin asistencia en la zona." },
     inspection: { t: "inspección", d: "La revisión de la autoridad de vivienda para confirmar que la vivienda cumple las normas de salud y seguridad, antes y durante el contrato." },
-    tenantshare: { t: "parte del inquilino", d: "La parte de la renta que paga el inquilino, por lo general cerca del 30% de su ingreso ajustado. La autoridad de vivienda paga el resto." }
+    tenantshare: { t: "parte del inquilino", d: "La parte de la renta que paga el inquilino, por lo general cerca del 30% de su ingreso ajustado. La autoridad de vivienda paga el resto." },
+    mls: { t: "MLS", d: "Servicio de listado múltiple. Una base de datos que usan los agentes para compartir casas en venta en una zona." },
+    probate: { t: "sucesión (probate)", d: "El proceso judicial para liquidar la herencia de una persona tras su muerte, incluido quién hereda la propiedad." },
+    llc: { t: "LLC", d: "Compañía de responsabilidad limitada. Una entidad comercial creada bajo la ley estatal que puede tener propiedades separada de sus dueños." },
+    dueonsale: { t: "cláusula de vencimiento anticipado", d: "Una condición de la hipoteca que permite al prestamista exigir el pago total si la propiedad se vende o transfiere." },
+    taxlien: { t: "gravamen fiscal", d: "Un derecho legal sobre una propiedad por impuestos prediales no pagados. En algunos estados se vende a inversionistas como certificado." },
+    taxdeed: { t: "escritura fiscal", d: "Una escritura emitida después de vender una propiedad por impuestos no pagados. Puede no dar un título limpio o asegurable." },
+    redemption: { t: "periodo de rescate", d: "El tiempo en que el dueño, y a veces otros, puede pagar lo adeudado para conservar o recuperar la propiedad tras una venta fiscal." },
   },
   hub: {
     title: "Calculadoras de bienes raíces: haz tú mismo las cuentas",
@@ -361,11 +368,151 @@ var L = {
         { h: "Hospedaje", b: "Este sitio está hospedado en GitHub Pages. GitHub puede recopilar información técnica, como direcciones IP, para operar y proteger el servicio. Consulta la declaración de privacidad de GitHub para más detalles." },
         { h: "Sin rastreadores ni contenido incrustado", b: "No usamos analítica, anuncios, cookies, píxeles de rastreo ni contenido incrustado de terceros. Nuestras fuentes tipográficas se sirven desde nuestro propio sitio. Los enlaces a Instagram y otros sitios solo te llevan ahí si haces clic." },
         { h: "Formulario de sugerencias", b: "Si envías una sugerencia a través del formulario “¿Qué está vendiendo tu gurú?”, el mensaje y el correo opcional se envían mediante un servicio de formularios de terceros (FormSubmit) a nuestra bandeja de entrada, y se usan solo para leer las sugerencias y, si dejaste tu correo, avisarte cuando la herramienta esté disponible." },
+        { h: "Avisos de paquetes", b: "Si decides dejar un correo en la página de Paquetes, se envía junto con el nombre del paquete mediante el mismo servicio de formularios de terceros (FormSubmit) a nuestra bandeja de entrada, y se usa solo para avisarte cuando ese paquete esté disponible. El correo es opcional." },
         { h: "Preguntas", b: "Escríbenos por <a href=\"https://www.instagram.com/courselesslabs/\" rel=\"noopener\">Instagram</a>. Agregaremos un correo de contacto después de la revisión legal." }
       ]
     },
     legalUpdated: "Última actualización: 16 de diciembre de 2026"
+  },
+
+  ui2: {
+    navPacks: "Paquetes",
+    trackerTitle: "Registro de prospectos",
+    trackerIntro: "Lleva una lista sencilla de prospectos. Se guarda solo en este navegador.",
+    trAddress: "Dirección o prospecto", trSource: "Fuente", trStatus: "Estado", trNotes: "Notas", trAdd: "Agregar", trRemove: "Quitar", trEmpty: "Aún no hay prospectos.",
+    trStatuses: ["Nuevo", "Contactado", "En conversación", "Oferta hecha", "Descartado"],
+    trSources: ["Recorrer en auto", "Agente / MLS", "Mayorista", "Correo directo", "Sucesión", "Listado vencido", "Otro"],
+    packCardLink: "Ver los paquetes",
+    stepsTitle: "Pasos"
+  },
+  guides: {
+    sourcing: {
+      title: "Cómo encontrar propiedades para invertir: guía de sourcing",
+      desc: "Seis formas de encontrar propiedades, de recorrer barrios a sucesiones, con pros y contras honestos, y un registro sencillo que queda en tu navegador.",
+      crumb: "Cómo encontrar tratos", h1: "Cómo encontrar tratos",
+      lead: "Dónde encuentran propiedades los inversionistas y cuánto cuesta cada camino.",
+      intro: "Un “trato” suele ser una propiedad que puedes comprar a un precio que deja margen para reparaciones, costos y ganancia o flujo de efectivo. Los buenos tratos rara vez se publican a ese precio, así que los inversionistas buscan en varios lugares. Cada fuente cambia el equilibrio entre dinero, tiempo y competencia.",
+      sections: [
+        { h: "Recorrer barrios en auto", b: "Recorres barrios en auto o a pie y anotas casas que parecen vacías o descuidadas: patios crecidos, ventanas tapiadas, correo acumulado. Luego buscas al dueño y lo contactas. <strong>Pros:</strong> es barato y ves la propiedad tú mismo. <strong>Contras:</strong> es lento, muchos dueños no tienen interés, y debes respetar las reglas locales sobre contactar personas y entrar a propiedad ajena." },
+        { h: "MLS y agentes", b: "El {{mls}} es donde los agentes publican casas en venta. Un agente con experiencia con inversionistas puede crear alertas y señalar bajas de precio. <strong>Pros:</strong> información clara, fotos y declaraciones, además de financiamiento e inspecciones normales. <strong>Contras:</strong> es donde hay más competencia, así que los grandes descuentos son raros. Fíjate en los días en el mercado y las rebajas." },
+        { h: "Mayoristas (wholesalers)", b: "Un mayorista pone una propiedad bajo contrato y vende ese contrato a un inversionista por una comisión. <strong>Pros:</strong> los tratos pueden llegarte, a veces por debajo del precio de mercado. <strong>Contras:</strong> la comisión va incluida en el precio, las fotos pueden ocultar problemas y suele haber poco tiempo para inspeccionar. Haz siempre tus propias cuentas y revisa el contrato. Mira la <a href=\"/resources/wholesaling/\">guía de wholesaling</a>." },
+        { h: "Correo directo", b: "Envías cartas o postales a dueños de una lista, como dueños que no viven en la propiedad, dueños desde hace muchos años o propiedades con infracciones. <strong>Pros:</strong> eliges a quién llegar y puedes repetirlo. <strong>Contras:</strong> el costo por carta se acumula, las respuestas suelen ser pocas, y las llamadas y mensajes de marketing están regulados, así que revisa las reglas antes de llamar." },
+        { h: "Sucesiones (probate)", b: "Cuando alguien fallece, su propiedad puede pasar por {{probate}}, el proceso judicial para liquidar la herencia. A veces los herederos quieren vender rápido. <strong>Pros:</strong> menos competencia que en el mercado abierto. <strong>Contras:</strong> tiempos lentos en el tribunal, varios herederos que deben estar de acuerdo, y se trata de familias en duelo, así que sé respetuoso y nunca presiones a nadie. Las reglas cambian según el estado." },
+        { h: "Listados vencidos", b: "Un listado vencido es una casa que estuvo publicada con un agente pero no se vendió antes de que terminara el contrato. <strong>Pros:</strong> el dueño ya demostró que quiere vender. <strong>Contras:</strong> el dueño puede tener un precio poco realista o estar cansado de ofertas, y el acceso a estos datos suele venir de un agente o un servicio pagado." }
+      ],
+      steps: [
+        "Elige una o dos fuentes que se ajusten a tu tiempo y presupuesto, y trabájalas cada semana.",
+        "Anota cada prospecto en el registro de abajo con su fuente y estado.",
+        "Da seguimiento con cortesía. La mayoría de los tratos salen del seguimiento, no del primer contacto.",
+        "Haz las cuentas con la <a href=\"/resources/deal-calculator/\">calculadora de tratos</a> antes de hacer una oferta.",
+        "Observa qué fuente realmente produce tratos y deja las que no."
+      ],
+      faq: [
+        { q: "¿Qué fuente es mejor para principiantes?", a: "No hay una sola mejor fuente. Muchos principiantes empiezan con un agente y el MLS porque la información es clara, y agregan una fuente de bajo costo como recorrer barrios." },
+        { q: "¿Es legal contactar a los dueños directamente?", a: "Por lo general sí, pero las reglas sobre llamadas, mensajes, correo y tocar puertas varían según el lugar. Revisa las reglas locales, respeta a quien pida no ser contactado y nunca engañes sobre quién eres." },
+        { q: "¿El registro envía mis prospectos a algún lado?", a: "No. El registro se guarda solo en tu navegador. Si borras los datos del navegador, se elimina." }
+      ]
+    },
+    llc: {
+      title: "LLC en bienes raíces: cuándo ayuda y cuándo no",
+      desc: "Lo básico de las LLC para arrendadores: cuándo ayuda, cuándo no, el vencimiento anticipado, por qué el seguro va primero y qué preguntar a un CPA.",
+      crumb: "Lo básico de las LLC", h1: "Lo básico de las LLC",
+      lead: "Qué hace y qué no hace una LLC por una propiedad en renta.",
+      notice: "Información general, no asesoría legal ni fiscal. Las reglas de LLC, impuestos y préstamos varían según el estado y el prestamista. Habla con un CPA o un abogado antes de formar o transferir algo.",
+      intro: "Una {{llc}} es una entidad comercial creada bajo la ley estatal. Algunos arrendadores tienen sus rentas en una LLC para separar la propiedad de sus finanzas personales. Puede ayudar en algunas situaciones y servir de poco en otras, y no reemplaza un buen seguro.",
+      sections: [
+        { h: "Cuándo puede ayudar una LLC", b: "Una LLC puede mantener los contratos, la cuenta bancaria y los registros de la propiedad separados de los tuyos, lo que puede ordenar la contabilidad. Si se crea y se maneja correctamente, puede ayudar a limitar tu responsabilidad personal por algunos reclamos relacionados con la propiedad. También puede facilitar tener socios." },
+        { h: "Cuándo una LLC no ayuda mucho", b: "Una LLC no te protege de tu propia negligencia, y no impide que un prestamista pida una garantía personal, algo común en préstamos pequeños. La protección se puede perder si mezclas dinero personal y del negocio o no presentas los informes requeridos. También suma costos: tarifas estatales, informes anuales y, según el estado, impuestos o cargos adicionales." },
+        { h: "El seguro va primero", b: "El seguro de responsabilidad, como una póliza para arrendadores y quizá una póliza paraguas, suele ser la primera protección de una renta. Una LLC es, como mucho, una segunda capa. Habla con un agente de seguros sobre la cobertura adecuada según cómo esté la propiedad." },
+        { h: "La cláusula de vencimiento anticipado", b: "La mayoría de las hipotecas tienen una cláusula {{dueonsale}} que permite al prestamista exigir el pago total si la propiedad se transfiere. Una ley federal permite aplicarla, con algunas excepciones, como ciertas transferencias a un fideicomiso en vida donde el prestatario sigue siendo beneficiario. Pasar una propiedad hipotecada a una LLC no está claramente cubierto por esas excepciones. Algunos prestamistas no actúan, pero otros sí pueden. Pregunta a tu prestamista por escrito y consulta a un abogado antes de transferir." },
+        { h: "Financiamiento e impuestos", b: "Los préstamos a una LLC pueden tener tasas, enganches o requisitos distintos a los préstamos a una persona, y algunos prestamistas no prestan a una LLC nueva. Los impuestos dependen de cómo esté configurada la LLC y de cuántos dueños tenga. Un CPA puede explicarte qué aplica en tu caso." },
+        { h: "Habla con un CPA o un abogado", b: "Antes de formar una LLC o pasar una propiedad a una, pregunta: ¿Cuánto cuesta formarla y mantenerla en mi estado? ¿Cómo pagará impuestos? ¿Mi prestamista o mi aseguradora tendrán problema con la transferencia? ¿Qué seguro debo tener de todos modos?" }
+      ],
+      faq: [
+        { q: "¿Necesito una LLC para tener una renta?", a: "No. Muchos arrendadores tienen rentas a su nombre y se apoyan en el seguro. Si una LLC conviene depende de tu situación, tu estado y tu prestamista." },
+        { q: "¿Puedo pasar mi renta hipotecada a una LLC?", a: "Puedes intentarlo, pero la cláusula de vencimiento anticipado puede permitir al prestamista exigir el pago del préstamo. Pregunta primero al prestamista y a un abogado." },
+        { q: "¿Una LLC reemplaza al seguro?", a: "No. El seguro suele ser la primera protección. Una LLC no lo sustituye." }
+      ]
+    },
+    taxdeeds: {
+      title: "Escrituras y gravámenes fiscales: subastas y riesgos",
+      desc: "Cómo funcionan las subastas de escrituras y gravámenes fiscales, riesgos como título, rescate y ocupación, y pasos de debida diligencia. Varía por estado.",
+      crumb: "Escrituras y gravámenes", h1: "Escrituras y gravámenes fiscales",
+      lead: "Cómo funcionan las ventas fiscales, qué puede salir mal y qué revisar primero.",
+      notice: "Información general, no asesoría legal. Las reglas de ventas fiscales, periodos de rescate y plazos varían mucho según el estado y el condado. Revisa las reglas del condado y consulta a un abogado local o a una compañía de títulos antes de ofertar.",
+      intro: "Cuando el dueño de una propiedad no paga los impuestos prediales, el gobierno local puede terminar vendiendo la deuda fiscal o la propiedad para recuperarlos. Son subastas públicas, a menudo en línea. Pueden parecer baratas, pero los riesgos son reales.",
+      sections: [
+        { h: "Gravamen fiscal vs. escritura fiscal", b: "En una venta de {{taxlien}}, compras un certificado por los impuestos no pagados. No eres dueño de la propiedad. Si el dueño paga los impuestos más intereses y costos dentro del plazo permitido, recuperas tu dinero con el interés que marca la ley. Si no, más adelante podrías iniciar un proceso para obtener la escritura, según el estado. En una venta de {{taxdeed}}, se vende la propiedad misma, normalmente después de los avisos y plazos requeridos." },
+        { h: "Cómo funcionan las subastas", b: "Los condados publican una lista de propiedades o gravámenes antes de la venta, con fecha, reglas de depósito y plazos de pago. Las ofertas pueden subir el precio o, en ventas de gravámenes, bajar la tasa de interés. Los ganadores suelen tener que pagar rápido, a menudo con cheque de caja o transferencia, y algunas ventas son finales, sin periodo de inspección." },
+        { h: "Riesgo: periodos de rescate", b: "Los dueños, y a veces otras personas con interés en la propiedad, pueden tener un periodo de {{redemption}} para pagar lo adeudado y conservar o recuperar la propiedad. En algunos lugares solo se puede rescatar antes de la venta; en otros hay un periodo después. Hasta que termine, quizá no puedas tomar posesión, asegurar ni mejorar la propiedad con seguridad." },
+        { h: "Riesgo: problemas de título", b: "Una escritura fiscal no siempre da un título limpio y asegurable. Algunos gravámenes, como ciertos gravámenes del gobierno, pueden sobrevivir, y errores en los avisos pueden hacer que se impugne la venta. Muchos compradores necesitan una acción judicial para sanear el título antes de que una compañía lo asegure o alguien compre la propiedad. Eso toma tiempo y dinero." },
+        { h: "Riesgo: estado y ocupación", b: "Muchas veces no puedes entrar antes de ofertar, así que la propiedad puede necesitar reparaciones grandes. También puede estar ocupada por el dueño o por inquilinos. Sacar a los ocupantes normalmente requiere un proceso legal, que toma tiempo y debe seguir la ley local." },
+        { h: "Pasos de debida diligencia", b: "Consigue la lista del condado y lee sus reglas de venta. Revisa las reglas de rescate de ese estado. Busca el título o contrata una compañía de títulos para ver otros gravámenes. Busca la propiedad en los mapas del tasador del condado y mírala desde la calle sin entrar. Calcula reparaciones y otros costos, fija una oferta máxima y respétala. Reserva dinero extra para trabajo legal, limpieza y tiempo." }
+      ],
+      faq: [
+        { q: "¿Las propiedades de ventas fiscales siempre son baratas?", a: "No. Las ofertas pueden subir el precio, y las reparaciones, costos legales, gravámenes y el tiempo pueden borrar el descuento." },
+        { q: "¿Soy dueño justo después de ganar?", a: "No siempre. Los derechos de rescate, el papeleo y los problemas de título pueden retrasar la propiedad o la posesión. Las reglas varían por estado." },
+        { q: "¿Debo buscar ayuda profesional?", a: "Para temas de título y legales, sí. Un abogado inmobiliario local o una compañía de títulos puede revisar una propiedad antes o después de una venta." }
+      ]
+    }
+  },
+  packs: {
+    title: "Paquetes opcionales: hojas de cálculo y listas desde $4.97",
+    desc: "Hojas de cálculo y listas opcionales para tratos de bienes raíces. Pago único de $4.97 a $9.97, sin suscripción. Las herramientas siguen gratis.",
+    h1: "Paquetes",
+    lead: "Archivos opcionales ya preparados que te ahorran tiempo.",
+    intro: "Cada calculadora y guía de este sitio funciona completa, sin registro. Los paquetes son para quien prefiere empezar con una hoja de cálculo o lista terminada.",
+    priceNote: "Pago único. Sin suscripción.",
+    inside: "Qué incluye", notTitle: "Qué no es",
+    notify: "Próximamente — avísame",
+    emailLabel: "Correo", emailOpt: "(opcional)",
+    emailHelp: "Solo si quieres un correo cuando este paquete esté disponible. Déjalo vacío si solo quieres ver los detalles.",
+    send: "Avísame",
+    ok: "Gracias. Si dejaste un correo, te avisaremos cuando esté disponible.",
+    okNoEmail: "Anotado. No se envió nada porque no escribiste un correo.",
+    errEmail: "Ese correo no parece válido.",
+    errSend: "No se pudo enviar ahora. Inténtalo más tarde.",
+    items: [
+      { id: "starter", name: "Paquete inicial", price: "$4.97", tag: "Combo",
+        d: "Un pequeño conjunto inicial para probar el formato.",
+        inside: ["Hoja de análisis de tratos (versión inicial)", "Lista de revisión de trato de una página", "Notas en palabras sencillas sobre cada dato"],
+        not: ["No es un curso", "Sin coaching ni llamadas", "Sin promesas de ingresos"] },
+      { id: "analyzer", name: "Paquete de hojas de análisis de tratos", price: "$5.97", tag: "Paquete",
+        d: "Hojas de cálculo para números de renta, flip y BRRRR.",
+        inside: ["Pestaña de renta: flujo de efectivo, tasa de capitalización, rendimiento sobre efectivo", "Pestaña de flip con la regla del 70%", "Pestaña BRRRR: efectivo que queda tras refinanciar", "Pestaña para comparar hasta 5 propiedades"],
+        not: ["No es un curso", "Sin coaching ni llamadas", "No es asesoría financiera"] },
+      { id: "landlord", name: "Kit para arrendadores", price: "$6.97", tag: "Paquete",
+        d: "Plantillas para evaluar inquilinos y llevar el control de una renta.",
+        inside: ["Lista para evaluar inquilinos", "Lista de inspección de entrada y salida", "Hoja de registro de rentas", "Registro de mantenimiento"],
+        not: ["No es un curso", "No incluye formularios legales de tu estado", "Sin coaching ni llamadas"] },
+      { id: "sourcing", name: "Guiones y registro para encontrar tratos", price: "$4.97", tag: "Paquete",
+        d: "Borradores de contacto listos para editar y un registro de prospectos.",
+        inside: ["Borradores corteses de llamada y carta para dueños", "Borradores de mensajes de seguimiento", "Hoja de registro de prospectos por fuente y estado", "Lista semanal de búsqueda"],
+        not: ["No es un curso", "No incluye listas de prospectos", "Sin coaching ni llamadas"] },
+      { id: "diligence", name: "Paquete de listas de debida diligencia", price: "$7.97", tag: "Paquete",
+        d: "Listas para tratos de escrituras fiscales y wholesaling.",
+        inside: ["Lista de debida diligencia para escrituras y gravámenes fiscales", "Lista para tratos de wholesaling", "Preguntas sobre título y gravámenes", "Hoja para estimar reparaciones"],
+        not: ["No es un curso", "No es asesoría legal", "Sin coaching ni llamadas"] },
+      { id: "everything", name: "Combo completo", price: "$9.97", tag: "Combo",
+        d: "Los cuatro paquetes en una sola descarga.",
+        inside: ["Paquete de hojas de análisis de tratos", "Kit para arrendadores", "Guiones y registro para encontrar tratos", "Paquete de listas de debida diligencia"],
+        not: ["No es un curso", "Sin coaching ni llamadas", "Sin ventas adicionales después de comprar"] }
+    ],
+    whyH: "Por qué cobramos algo",
+    why: "Las herramientas siguen siendo gratis. Los paquetes son ahorradores de tiempo opcionales para quien quiere un archivo terminado. No hay escalera de ventas, ni “mastermind”, y nada en este sitio cuesta más de $10. Si un paquete no te sirve, no lo necesitas.",
+    cards: {
+      deal: { t: "¿Lo quieres como hoja de cálculo ya preparada?", p: "Paquete de hojas de análisis de tratos · $5.97" },
+      brrrr: { t: "¿Quieres los números BRRRR en una hoja de cálculo?", p: "Paquete de hojas de análisis de tratos · $5.97" },
+      wholesaling: { t: "¿Quieres una lista de debida diligencia para wholesaling?", p: "Paquete de listas de debida diligencia · $7.97" },
+      section8: { t: "¿Quieres plantillas para arrendadores listas para usar?", p: "Kit para arrendadores · $6.97" },
+      sourcing: { t: "¿Quieres borradores de contacto y una hoja de registro?", p: "Guiones y registro para encontrar tratos · $4.97" },
+      llc: { t: "¿Quieres plantillas para arrendadores listas para usar?", p: "Kit para arrendadores · $6.97" },
+      taxdeeds: { t: "¿Quieres una lista de debida diligencia para ventas fiscales?", p: "Paquete de listas de debida diligencia · $7.97" }
+    },
+    cardNote: "Opcional. Todo lo de esta página sigue siendo gratis.",
+    cardLink: "Ver paquetes"
   }
+
 };
 if (typeof module === "object" && module.exports) module.exports = L;
 else { root.CL_I18N = root.CL_I18N || {}; root.CL_I18N.es = L; }

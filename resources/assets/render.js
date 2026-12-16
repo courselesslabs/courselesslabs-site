@@ -14,7 +14,11 @@ var PAGES = {
   section8: { path: "/resources/section-8/", kind: "tool", tags: ["tagGuide", "tagData"] },
   disclaimer: { path: "/disclaimer/", kind: "legal" },
   terms: { path: "/terms/", kind: "legal" },
-  privacy: { path: "/privacy/", kind: "legal" }
+  privacy: { path: "/privacy/", kind: "legal" },
+  sourcing: { path: "/resources/deal-sourcing/", kind: "guide", tags: ["tagGuide"] },
+  llc: { path: "/resources/llc/", kind: "guide", tags: ["tagGuide"] },
+  taxdeeds: { path: "/resources/tax-deeds/", kind: "guide", tags: ["tagGuide"] },
+  packs: { path: "/packs/", kind: "packs" }
 };
 
 /* Calculator fields: [key, unit, step]. unit: "$" money, "%" percent, "y" years, "m" months. */
@@ -91,14 +95,14 @@ function header(L, key) {
   return '<a class="skip-link" href="#main">' + esc(L.ui.skip) + "</a>" +
     '<header class="site-header"><div class="wrap header-inner">' +
     '<a class="brand" href="/" aria-label="Courseless Labs home"><img src="/assets/mark-96.png" width="36" height="36" alt="" class="brand-mark"><span class="brand-name">Courseless Labs</span></a>' +
-    '<nav class="nav" aria-label="' + esc(L.ui.navLabel) + '"><a href="/resources/"' + (cur ? ' aria-current="page"' : "") + ">" + esc(L.ui.navResources) + '</a><a href="/curb-appeal/">' + esc(L.ui.navCurb) + '</a><a class="nav-ig" href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener">' + esc(L.ui.navInstagram) + "</a></nav>" +
+    '<nav class="nav" aria-label="' + esc(L.ui.navLabel) + '"><a href="/resources/"' + (cur ? ' aria-current="page"' : "") + ">" + esc(L.ui.navResources) + '</a><a href="/packs/"' + (key === "packs" ? ' aria-current="page"' : "") + ">" + esc(L.ui2.navPacks) + '</a><a href="/curb-appeal/">' + esc(L.ui.navCurb) + '</a><a class="nav-ig" href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener">' + esc(L.ui.navInstagram) + "</a></nav>" +
     "</div></header>";
 }
 function footer(L) {
   var u = L.ui;
   return '<footer class="site-footer"><div class="wrap footer-inner"><div><p class="footer-brand">COURSELESS LABS</p><p class="footer-tag">' + esc(u.footerTag) + "</p></div>" +
     '<ul class="socials">' +
-    '<li><a href="/resources/">' + esc(u.navResources) + '</a></li><li><a href="/links/">' + esc(u.footerLinks) + '</a></li><li><a href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener me">Instagram</a></li>' +
+    '<li><a href="/resources/">' + esc(u.navResources) + '</a></li><li><a href="/packs/">' + esc(L.ui2.navPacks) + '</a></li><li><a href="/links/">' + esc(u.footerLinks) + '</a></li><li><a href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener me">Instagram</a></li>' +
     '<li><a href="/disclaimer/">' + esc(u.footerDisclaimer) + '</a></li><li><a href="/terms/">' + esc(u.footerTerms) + '</a></li><li><a href="/privacy/">' + esc(u.footerPrivacy) + "</a></li></ul>" +
     '<p class="copy">© 2026 Courseless Labs</p></div></footer>';
 }
@@ -259,13 +263,14 @@ function toolPage(key, L, EN, ctx, langs, state) {
   h += learn("state", esc(u.areaTitle), stateBox(key, L, ctx, state.ctxState));
   h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, P.terms || PE.terms));
   h += "</div>";
+  h += packCard(key, L);
   return h;
 }
 
 function hubCard(L, key, img) {
   var cd = L.hub.cards[key], u = L.ui;
   return '<li><a class="glass hub-card" href="' + PAGES[key].path + '">' +
-    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : "") +
+    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel" }[key] || "doc") + "</span>") +
     '<h3>' + esc(cd.t) + '&nbsp;<span class="hub-go" aria-hidden="true">→</span></h3></a></li>';
 }
 function soonCard(L, key) {
@@ -273,7 +278,7 @@ function soonCard(L, key) {
   return '<li><div class="glass hub-card is-soon"><div><h4>' + esc(cd.t) + '</h4><span class="soon-tag" aria-hidden="true">' + esc(L.ui.soonTag) + '</span><span class="sr-only"> · ' + esc(L.ui.comingSoon) + "</span></div></div></li>";
 }
 var NICHES = [
-  { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8"], soon: ["sourcing", "llc", "taxdeeds"] },
+  { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"], soon: [] },
   { id: "financing", live: [], soon: ["mortgage", "credit", "ratesbasic"], chart: true },
   { id: "dropshipping", live: [], soon: ["dsbasics", "dsproducts", "dsmargins"] },
   { id: "sidebusiness", live: [], soon: ["sideideas", "sidecosts"] },
@@ -311,7 +316,7 @@ function hubPage(L, EN, ctx, langs) {
   NICHES.forEach(function (n) {
     h += '<section class="sec niche" data-niche-sec="' + n.id + '" aria-labelledby="g-' + n.id + '"><h2 id="g-' + n.id + '">' + esc(H.niches[n.id]) + "</h2>";
     if (n.chart) h += '<div class="glass rates" data-rates data-chart-lang="' + esc(L.code) + '"></div>';
-    if (n.live.length) h += '<ul class="hub-grid is-live">' + n.live.map(function (k) { return hubCard(L, k, true); }).join("") + "</ul>";
+    if (n.live.length) h += '<ul class="hub-grid is-live">' + n.live.map(function (k) { return hubCard(L, k, ["deal", "brrrr", "wholesaling", "section8"].indexOf(k) >= 0); }).join("") + "</ul>";
     if (n.soon.length) h += '<h3 class="soon-h">' + esc(u.comingSoon) + "</h3>" + '<ul class="hub-grid is-soon">' + n.soon.map(function (k) { return soonCard(L, k); }).join("") + "</ul>";
     h += "</section>";
   });
@@ -330,11 +335,71 @@ function legalPage(key, L, EN, langs) {
   return h;
 }
 
+/* ---------- resources-v2: guide pages, packs, soft pack card ---------- */
+function packCard(key, L) {
+  var K = L.packs, c = K && K.cards[key];
+  if (!c) return "";
+  return '<aside class="glass pack-card" aria-label="' + esc(K.cardLink) + '"><div><p class="pack-card-t">' + esc(c.t) + '</p><p class="pack-card-p">' + esc(c.p) + '</p><p class="muted small">' + esc(K.cardNote) + '</p></div>' +
+    '<a class="btn btn-outline btn-sm" href="/packs/">' + esc(K.cardLink) + ' <span aria-hidden="true">→</span></a></aside>';
+}
+function tracker(L) {
+  var u = L.ui2;
+  return '<section class="sec glass tracker" id="tracker" aria-labelledby="tracker-h"><h2 id="tracker-h">' + esc(u.trackerTitle) + '</h2><p class="muted">' + esc(u.trackerIntro) + "</p>" +
+    '<form class="tracker-form" data-tracker-form novalidate><div class="field"><label for="tr-addr">' + esc(u.trAddress) + '</label><input id="tr-addr" name="addr" maxlength="120" required></div>' +
+    '<div class="field"><label for="tr-src">' + esc(u.trSource) + '</label><select id="tr-src" name="src">' + u.trSources.map(function (s, i) { return '<option value="' + i + '">' + esc(s) + "</option>"; }).join("") + "</select></div>" +
+    '<div class="field"><label for="tr-notes">' + esc(u.trNotes) + '</label><input id="tr-notes" name="notes" maxlength="200"></div>' +
+    '<button type="submit" class="btn btn-accent btn-sm">' + esc(u.trAdd) + "</button></form>" +
+    '<div class="tracker-list" data-tracker-list></div></section>';
+}
+function faqBlock(P) {
+  return '<div class="faq">' + P.faq.map(function (f) { return "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>"; }).join("") + "</div>";
+}
+function guidePage(key, L, EN, langs) {
+  var P = L.guides[key], u = L.ui, c = { n: 0, used: {} };
+  var h = pagebar(L, key, langs, P.crumb);
+  h += '<header class="res-hero"><p class="eyebrow">' + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + esc(P.lead) + "</p></header>";
+  if (P.notice) h += '<aside class="notice" role="note"><p>' + esc(P.notice) + "</p></aside>";
+  h += '<div class="guide"><p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" + P.sections.map(function (s) {
+    return '<div class="g-sec"><h2>' + esc(s.h) + "</h2><p>" + terms(s.b, L, c, EN) + "</p></div>";
+  }).join("") + "</div>";
+  if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h">' + esc(L.ui2.stepsTitle) + '</h2><ol class="steps">' + P.steps.map(function (s) { return "<li>" + terms(s, L, c, EN) + "</li>"; }).join("") + "</ol></section>";
+  if (key === "sourcing") h += tracker(L);
+  h += '<section class="sec" aria-labelledby="faq-h"><h2 id="faq-h" class="faq-h">' + esc(u.faqTitle) + "</h2>" + faqBlock(P) + "</section>";
+  var used = Object.keys(c.used);
+  if (used.length) h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, used));
+  h += disclaimerBox(L);
+  h += packCard(key, L);
+  return h;
+}
+function packsPage(L, langs) {
+  var K = L.packs;
+  var h = pagebar(L, "packs", langs, null);
+  h += '<header class="res-hero"><p class="eyebrow">' + esc(K.priceNote) + "</p><h1>" + esc(K.h1) + '</h1><p class="lead">' + esc(K.lead) + '</p><p class="muted">' + esc(K.intro) + "</p></header>";
+  h += '<ul class="pack-grid">' + K.items.map(function (p) {
+    var id = "pk-" + p.id;
+    return '<li class="glass pack" id="' + esc(p.id) + '"><p class="pack-tag">' + esc(p.tag) + '</p><h2>' + esc(p.name) + '</h2><p class="pack-price">' + esc(p.price) + '</p><p class="muted">' + esc(p.d) + "</p>" +
+      '<h3>' + esc(K.inside) + '</h3><ul class="pack-in">' + p.inside.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<h3>' + esc(K.notTitle) + '</h3><ul class="pack-not">' + p.not.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<form class="pack-notify" data-notify data-pack="' + esc(p.name) + '" novalidate>' +
+      '<p class="pack-soon">' + esc(K.notify) + "</p>" +
+      '<label for="' + id + '">' + esc(K.emailLabel) + ' <span class="guru-opt">' + esc(K.emailOpt) + "</span></label>" +
+      '<div class="pack-row"><input id="' + id + '" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" aria-describedby="' + id + '-help ' + id + '-err"><button type="submit" class="btn btn-outline btn-sm">' + esc(K.send) + "</button></div>" +
+      '<p class="muted small" id="' + id + '-help">' + esc(K.emailHelp) + '</p><p class="guru-err" id="' + id + '-err" hidden>' + esc(K.errEmail) + '</p>' +
+      '<input type="text" name="_honey" class="guru-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="guru-msg" role="status" aria-live="polite"></p></form></li>';
+  }).join("") + "</ul>";
+  h += '<section class="glass why" aria-labelledby="why-h"><h2 id="why-h">' + esc(K.whyH) + "</h2><p>" + esc(K.why) + "</p></section>";
+  h += disclaimerBox(L);
+  return h;
+}
+
 /* Full #app content for a page. state: { v: calculator values, example: index, ctxState, s8 } */
 function page(key, L, EN, ctx, langs, state) {
   var kind = PAGES[key].kind, main;
   if (kind === "hub") main = hubPage(L, EN, ctx, langs);
   else if (kind === "legal") main = legalPage(key, L, EN, langs);
+  else if (kind === "guide") main = guidePage(key, L, EN, langs);
+  else if (kind === "packs") main = packsPage(L, langs);
   else main = toolPage(key, L, EN, ctx, langs, state);
   return header(L, key) + '<main id="main" tabindex="-1"><div class="wrap res">' + main + "</div></main>" + footer(L);
 }
@@ -348,6 +413,8 @@ function initialState(key, EN) {
 }
 function meta(key, L) {
   if (key === "hub") return { title: L.hub.title, desc: L.hub.desc };
+  if (PAGES[key].kind === "guide") return { title: L.guides[key].title, desc: L.guides[key].desc };
+  if (key === "packs") return { title: L.packs.title, desc: L.packs.desc };
   return { title: L.pages[key].title, desc: L.pages[key].desc };
 }
 

@@ -10,7 +10,7 @@ const EN = require("../resources/i18n/en.js");
 const states = JSON.parse(fs.readFileSync(path.join(ROOT, "resources/data/states.json"), "utf8"));
 const LANGS = [{ code: "en", name: "English" }, { code: "es", name: "Español" }];
 const SITE = "https://courselesslabs.com";
-const BUILD = "20261216f";
+const BUILD = "20261216g";
 
 const ORG = { "@context": "https://schema.org", "@type": "Organization", name: "Courseless Labs", url: SITE + "/", logo: SITE + "/assets/icon-512.png",
   description: "An indie studio building simulators and apps that let you practice real-world investing before you risk real money.", slogan: "Be your own guru", sameAs: ["https://www.instagram.com/courselesslabs/"] };
@@ -25,7 +25,7 @@ function extraLd(key) {
   if (key === "hub") {
     crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" });
     out.push({ "@context": "https://schema.org", "@type": "CollectionPage", name: EN.hub.title, description: EN.hub.desc, url: SITE + "/resources/", inLanguage: ["en", "es"],
-      mainEntity: { "@type": "ItemList", itemListElement: ["deal", "brrrr", "wholesaling", "section8"].map((k, i) => ({ "@type": "ListItem", position: i + 1, name: EN.hub.cards[k].t, url: SITE + R.PAGES[k].path })) } });
+      mainEntity: { "@type": "ItemList", itemListElement: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"].map((k, i) => ({ "@type": "ListItem", position: i + 1, name: EN.hub.cards[k].t, url: SITE + R.PAGES[k].path })) } });
   }
   const P = EN.pages[key];
   if (P && P.howto) {
@@ -34,6 +34,8 @@ function extraLd(key) {
       step: P.howto.map((s, i) => ({ "@type": "HowToStep", position: i + 1, text: R.strip(s) })) });
     out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: P.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   }
+  if (R.PAGES[key] && R.PAGES[key].kind === "guide") crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" }, { "@type": "ListItem", position: 3, name: EN.guides[key].crumb, item: SITE + R.PAGES[key].path });
+  if (key === "packs") crumbs.push({ "@type": "ListItem", position: 2, name: "Packs", item: SITE + "/packs/" });
   if (R.PAGES[key] && R.PAGES[key].kind === "legal") crumbs.push({ "@type": "ListItem", position: 2, name: EN.pages[key].crumb || EN.pages[key].h1, item: SITE + R.PAGES[key].path });
   if (crumbs.length > 1) out.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs });
   return out;
@@ -65,7 +67,7 @@ function html(key) {
     '<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>\n' +
     '<div id="app">\n' + body + "\n</div>\n" +
     '<script src="/resources/i18n/en.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/calc.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/render.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/app.js?v=' + BUILD + '"><\/script>\n' +
-    (key === "hub" ? '<script src="/resources/assets/chart.js?v=' + BUILD + '" defer><\/script>\n<script src="/resources/assets/request.js?v=' + BUILD + '" defer><\/script>\n' : "") +
+    (["sourcing", "llc", "taxdeeds", "packs"].indexOf(key) >= 0 ? '<script src="/resources/assets/extras.js?v=' + BUILD + '" defer><\/script>\n' : "") + (key === "hub" ? '<script src="/resources/assets/chart.js?v=' + BUILD + '" defer><\/script>\n<script src="/resources/assets/request.js?v=' + BUILD + '" defer><\/script>\n' : "") +
     "</body>\n</html>\n";
 }
 
