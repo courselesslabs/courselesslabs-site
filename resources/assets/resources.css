@@ -487,3 +487,8 @@ a.hub-card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:767px){.flag-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px}.flag-cards>li{flex:0 0 84%;scroll-snap-align:start}}
 .hub-grid.is-live .hub-card h3 .hub-go{pointer-events:none}
 @media(max-width:767px){.hub-grid.is-live .hub-card h3{padding-right:26px}.hub-grid.is-live .hub-card h3 .hub-go{right:0}}
+
+/* final pass: keep mobile hub card titles clear of the corner arrow */
+@media(max-width:767px){.hub-grid.is-live .hub-card h3{padding-right:40px}}
+@media(max-width:767px){.hub-grid.is-live .hub-card .hub-txt{min-width:0;max-width:100%}.hub-grid.is-live .hub-card .hub-d{padding-right:48px}}
+@media(max-width:639px){.hub-grid.is-soon .hub-card.is-soon>div{flex-wrap:wrap;row-gap:6px}}

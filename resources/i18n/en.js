@@ -1547,7 +1547,7 @@ var L = {
     "name": "Everything",
     "price": "$9.97",
     "tag": "Tier 3",
-    "d": "Everything in the Toolkit, plus the Landlord Toolkit.",
+    "d": "Everything in the Toolkit, plus the Landlord Toolkit and the Dropshipping Research Kit.",
     "inside": [
      "Everything in the Toolkit",
      "Landlord Toolkit: tenant screening checklist, move-in and move-out inspection checklist, rent ledger",

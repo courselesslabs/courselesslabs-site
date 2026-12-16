@@ -1380,7 +1380,7 @@ var L = {
     "name": "Completo",
     "price": "$9.97",
     "tag": "Nivel 3",
-    "d": "Todo lo del Kit, más el kit para arrendadores.",
+    "d": "Todo lo del Kit, más el kit para arrendadores y el kit de investigación de dropshipping.",
     "inside": [
      "Todo lo del Kit",
      "Kit para arrendadores: lista para evaluar inquilinos, lista de inspección de entrada y salida, registro de rentas",

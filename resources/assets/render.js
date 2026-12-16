@@ -237,7 +237,7 @@ function glossaryList(L, ctx, EN, keys) {
   var all = {}; (keys || []).forEach(function (k) { all[k] = 1; }); for (var k in ctx.used) all[k] = 1;
   var list = Object.keys(all).map(function (k) { return [k, L.glossary[k] || EN.glossary[k]]; }).filter(function (x) { return x[1]; })
     .sort(function (a, b) { return a[1].t.toLowerCase() < b[1].t.toLowerCase() ? -1 : 1; });
-  return '<div id="glossary"><p class="muted">' + esc(L.ui.glossaryIntro) + '</p><dl class="gloss">' +
+  return '<div class="glossary-list"><p class="muted">' + esc(L.ui.glossaryIntro) + '</p><dl class="gloss">' +
     list.map(function (x) { return '<div id="g-' + x[0] + '"><dt>' + esc(x[1].t) + "</dt><dd>" + esc(x[1].d) + "</dd></div>"; }).join("") + "</dl></div>";
 }
 
@@ -659,7 +659,6 @@ function guidePage(key, L, EN, langs) {
   if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h" class="accent-h">' + esc(L.ui2.stepsTitle) + "</h2>" + stepCards(P.steps, L, c, EN) + "</section>";
   h += viz(key, L) + dropViz(key, L);
   h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "");
-  h += interactive(key, L);
   if (key === "sourcing") h += tracker(L);
   h += learn("faq", esc(u.faqTitle), faqBlock(P));
   var used = Object.keys(c.used);
