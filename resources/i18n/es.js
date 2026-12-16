@@ -194,6 +194,7 @@ var L = {
       crumb: "Calculadora de tratos",
       h1: "Calculadora de tratos",
       lead: "Revisa si una casa funciona para rentar o para un flip.",
+      keyPoints: ["Ingresa precio, remodelación, valor y renta para ver los números.", "Mira flujo de efectivo, tasa de capitalización y rendimiento de una renta.", "Revisa un flip con la regla del 70%.", "Carga un ejemplo y luego prueba tus propios números."],
       intro: "Haz las cuentas de una casa antes de ofertar. Escribe el precio, la renta y los gastos, y mira si funciona para rentar o para un flip. Es para quien esté viendo su primera o su quinta propiedad y quiera entender los números, no solo confiar en la hoja de cálculo de alguien más.",
       howto: [
         "Empieza con uno de los ejemplos de abajo, o pulsa “Probar con mis números”.",
@@ -232,6 +233,7 @@ var L = {
       crumb: "Estrategia BRRRR",
       h1: "Estrategia BRRRR",
       lead: "Mira cuánto efectivo podría devolverte un refinanciamiento.",
+      keyPoints: ["BRRRR: comprar, remodelar, rentar, refinanciar y repetir.", "Mira cuánto efectivo podría devolverte un refinanciamiento.", "Mira el flujo de efectivo después de refinanciar.", "Prueba un valor más bajo para ver qué tan sensible es el plan."],
       intro: "BRRRR viene del inglés buy, rehab, rent, refinance, repeat: comprar, remodelar, rentar, refinanciar y repetir. Compras una casa que necesita trabajo, la arreglas, la rentas y luego la {{refinance|refinancias}} con base en el nuevo valor para sacar parte de tu efectivo y usarlo en la siguiente. Esta página es para quien ya oyó el término y quiere ver cómo se mueven los números de verdad.",
       howto: [
         "Carga un ejemplo o pulsa “Probar con mis números”.",
@@ -267,6 +269,7 @@ var L = {
       crumb: "Guía de wholesaling",
       h1: "Guía de wholesaling",
       lead: "Mira tu oferta máxima y la cuota que deja un trato.",
+      keyPoints: ["Un mayorista pone una propiedad bajo contrato y luego cede el contrato por una comisión.", "Encuentra tu oferta máxima y la comisión que deja un trato.", "Sé claro con los vendedores sobre la cesión.", "Las reglas varían según el estado."],
       intro: "El {{wholesaling}} consiste en poner una propiedad bajo contrato con un vendedor y luego pasarle ese contrato a un inversionista a cambio de una cuota, en lugar de comprar tú la casa. Muchas veces lo venden como una forma de empezar sin dinero. Esta guía explica cómo funciona de verdad, dónde sale mal y cómo revisar si un trato deja espacio para todos.",
       notice: "Algunos estados regulan el wholesaling o exigen una licencia de bienes raíces para parte o todo el proceso, y las reglas cambian. Revisa las reglas vigentes de tu estado, por ejemplo con la comisión de bienes raíces de tu estado, antes de anunciar una propiedad que no es tuya.",
       howto: [
@@ -303,6 +306,7 @@ var L = {
       crumb: "Guía de Sección 8",
       h1: "Guía de Sección 8",
       lead: "Consulta la renta justa de mercado de HUD por condado o código postal.",
+      keyPoints: ["Consulta la Renta Justa de Mercado de HUD por condado o código postal.", "El inquilino paga parte de la renta; la autoridad de vivienda paga el resto.", "La unidad debe pasar la inspección y la aprobación de la renta.", "Tú sigues evaluando a los inquilinos."],
       intro: "El programa de vales de elección de vivienda, conocido como Sección 8, ayuda a familias a pagar la renta en viviendas privadas. Una {{pha}} local paga parte de la renta directamente al arrendador. Esta guía es para dueños y futuros arrendadores que quieren entender cómo funciona y cómo se ven las rentas en su zona.",
       howto: [
         "Carga un ejemplo o pulsa “Probar con mis números”.",
@@ -376,6 +380,7 @@ var L = {
   },
 
   ui2: {
+    keyPoints: "Puntos clave", readMore: "Leer más", hubCalc: "Calculadora", hubGuide: "Guía",
     navPacks: "Paquetes",
     trackerTitle: "Registro de prospectos",
     trackerIntro: "Lleva una lista sencilla de prospectos. Se guarda solo en este navegador.",
@@ -391,6 +396,7 @@ var L = {
       desc: "Seis formas de encontrar propiedades, de recorrer barrios a sucesiones, con pros y contras honestos, y un registro sencillo que queda en tu navegador.",
       crumb: "Cómo encontrar tratos", h1: "Cómo encontrar tratos",
       lead: "Dónde encuentran propiedades los inversionistas y cuánto cuesta cada camino.",
+      keyPoints: ["Elige una o dos fuentes y trabájalas cada semana.", "Cada fuente cambia el equilibrio entre dinero, tiempo y competencia.", "Anota cada prospecto y da seguimiento con cortesía.", "Haz las cuentas antes de hacer una oferta."],
       intro: "Un “trato” suele ser una propiedad que puedes comprar a un precio que deja margen para reparaciones, costos y ganancia o flujo de efectivo. Los buenos tratos rara vez se publican a ese precio, así que los inversionistas buscan en varios lugares. Cada fuente cambia el equilibrio entre dinero, tiempo y competencia.",
       sections: [
         { h: "Recorrer barrios en auto", b: "Recorres barrios en auto o a pie y anotas casas que parecen vacías o descuidadas: patios crecidos, ventanas tapiadas, correo acumulado. Luego buscas al dueño y lo contactas. <strong>Pros:</strong> es barato y ves la propiedad tú mismo. <strong>Contras:</strong> es lento, muchos dueños no tienen interés, y debes respetar las reglas locales sobre contactar personas y entrar a propiedad ajena." },
@@ -418,6 +424,7 @@ var L = {
       desc: "Lo básico de las LLC para arrendadores: cuándo ayuda, cuándo no, el vencimiento anticipado, por qué el seguro va primero y qué preguntar a un CPA.",
       crumb: "Lo básico de las LLC", h1: "Lo básico de las LLC",
       lead: "Qué hace y qué no hace una LLC por una propiedad en renta.",
+      keyPoints: ["Una LLC puede ayudar a separar una renta de tus finanzas personales.", "No sustituye al seguro.", "Pasar una propiedad hipotecada a una LLC puede activar el vencimiento anticipado.", "Habla primero con un CPA o un abogado."],
       notice: "Información general, no asesoría legal ni fiscal. Las reglas de LLC, impuestos y préstamos varían según el estado y el prestamista. Habla con un CPA o un abogado antes de formar o transferir algo.",
       intro: "Una {{llc}} es una entidad comercial creada bajo la ley estatal. Algunos arrendadores tienen sus rentas en una LLC para separar la propiedad de sus finanzas personales. Puede ayudar en algunas situaciones y servir de poco en otras, y no reemplaza un buen seguro.",
       sections: [
@@ -439,6 +446,7 @@ var L = {
       desc: "Cómo funcionan las subastas de escrituras y gravámenes fiscales, riesgos como título, rescate y ocupación, y pasos de debida diligencia. Varía por estado.",
       crumb: "Escrituras y gravámenes", h1: "Escrituras y gravámenes fiscales",
       lead: "Cómo funcionan las ventas fiscales, qué puede salir mal y qué revisar primero.",
+      keyPoints: ["Las ventas de gravámenes venden la deuda; las de escrituras venden la propiedad.", "Los periodos de rescate pueden retrasar la propiedad o la posesión.", "Los problemas de título y los ocupantes son riesgos comunes.", "Las reglas varían por estado y condado; haz tu debida diligencia."],
       notice: "Información general, no asesoría legal. Las reglas de ventas fiscales, periodos de rescate y plazos varían mucho según el estado y el condado. Revisa las reglas del condado y consulta a un abogado local o a una compañía de títulos antes de ofertar.",
       intro: "Cuando el dueño de una propiedad no paga los impuestos prediales, el gobierno local puede terminar vendiendo la deuda fiscal o la propiedad para recuperarlos. Son subastas públicas, a menudo en línea. Pueden parecer baratas, pero los riesgos son reales.",
       sections: [

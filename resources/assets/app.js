@@ -35,9 +35,9 @@ function applyNiche() {
 function ctx() { return { states: states }; }
 var openLearn = {};
 function renderAll(focusSel) {
-  Array.prototype.forEach.call(app.querySelectorAll("details.learn"), function (d) { openLearn[d.id] = d.open; });
+  Array.prototype.forEach.call(app.querySelectorAll("details.learn, details.acc"), function (d) { openLearn[d.id] = d.open; });
   app.innerHTML = R.page(KEY, L, EN, ctx(), LANGS, state);
-  Array.prototype.forEach.call(app.querySelectorAll("details.learn"), function (d) { if (openLearn[d.id]) d.open = true; });
+  Array.prototype.forEach.call(app.querySelectorAll("details.learn, details.acc"), function (d) { if (openLearn[d.id]) d.open = true; });
   applyNiche();
   if (window.CLChart) window.CLChart.mount();
   document.documentElement.lang = L.code;

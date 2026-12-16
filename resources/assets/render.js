@@ -242,7 +242,8 @@ function toolPage(key, L, EN, ctx, langs, state) {
   var h = "";
   h += pagebar(L, key, langs, P.crumb);
   h += '<header class="res-hero"><p class="eyebrow">' + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + terms(P.lead || P.intro, L, c, EN) + "</p></header>";
-  if (P.notice) h += '<aside class="notice" role="note"><p>' + terms(P.notice, L, c, EN) + "</p></aside>";
+  h += keyPoints(P, L);
+  if (P.notice) h += callout(terms(P.notice, L, c, EN));
   h += '<section class="sec calc-sec" id="calc" aria-labelledby="calc-h"><h2 id="calc-h" class="sr-only">' + esc(u.calcTitle) + '</h2>' +
     '<div class="tool-actions"><div class="ex-chips" role="group" aria-label="' + esc(u.examplesTitle) + '">' + P.examples.map(function (e, i) {
       return '<button type="button" class="chip" data-example="' + i + '" aria-pressed="' + (state.example === i) + '">' + esc(fill(u.exampleChip, { name: e.name })) + "</button>";
@@ -253,7 +254,7 @@ function toolPage(key, L, EN, ctx, langs, state) {
     '<div class="glass results" id="results" aria-labelledby="res-h"><h3 class="r-title" id="res-h">' + esc(u.resultsTitle) + '</h3><div id="results-body">' + results(key, L, state.v, state.s8) + "</div></div></div></section>";
   h += disclaimerBox(L);
   h += '<div class="learn-list">';
-  h += learn("how", esc(u.howToTitle), '<ol class="steps">' + P.howto.map(function (s) { return "<li>" + terms(s, L, c, EN) + "</li>"; }).join("") + "</ol>");
+  h += learn("how", esc(u.howToTitle), stepCards(P.howto, L, c, EN));
   h += learn("examples", esc(u.examplesTitle), '<div class="ex-grid">' + P.examples.map(function (e, i) {
     return '<article class="glass ex"><h3>' + esc(e.title) + "</h3><p>" + terms(e.story, L, c, EN) + '</p><button type="button" class="btn btn-outline btn-sm" data-example="' + i + '" aria-pressed="' + (state.example === i) + '">' + esc(fill(u.loadExample, { name: e.name })) + "</button></article>";
   }).join("") + '</div><p class="muted small">' + esc(u.examplesNote) + "</p>");
@@ -271,7 +272,8 @@ function hubCard(L, key, img) {
   var cd = L.hub.cards[key], u = L.ui;
   return '<li><a class="glass hub-card" href="' + PAGES[key].path + '">' +
     (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel" }[key] || "doc") + "</span>") +
-    '<h3>' + esc(cd.t) + '&nbsp;<span class="hub-go" aria-hidden="true">→</span></h3></a></li>';
+    '<div class="hub-txt"><h3>' + esc(cd.t) + '&nbsp;<span class="hub-go" aria-hidden="true">→</span></h3>' + (cd.d ? '<p class="hub-d">' + esc(cd.d) + '</p>' : "") +
+    '<span class="hub-tag">' + esc(PAGES[key].kind === "tool" ? (L.ui2.hubCalc || "") : (L.ui2.hubGuide || "")) + "</span></div></a></li>";
 }
 function soonCard(L, key) {
   var cd = L.hub.cards[key];
@@ -335,6 +337,34 @@ function legalPage(key, L, EN, langs) {
   return h;
 }
 
+/* ---------- resources-v3: readability components ---------- */
+var RICON = {
+  check: '<svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  caution: '<svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+  info: '<svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  list: '<svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>'
+};
+function keyPoints(P, L) {
+  if (!P.keyPoints || !P.keyPoints.length) return "";
+  return '<aside class="glass keypoints" aria-labelledby="kp-h"><p class="kp-h" id="kp-h">' + RICON.list + esc(L.ui2.keyPoints) + '</p><ul>' +
+    P.keyPoints.map(function (k) { return "<li>" + RICON.check + "<span>" + esc(k) + "</span></li>"; }).join("") + "</ul></aside>";
+}
+function callout(html) {
+  return '<aside class="callout" role="note"><span class="callout-ico">' + RICON.info + "</span><p>" + html + "</p></aside>";
+}
+function stepCards(items, L, c, EN) {
+  return '<ol class="step-cards">' + items.map(function (s) { return "<li>" + terms(s, L, c, EN) + "</li>"; }).join("") + "</ol>";
+}
+/* Split a section body into intro + pros + cons when it has Pros/Cons (EN) or Pros/Contras (ES). */
+function prosecons(b, L, c, EN) {
+  var m = b.match(/^([\s\S]*?)<strong>(?:Pros):<\/strong>\s*([\s\S]*?)\s*<strong>(?:Cons|Contras):<\/strong>\s*([\s\S]*)$/);
+  if (!m) return '<p>' + terms(b, L, c, EN) + "</p>";
+  var es = L.code === "es";
+  return (m[1].trim() ? '<p>' + terms(m[1].trim(), L, c, EN) + "</p>" : "") +
+    '<div class="pc"><div class="pc-card pc-pro"><p class="pc-h">' + RICON.check + (es ? "Pros" : "Pros") + "</p><p>" + terms(m[2].trim(), L, c, EN) + "</p></div>" +
+    '<div class="pc-card pc-con"><p class="pc-h">' + RICON.caution + (es ? "Contras" : "Cons") + "</p><p>" + terms(m[3].trim(), L, c, EN) + "</p></div></div>";
+}
+
 /* ---------- resources-v2: guide pages, packs, soft pack card ---------- */
 function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
@@ -358,13 +388,17 @@ function guidePage(key, L, EN, langs) {
   var P = L.guides[key], u = L.ui, c = { n: 0, used: {} };
   var h = pagebar(L, key, langs, P.crumb);
   h += '<header class="res-hero"><p class="eyebrow">' + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + esc(P.lead) + "</p></header>";
-  if (P.notice) h += '<aside class="notice" role="note"><p>' + esc(P.notice) + "</p></aside>";
-  h += '<div class="guide"><p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" + P.sections.map(function (s) {
-    return '<div class="g-sec"><h2>' + esc(s.h) + "</h2><p>" + terms(s.b, L, c, EN) + "</p></div>";
+  h += keyPoints(P, L);
+  if (P.notice) h += callout(esc(P.notice));
+  h += '<div class="guide g-read"><p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" + "</div>";
+  h += '<div class="g-list">' + P.sections.map(function (s, i) {
+    var inner = prosecons(s.b, L, c, EN);
+    if (key === "sourcing") return '<section class="g-sec g-open"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
+    return '<details class="acc g-acc" id="sec-' + i + '"><summary><span>' + esc(s.h) + '</span></summary><div class="acc-body">' + inner + "</div></details>";
   }).join("") + "</div>";
-  if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h">' + esc(L.ui2.stepsTitle) + '</h2><ol class="steps">' + P.steps.map(function (s) { return "<li>" + terms(s, L, c, EN) + "</li>"; }).join("") + "</ol></section>";
+  if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h" class="accent-h">' + esc(L.ui2.stepsTitle) + "</h2>" + stepCards(P.steps, L, c, EN) + "</section>";
   if (key === "sourcing") h += tracker(L);
-  h += '<section class="sec" aria-labelledby="faq-h"><h2 id="faq-h" class="faq-h">' + esc(u.faqTitle) + "</h2>" + faqBlock(P) + "</section>";
+  h += learn("faq", esc(u.faqTitle), faqBlock(P));
   var used = Object.keys(c.used);
   if (used.length) h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, used));
   h += disclaimerBox(L);
@@ -374,12 +408,13 @@ function guidePage(key, L, EN, langs) {
 function packsPage(L, langs) {
   var K = L.packs;
   var h = pagebar(L, "packs", langs, null);
-  h += '<header class="res-hero"><p class="eyebrow">' + esc(K.priceNote) + "</p><h1>" + esc(K.h1) + '</h1><p class="lead">' + esc(K.lead) + '</p><p class="muted">' + esc(K.intro) + "</p>" + (K.compare ? '<p class="pack-compare">' + esc(K.compare) + "</p>" : "") + "</header>";
+  h += '<header class="res-hero"><p class="eyebrow">' + esc(K.priceNote) + "</p><h1>" + esc(K.h1) + '</h1><p class="lead">' + esc(K.lead) + '</p><p class="muted">' + esc(K.intro) + "</p></header>";
+  if (K.compare) h += '<div class="guru-band"><p>' + esc(K.compare).replace(/(\$97\+|\$2\.47)/g, '<span class="guru-hl">$1</span>') + "</p></div>";
   h += '<ul class="pack-grid">' + K.items.map(function (p) {
     var id = "pk-" + p.id;
-    return '<li class="glass pack" id="' + esc(p.id) + '"><p class="pack-tag">' + esc(p.tag) + '</p><h2>' + esc(p.name) + '</h2><p class="pack-price">' + esc(p.price) + '</p><p class="muted">' + esc(p.d) + "</p>" +
+    return '<li class="glass pack' + (p.id === "toolkit" ? " is-mid" : "") + '" id="' + esc(p.id) + '"><p class="pack-tag">' + esc(p.tag) + '</p><h2>' + esc(p.name) + '</h2><p class="pack-price">' + esc(p.price) + '</p><p class="muted pack-d">' + esc(p.d) + "</p>" +
       '<h3>' + esc(K.inside) + '</h3><ul class="pack-in">' + p.inside.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-      '<h3>' + esc(K.notTitle) + '</h3><ul class="pack-not">' + p.not.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      
       '<form class="pack-notify" data-notify data-pack="' + esc(p.name) + '" novalidate>' +
       '<p class="pack-soon">' + esc(K.notify) + "</p>" +
       '<label for="' + id + '">' + esc(K.emailLabel) + ' <span class="guru-opt">' + esc(K.emailOpt) + "</span></label>" +
@@ -388,7 +423,10 @@ function packsPage(L, langs) {
       '<input type="text" name="_honey" class="guru-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<p class="guru-msg" role="status" aria-live="polite"></p></form></li>';
   }).join("") + "</ul>";
-  h += '<section class="glass why" aria-labelledby="why-h"><h2 id="why-h">' + esc(K.whyH) + "</h2><p>" + esc(K.why) + "</p></section>";
+  h += '<div class="packs-more"><details class="acc" id="what-not"><summary><span>' + esc(K.notTitle) + '</span></summary><div class="acc-body packs-not"><ul class="packs-not-cols">' + K.items.map(function (p) {
+    return '<li><p class="packs-not-h">' + esc(p.name) + '</p><ul class="pack-not">' + p.not.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></li>";
+  }).join("") + '</ul></div></details>' +
+    '<details class="acc" id="why"><summary><span>' + esc(K.whyH) + '</span></summary><div class="acc-body"><p>' + esc(K.why) + "</p></div></details></div>";
   h += disclaimerBox(L);
   return h;
 }

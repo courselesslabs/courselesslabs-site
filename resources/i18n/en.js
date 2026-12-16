@@ -200,6 +200,7 @@ var L = {
       crumb: "Deal Calculator",
       h1: "Deal Calculator",
       lead: "Check if a house works as a rental or a flip.",
+      keyPoints: ["Enter price, rehab, value and rent to see the numbers.", "See cash flow, cap rate and cash-on-cash for a rental.", "Check a flip with the 70% rule.", "Load an example, then try your own numbers."],
       intro: "Run the numbers on a house before you make an offer. Enter the price, rent and costs, and see whether it works as a rental or a flip. It’s for anyone looking at their first or fifth property who wants to understand the math, not just trust someone else’s spreadsheet.",
       howto: [
         "Start with one of the examples below, or press “Try with my numbers.”",
@@ -238,6 +239,7 @@ var L = {
       crumb: "BRRRR Strategy",
       h1: "BRRRR strategy",
       lead: "See how much cash a refinance could give back.",
+      keyPoints: ["BRRRR: buy, rehab, rent, refinance, repeat.", "See how much cash a refinance could give back.", "See cash flow after the refinance.", "Test a lower value to see how sensitive the plan is."],
       intro: "BRRRR stands for buy, rehab, rent, refinance, repeat. You buy a house that needs work, fix it up, rent it out, then {{refinance}} based on the higher value to pull some of your cash back out for the next one. This page is for anyone who has heard the term and wants to see how the numbers actually move.",
       howto: [
         "Load an example, or press “Try with my numbers.”",
@@ -273,6 +275,7 @@ var L = {
       crumb: "Wholesaling Guide",
       h1: "Wholesaling guide",
       lead: "See your highest offer and the fee a deal leaves.",
+      keyPoints: ["A wholesaler contracts a property, then assigns the contract for a fee.", "Find your highest offer and the fee a deal leaves.", "Be upfront with sellers about assigning.", "Rules vary by state."],
       intro: "{{wholesaling|Wholesaling}} means putting a property under contract with a seller, then passing that contract to an investor for a fee instead of buying the house yourself. It’s often pitched as a no-money way to start. This guide explains how it actually works, where it goes wrong, and how to check whether a deal leaves room for everyone.",
       notice: "Some states regulate wholesaling or require a real estate license for some or all of it, and the rules change. Check your state’s current rules, for example with your state’s real estate commission, before you market a property you don’t own.",
       howto: [
@@ -309,6 +312,7 @@ var L = {
       crumb: "Section 8 Guide",
       h1: "Section 8 guide",
       lead: "Look up HUD Fair Market Rent by county or ZIP.",
+      keyPoints: ["Look up HUD Fair Market Rent by county or ZIP.", "The tenant pays part of the rent; the housing authority pays the rest.", "Units must pass inspection and rent approval.", "You still screen tenants yourself."],
       intro: "The Housing Choice Voucher program, often called Section 8, helps families pay rent in private homes. A local {{pha}} pays part of the rent straight to the landlord. This guide is for owners and future landlords who want to understand how it works and what rent levels look like in their area.",
       howto: [
         "Load an example, or press “Try with my numbers.”",
@@ -383,6 +387,7 @@ var L = {
 
   /* ---- resources-v2 ---- */
   ui2: {
+    keyPoints: "Key points", readMore: "Read more", hubCalc: "Calculator", hubGuide: "Guide",
     navPacks: "Packs",
     trackerTitle: "Lead tracker",
     trackerIntro: "Keep a simple list of leads. It is saved only in this browser.",
@@ -398,6 +403,7 @@ var L = {
       desc: "Six ways investors find properties, from driving for dollars to probate, with honest pros and cons, plus a simple lead tracker that stays in your browser.",
       crumb: "Deal Sourcing", h1: "Deal Sourcing",
       lead: "Where investors find properties, and what each way really costs.",
+      keyPoints: ["Pick one or two sources and work them every week.", "Each source trades money, time and competition.", "Log every lead and follow up politely.", "Run the numbers before you make an offer."],
       intro: "A “deal” usually means a property you can buy at a price that leaves room for repairs, costs and profit or cash flow. Good deals are rarely listed at that price, so investors look in several places. Each source trades money, time and competition differently.",
       sections: [
         { h: "Driving for dollars", b: "You drive or walk neighborhoods and note houses that look vacant or neglected: overgrown yards, boarded windows, piled-up mail. Then you look up the owner and reach out. <strong>Pros:</strong> cheap, and you see the property yourself. <strong>Cons:</strong> slow, many owners aren’t interested, and you must follow local rules on contacting people and on trespassing." },
@@ -425,6 +431,7 @@ var L = {
       desc: "Plain-English LLC basics for landlords: when an LLC helps, when it doesn't, the due-on-sale clause, why insurance comes first, and what to ask a CPA.",
       crumb: "LLC Basics", h1: "LLC Basics",
       lead: "What an LLC does and doesn’t do for a rental.",
+      keyPoints: ["An LLC can help separate a rental from your personal finances.", "It is not a substitute for insurance.", "Moving a mortgaged property into an LLC can raise the due-on-sale clause.", "Talk to a CPA or attorney first."],
       notice: "General information, not legal or tax advice. LLC, tax and lending rules vary by state and by lender. Talk to a CPA or attorney before you form or transfer anything.",
       intro: "An {{llc}} is a business entity formed under state law. Some landlords hold rentals in an LLC to separate the property from their personal finances. It can help in some situations and do little in others, and it is not a replacement for good insurance.",
       sections: [
@@ -446,6 +453,7 @@ var L = {
       desc: "How tax deed and lien auctions work, risks like title problems, redemption periods and occupied homes, and due-diligence steps. Rules vary by state.",
       crumb: "Tax Deeds & Liens", h1: "Tax Deeds & Liens",
       lead: "How tax sales work, what can go wrong, and what to check first.",
+      keyPoints: ["Tax lien sales sell the debt; tax deed sales sell the property.", "Redemption periods can delay ownership or possession.", "Title problems and occupants are common risks.", "Rules vary by state and county; do your due diligence."],
       notice: "General information, not legal advice. Tax sale rules, redemption periods and deadlines vary widely by state and county. Check the county’s rules and talk to a local attorney or title company before bidding.",
       intro: "When a property owner doesn’t pay property taxes, the local government can eventually sell the tax debt or the property to recover it. These sales are public auctions, often online. They can look cheap, but the risks are real.",
       sections: [
