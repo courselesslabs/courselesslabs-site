@@ -1,0 +1,37 @@
+# Refreshes resources/data/rates.json once a day from public, no-key sources (FRED CSV downloads).
+# Commits as Courseless Labs using the built-in GITHUB_TOKEN. No secrets are used.
+name: Update rates data
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # daily, 09:17 UTC (18:17 JST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Fetch latest rates
+        run: node tools/update-rates.js
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- resources/data/rates.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "Courseless Labs"
+          git config user.email "hello@courselesslabs.com"
+          git add resources/data/rates.json
+          git commit -m "Update rates and inflation data"
+          git push

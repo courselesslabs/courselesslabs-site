@@ -23,6 +23,7 @@ var L = {
     loadExample: "Load {name}’s numbers",
     loaded: "Loaded {name}’s numbers into the calculator.",
     tryMine: "Try with my numbers",
+    exampleChip: "Example: {name}",
     tryMineDone: "Cleared the example. Enter your own numbers.",
     calcTitle: "Calculator",
     resultsTitle: "Results",
@@ -145,7 +146,9 @@ var L = {
     title: "Free Real Estate Investing Calculators and Guides",
     desc: "Free real estate tools: a rental deal calculator, BRRRR calculator, wholesaling guide and Section 8 rent calculator, in English and Spanish.",
     h1: "Free resources",
-    intro: "Plain-English calculators and guides for learning real estate investing by doing the math yourself. Free, no sign-up, and nothing you type leaves your browser.",
+    intro: "Free calculators and guides. Pick a topic.",
+    all: "All", filterLabel: "Filter by topic",
+    niches: { realestate: "Real Estate", financing: "Financing", dropshipping: "Dropshipping", sidebusiness: "Side Business", basics: "Investing Basics" },
     groupRE: "Real Estate",
     cards: {
       deal: { t: "Deal Calculator", d: "Check a rental or a flip: cash flow, cap rate, cash-on-cash and the 70% rule." },
@@ -154,7 +157,18 @@ var L = {
       section8: { t: "Section 8 Guide", d: "How vouchers work for landlords, plus HUD Fair Market Rent by county or ZIP." },
       sourcing: { t: "Deal Sourcing", d: "Where investors find properties." },
       llc: { t: "LLC Guide", d: "What an LLC does and doesn’t do for a rental." },
-      taxdeeds: { t: "Tax Deeds & Liens", d: "How tax sales work, and the risks." }
+      taxdeeds: { t: "Tax Deeds & Liens", d: "How tax sales work, and the risks." },
+      mortgage: { t: "Mortgage Basics" },
+      credit: { t: "Credit Scores" },
+      ratesbasic: { t: "Reading Interest Rates" },
+      dsbasics: { t: "Dropshipping Basics" },
+      dsproducts: { t: "Finding Products" },
+      dsmargins: { t: "Margins and Fees" },
+      sideideas: { t: "Side Business Ideas" },
+      sidecosts: { t: "Startup Costs" },
+      budget: { t: "Budgeting" },
+      compound: { t: "Compound Growth" },
+      risk: { t: "Risk and Diversification" }
     }
   },
   pages: {
@@ -163,6 +177,7 @@ var L = {
       desc: "Free rental property calculator: cash flow, cap rate, cash-on-cash return and the 70% rule max offer, plus a flip check and your state’s tax rate.",
       crumb: "Deal Calculator",
       h1: "Deal Calculator",
+      lead: "Check if a house works as a rental or a flip.",
       intro: "Run the numbers on a house before you make an offer. Enter the price, rent and costs, and see whether it works as a rental or a flip. It’s for anyone looking at their first or fifth property who wants to understand the math, not just trust someone else’s spreadsheet.",
       howto: [
         "Start with one of the examples below, or press “Try with my numbers.”",
@@ -200,6 +215,7 @@ var L = {
       desc: "Free BRRRR calculator: buy, rehab, rent, refinance, repeat. See cash left in the deal, refinance cash-out and cash flow after the refi.",
       crumb: "BRRRR Strategy",
       h1: "BRRRR strategy",
+      lead: "See how much cash a refinance could give back.",
       intro: "BRRRR stands for buy, rehab, rent, refinance, repeat. You buy a house that needs work, fix it up, rent it out, then {{refinance}} based on the higher value to pull some of your cash back out for the next one. This page is for anyone who has heard the term and wants to see how the numbers actually move.",
       howto: [
         "Load an example, or press “Try with my numbers.”",
@@ -234,6 +250,7 @@ var L = {
       desc: "How wholesaling real estate works in plain English: contracts, assignment fees, earnest money and MAO, plus a free calculator for your max offer and fee.",
       crumb: "Wholesaling Guide",
       h1: "Wholesaling guide",
+      lead: "See your highest offer and the fee a deal leaves.",
       intro: "{{wholesaling|Wholesaling}} means putting a property under contract with a seller, then passing that contract to an investor for a fee instead of buying the house yourself. It’s often pitched as a no-money way to start. This guide explains how it actually works, where it goes wrong, and how to check whether a deal leaves room for everyone.",
       notice: "Some states regulate wholesaling or require a real estate license for some or all of it, and the rules change. Check your state’s current rules, for example with your state’s real estate commission, before you market a property you don’t own.",
       howto: [
@@ -269,6 +286,7 @@ var L = {
       desc: "See HUD Fair Market Rent by county or ZIP and bedroom count, plus a plain-English Section 8 guide for landlords: vouchers, inspections and HAP.",
       crumb: "Section 8 Guide",
       h1: "Section 8 guide",
+      lead: "Look up HUD Fair Market Rent by county or ZIP.",
       intro: "The Housing Choice Voucher program, often called Section 8, helps families pay rent in private homes. A local {{pha}} pays part of the rent straight to the landlord. This guide is for owners and future landlords who want to understand how it works and what rent levels look like in their area.",
       howto: [
         "Load an example, or press “Try with my numbers.”",

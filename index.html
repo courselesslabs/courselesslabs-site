@@ -57,52 +57,45 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="./" aria-label="Courseless Labs home"><img src="assets/mark-96.png" width="36" height="36" alt="" class="brand-mark"><span class="brand-name">Courseless Labs</span></a>
-    <nav class="nav" aria-label="Main"><a href="/resources/">Resources</a><a href="#products" data-scroll="products">Curb Appeal</a><a class="nav-ig" href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener">Instagram</a></nav>
+    <nav class="nav" aria-label="Main"><a href="/resources/">Resources</a><a class="nav-ig" href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
 </header>
 <main>
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <p class="hero-tag">Be your own guru.</p>
-    <h1>Simulators that let you practice <span class="grad">real-world investing.</span></h1>
-    <div class="cta-row">
-      <a class="btn btn-accent" href="#products" data-scroll="products">See what we’re building</a>
+<section class="hero hero-home" id="top">
+  <div class="wrap hero-grid-home">
+    <div class="hero-copy">
+      <p class="hero-tag">Courseless Labs</p>
+      <h1>Be your own <span class="grad">guru.</span></h1>
+      <p class="hero-sub">Skip the guru courses and learn by doing, free.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent btn-lg" href="/resources/">Free Resources <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="images/hero-blueprint.webp" srcset="images/hero-blueprint-640.webp 368w, images/hero-blueprint.webp 737w" sizes="(min-width:900px) 520px, 86vw" width="737" height="754" alt="Illustration: an orange blueprint drawing of a house with a tape measure, ruler and pencil, and a stack of textbooks set aside." fetchpriority="high" decoding="async">
     </div>
   </div>
 </section>
 
-<section class="products" id="products">
+<section class="home-res" aria-labelledby="res-h">
   <div class="wrap">
-    <p class="eyebrow">What we’re building</p>
-    <h2>Learn it by doing it.</h2>
-    <!-- Cards are generated from the PRODUCTS array in js/main.js. See the comment there for how to add one. -->
-    <div class="grid" id="product-grid">
-      <noscript>
-        <article class="card"><div class="card-art"><picture><source type="image/webp" srcset="images/curb-appeal-thumb-640.webp 640w, images/curb-appeal-thumb.webp 1280w" sizes="(min-width:820px) 600px, 100vw"><img src="images/curb-appeal-thumb.jpg" srcset="images/curb-appeal-thumb-640.jpg 640w, images/curb-appeal-thumb.jpg 1280w" sizes="(min-width:820px) 600px, 100vw" width="1280" height="720" alt="Concept art: a person holding a tablet on a golden-hour suburban street, looking at a run-down house among well-kept neighbors." loading="lazy" decoding="async"></picture><span class="concept-tag">Concept art</span></div><div class="card-body"><span class="badge badge-live">In development</span><h3>Curb Appeal</h3><p>A real-estate investing simulator with a pseudo-realistic look and hands-on tasks.</p><a class="btn btn-accent btn-sm" href="curb-appeal/">Explore Curb Appeal</a></div></article>
-      </noscript>
-    </div>
-  </div>
-</section>
-
-<section class="why" id="why">
-  <div class="wrap">
-    <div class="why-panel">
-    <p class="eyebrow eyebrow-dark">Why Courseless</p>
-    <h2>Learning to invest shouldn’t come with a hefty course fee.</h2>
-    <p class="lead">Our simulators let you try, fumble, and try again at your own pace, with no lectures and no pressure. No gurus required.</p>
-    <ul class="pills">
-      <li>Learn by doing</li>
-      <li>Your own pace</li>
-      <li>A fraction of the cost</li>
+    <h2 id="res-h" class="sr-only">Free resources</h2>
+    <ul class="res-row">
+      <li><a class="res-tile" href="/resources/deal-calculator/"><img class="tile-img" src="images/res-icon-deal.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><span>Deal Calculator</span></a></li>
+      <li><a class="res-tile" href="/resources/brrrr/"><img class="tile-img" src="images/res-icon-brrrr.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><span>BRRRR Strategy</span></a></li>
+      <li><a class="res-tile" href="/resources/wholesaling/"><img class="tile-img" src="images/res-icon-wholesaling.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><span>Wholesaling Guide</span></a></li>
+      <li><a class="res-tile" href="/resources/section-8/"><img class="tile-img" src="images/res-icon-section8.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><span>Section 8 Guide</span></a></li>
     </ul>
+    <div class="home-extra">
+      <a class="works" href="curb-appeal/"><img class="works-img" src="images/curb-appeal-thumb-320.webp" width="320" height="180" alt="" loading="lazy" decoding="async"><span class="works-body"><span class="works-label">In the works</span><span class="works-text">Curb Appeal, put it into practice</span></span><span class="works-go" aria-hidden="true">→</span></a>
+      <a class="rates-mini glass" href="/resources/#g-financing" aria-label="Rates and inflation: see the chart in Resources">
+        <span class="works-label">Rates &amp; inflation</span>
+        <div class="rates" data-rates data-size="mini"></div>
+      </a>
     </div>
   </div>
 </section>
-
-<!-- "Follow the build" section merged into the footer (Instagram link).
-     EMAIL SIGNUP (parked): to bring it back, add a section with a form id="signup-form", an input named "email" and a
-     <p id="form-msg" role="status"></p>, then un-comment SIGNUP_ENDPOINT and setupSignup() in js/main.js. -->
 
 </main>
 <footer class="site-footer">
@@ -126,6 +119,6 @@
     <p class="copy">© 2026 Courseless Labs</p>
   </div>
 </footer>
-<script src="js/main.js"></script>
+<script src="/resources/assets/chart.js?v=20261216d" defer></script>
 </body>
 </html>

@@ -218,57 +218,80 @@ function stateBox(key, L, ctx, st) {
       ((key === "deal" || key === "brrrr") ? '<button type="button" class="btn btn-outline btn-sm" id="use-tax">' + esc(u.useTaxRate) + "</button>" : "") +
       '<p class="st-source">' + esc(u.stSource) + ' <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">census.gov</a></p>';
   }
-  return '<section class="sec" id="area" aria-labelledby="area-h"><h2 id="area-h">' + esc(u.areaTitle) + "</h2><p class=\"muted\">" + esc(u.areaIntro) + '</p><div class="glass st-box"><div class="field"><label for="ctx-st">' + esc(u.stateLabel) + '</label><select id="ctx-st">' + opts + '</select></div><div id="st-body">' + body + "</div></div></section>";
+  return '<div class="st-wrap" id="area"><p class="muted">' + esc(u.areaIntro) + '</p><div class="glass st-box"><div class="field"><label for="ctx-st">' + esc(u.stateLabel) + '</label><select id="ctx-st">' + opts + '</select></div><div id="st-body">' + body + "</div></div></div>";
 }
 
 function glossaryList(L, ctx, EN, keys) {
   var all = {}; (keys || []).forEach(function (k) { all[k] = 1; }); for (var k in ctx.used) all[k] = 1;
   var list = Object.keys(all).map(function (k) { return [k, L.glossary[k] || EN.glossary[k]]; }).filter(function (x) { return x[1]; })
     .sort(function (a, b) { return a[1].t.toLowerCase() < b[1].t.toLowerCase() ? -1 : 1; });
-  return '<section class="sec" id="glossary" aria-labelledby="gl-h"><h2 id="gl-h">' + esc(L.ui.glossaryTitle) + '</h2><p class="muted">' + esc(L.ui.glossaryIntro) + '</p><dl class="gloss">' +
-    list.map(function (x) { return '<div id="g-' + x[0] + '"><dt>' + esc(x[1].t) + "</dt><dd>" + esc(x[1].d) + "</dd></div>"; }).join("") + "</dl></section>";
+  return '<div id="glossary"><p class="muted">' + esc(L.ui.glossaryIntro) + '</p><dl class="gloss">' +
+    list.map(function (x) { return '<div id="g-' + x[0] + '"><dt>' + esc(x[1].t) + "</dt><dd>" + esc(x[1].d) + "</dd></div>"; }).join("") + "</dl></div>";
 }
 
 /* ---------- pages ---------- */
+function learn(id, title, body) {
+  return '<details class="learn" id="' + id + '"><summary><span>' + title + '</span></summary><div class="learn-body">' + body + "</div></details>";
+}
 function toolPage(key, L, EN, ctx, langs, state) {
   var P = L.pages[key], PE = EN.pages[key], u = L.ui, c = { n: 0, used: {} };
   var h = "";
   h += pagebar(L, key, langs, P.crumb);
-  h += '<header class="res-hero"><p class="eyebrow">' + esc(u.free) + " · " + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + terms(P.intro, L, c, EN) + "</p></header>";
+  h += '<header class="res-hero"><p class="eyebrow">' + esc(u.free) + " · " + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + terms(P.lead || P.intro, L, c, EN) + "</p></header>";
   if (P.notice) h += '<aside class="notice" role="note"><p>' + terms(P.notice, L, c, EN) + "</p></aside>";
-  h += disclaimerBox(L);
-  h += '<section class="sec" aria-labelledby="how-h"><h2 id="how-h">' + esc(u.howToTitle) + '</h2><ol class="steps">' + P.howto.map(function (s) { return "<li>" + terms(s, L, c, EN) + "</li>"; }).join("") + "</ol></section>";
-  h += '<section class="sec" aria-labelledby="ex-h"><h2 id="ex-h">' + esc(u.examplesTitle) + '</h2><div class="ex-grid">' + P.examples.map(function (e, i) {
-    return '<article class="glass ex"><h3>' + esc(e.title) + "</h3><p>" + terms(e.story, L, c, EN) + '</p><button type="button" class="btn btn-outline btn-sm" data-example="' + i + '" aria-pressed="' + (state.example === i) + '">' + esc(fill(u.loadExample, { name: e.name })) + "</button></article>";
-  }).join("") + '</div><p class="muted small">' + esc(u.examplesNote) + '</p><p><button type="button" class="btn btn-accent" id="try-mine">' + esc(u.tryMine) + '</button></p><p class="sr-only" id="calc-status" role="status" aria-live="polite"></p></section>';
-  h += '<section class="sec" id="calc" aria-labelledby="calc-h"><h2 id="calc-h">' + esc(u.calcTitle) + '</h2><div class="calc">' +
+  h += '<section class="sec calc-sec" id="calc" aria-labelledby="calc-h"><h2 id="calc-h" class="sr-only">' + esc(u.calcTitle) + '</h2>' +
+    '<div class="tool-actions"><div class="ex-chips" role="group" aria-label="' + esc(u.examplesTitle) + '">' + P.examples.map(function (e, i) {
+      return '<button type="button" class="chip" data-example="' + i + '" aria-pressed="' + (state.example === i) + '">' + esc(fill(u.exampleChip, { name: e.name })) + "</button>";
+    }).join("") + '</div><button type="button" class="btn btn-outline btn-sm" id="try-mine">' + esc(u.tryMine) + '</button></div>' +
+    '<p class="sr-only" id="calc-status" role="status" aria-live="polite"></p>' +
+    '<div class="calc">' +
     (key === "section8" ? s8form(L, state.v, ctx) : form(key, L, state.v)) +
     '<div class="glass results" id="results" aria-labelledby="res-h"><h3 class="r-title" id="res-h">' + esc(u.resultsTitle) + '</h3><div id="results-body">' + results(key, L, state.v, state.s8) + "</div></div></div></section>";
-  h += stateBox(key, L, ctx, state.ctxState);
-  h += '<section class="sec" aria-labelledby="guide-h"><h2 id="guide-h">' + esc(u.guideTitle) + '</h2><div class="guide">' + P.guide.filter(function (s) { return s.tier === "free" || (ctx.tiers && ctx.tiers[s.tier]); }).map(function (s) {
-    return '<div class="g-sec"><h3>' + esc(s.h) + "</h3><p>" + terms(s.b, L, c, EN) + "</p></div>";
-  }).join("") + "</div></section>";
-  h += '<section class="sec" aria-labelledby="faq-h"><h2 id="faq-h">' + esc(u.faqTitle) + '</h2><div class="faq">' + P.faq.map(function (f) { return "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>"; }).join("") + "</div></section>";
-  h += glossaryList(L, c, EN, P.terms || PE.terms);
   h += disclaimerBox(L);
+  h += '<div class="learn-list">';
+  h += learn("how", esc(u.howToTitle), '<ol class="steps">' + P.howto.map(function (s) { return "<li>" + terms(s, L, c, EN) + "</li>"; }).join("") + "</ol>");
+  h += learn("examples", esc(u.examplesTitle), '<div class="ex-grid">' + P.examples.map(function (e, i) {
+    return '<article class="glass ex"><h3>' + esc(e.title) + "</h3><p>" + terms(e.story, L, c, EN) + '</p><button type="button" class="btn btn-outline btn-sm" data-example="' + i + '" aria-pressed="' + (state.example === i) + '">' + esc(fill(u.loadExample, { name: e.name })) + "</button></article>";
+  }).join("") + '</div><p class="muted small">' + esc(u.examplesNote) + "</p>");
+  h += learn("guide", esc(u.guideTitle), (P.lead ? '<p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" : "") + '<div class="guide">' + P.guide.filter(function (s) { return s.tier === "free" || (ctx.tiers && ctx.tiers[s.tier]); }).map(function (s) {
+    return '<div class="g-sec"><h3>' + esc(s.h) + "</h3><p>" + terms(s.b, L, c, EN) + "</p></div>";
+  }).join("") + '</div><h3 class="faq-h" id="faq-h">' + esc(u.faqTitle) + '</h3><div class="faq">' + P.faq.map(function (f) { return "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>"; }).join("") + "</div>");
+  h += learn("state", esc(u.areaTitle), stateBox(key, L, ctx, state.ctxState));
+  h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, P.terms || PE.terms));
+  h += "</div>";
   return h;
 }
 
+function hubCard(L, key, img) {
+  var cd = L.hub.cards[key], u = L.ui;
+  return '<li><a class="glass hub-card" href="' + PAGES[key].path + '">' +
+    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : "") +
+    '<h3>' + esc(cd.t) + '&nbsp;<span class="hub-go" aria-hidden="true">→</span></h3></a></li>';
+}
+function soonCard(L, key) {
+  var cd = L.hub.cards[key];
+  return '<li><div class="glass hub-card is-soon"><div><h4>' + esc(cd.t) + '</h4><span class="sr-only"> · ' + esc(L.ui.comingSoon) + "</span></div></div></li>";
+}
+var NICHES = [
+  { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8"], soon: ["sourcing", "llc", "taxdeeds"] },
+  { id: "financing", live: [], soon: ["mortgage", "credit", "ratesbasic"], chart: true },
+  { id: "dropshipping", live: [], soon: ["dsbasics", "dsproducts", "dsmargins"] },
+  { id: "sidebusiness", live: [], soon: ["sideideas", "sidecosts"] },
+  { id: "basics", live: [], soon: ["budget", "compound", "risk"] }
+];
 function hubPage(L, EN, ctx, langs) {
   var H = L.hub, u = L.ui;
-  var live = [["deal", "calc"], ["brrrr", "cycle"], ["wholesaling", "doc"], ["section8", "key"]];
-  var soon = [["sourcing", "search"], ["llc", "shield"], ["taxdeeds", "gavel"]];
   var h = pagebar(L, "hub", langs, null);
   h += '<header class="res-hero"><p class="eyebrow">' + esc(u.free) + "</p><h1>" + esc(H.h1) + '</h1><p class="lead">' + esc(H.intro) + "</p></header>";
-  h += '<section class="sec" aria-labelledby="g-re"><h2 id="g-re">' + esc(H.groupRE) + '</h2><ul class="hub-grid is-live">' +
-    live.map(function (x) {
-      var cd = H.cards[x[0]];
-      return '<li><a class="glass hub-card" href="' + PAGES[x[0]].path + '">' + icon(x[1]) + '<span class="hub-tags">' + PAGES[x[0]].tags.map(function (t) { return "<span>" + esc(u[t]) + "</span>"; }).join("") + '</span><h3>' + esc(cd.t) + "</h3><p>" + esc(cd.d) + '</p><span class="hub-go">' + esc(u.open) + ' <span aria-hidden="true">→</span></span></a></li>';
-    }).join("") + '</ul><h3 class="soon-h">' + esc(u.comingSoon) + '</h3><ul class="hub-grid is-soon">' +
-    soon.map(function (x) {
-      var cd = H.cards[x[0]];
-      return '<li><div class="glass hub-card is-soon">' + icon(x[1]) + "<div><h4>" + esc(cd.t) + "</h4><p>" + esc(cd.d) + "</p></div></div></li>";
-    }).join("") + "</ul></section>";
+  h += '<div class="chips" role="group" aria-label="' + esc(H.filterLabel) + '"><button type="button" class="chip" data-niche="all" aria-pressed="true">' + esc(H.all) + "</button>" +
+    NICHES.map(function (n) { return '<button type="button" class="chip" data-niche="' + n.id + '" aria-pressed="false">' + esc(H.niches[n.id]) + "</button>"; }).join("") + "</div>";
+  NICHES.forEach(function (n) {
+    h += '<section class="sec niche" data-niche-sec="' + n.id + '" aria-labelledby="g-' + n.id + '"><h2 id="g-' + n.id + '">' + esc(H.niches[n.id]) + "</h2>";
+    if (n.chart) h += '<div class="glass rates" data-rates data-chart-lang="' + esc(L.code) + '"></div>';
+    if (n.live.length) h += '<ul class="hub-grid is-live">' + n.live.map(function (k) { return hubCard(L, k, true); }).join("") + "</ul>";
+    if (n.soon.length) h += '<h3 class="soon-h">' + esc(u.comingSoon) + "</h3>" + '<ul class="hub-grid is-soon">' + n.soon.map(function (k) { return soonCard(L, k); }).join("") + "</ul>";
+    h += "</section>";
+  });
   h += disclaimerBox(L);
   return h;
 }

@@ -17,6 +17,7 @@ var L = {
     loadExample: "Cargar los números de {name}",
     loaded: "Se cargaron los números de {name} en la calculadora.",
     tryMine: "Probar con mis números",
+    exampleChip: "Ejemplo: {name}",
     tryMineDone: "Se borró el ejemplo. Escribe tus propios números.",
     calcTitle: "Calculadora",
     resultsTitle: "Resultados",
@@ -139,7 +140,9 @@ var L = {
     title: "Calculadoras y guías gratis de inversión en bienes raíces",
     desc: "Recursos gratis: calculadora de rentas, calculadora BRRRR, guía de wholesaling y calculadora de renta de Sección 8, en inglés y español.",
     h1: "Recursos gratis",
-    intro: "Calculadoras y guías en lenguaje sencillo para aprender a invertir en bienes raíces haciendo tú mismo las cuentas. Gratis, sin registrarte, y nada de lo que escribes sale de tu navegador.",
+    intro: "Calculadoras y guías gratis. Elige un tema.",
+    all: "Todo", filterLabel: "Filtrar por tema",
+    niches: { realestate: "Bienes raíces", financing: "Financiamiento", dropshipping: "Dropshipping", sidebusiness: "Negocios extra", basics: "Conceptos básicos de inversión" },
     groupRE: "Bienes raíces",
     cards: {
       deal: { t: "Calculadora de tratos", d: "Revisa una renta o un flip: flujo de efectivo, tasa de capitalización, rendimiento y la regla del 70%." },
@@ -148,7 +151,18 @@ var L = {
       section8: { t: "Guía de Sección 8", d: "Cómo funcionan los vales para arrendadores, con la Renta Justa de Mercado de HUD por condado o código postal." },
       sourcing: { t: "Cómo encontrar tratos", d: "Dónde encuentran propiedades los inversionistas." },
       llc: { t: "Guía de LLC", d: "Lo que una LLC hace y no hace por una propiedad en renta." },
-      taxdeeds: { t: "Escrituras y gravámenes fiscales", d: "Cómo funcionan las subastas por impuestos y sus riesgos." }
+      taxdeeds: { t: "Escrituras y gravámenes fiscales", d: "Cómo funcionan las subastas por impuestos y sus riesgos." },
+      mortgage: { t: "Lo básico de las hipotecas" },
+      credit: { t: "Puntaje de crédito" },
+      ratesbasic: { t: "Cómo leer las tasas de interés" },
+      dsbasics: { t: "Lo básico del dropshipping" },
+      dsproducts: { t: "Cómo encontrar productos" },
+      dsmargins: { t: "Márgenes y comisiones" },
+      sideideas: { t: "Ideas de negocios extra" },
+      sidecosts: { t: "Costos para empezar" },
+      budget: { t: "Presupuesto" },
+      compound: { t: "Crecimiento compuesto" },
+      risk: { t: "Riesgo y diversificación" }
     }
   },
   pages: {
@@ -157,6 +171,7 @@ var L = {
       desc: "Calculadora gratis de propiedades en renta: flujo de efectivo, tasa de capitalización, rendimiento sobre efectivo, regla del 70% e impuestos de tu estado.",
       crumb: "Calculadora de tratos",
       h1: "Calculadora de tratos",
+      lead: "Revisa si una casa funciona para rentar o para un flip.",
       intro: "Haz las cuentas de una casa antes de ofertar. Escribe el precio, la renta y los gastos, y mira si funciona para rentar o para un flip. Es para quien esté viendo su primera o su quinta propiedad y quiera entender los números, no solo confiar en la hoja de cálculo de alguien más.",
       howto: [
         "Empieza con uno de los ejemplos de abajo, o pulsa “Probar con mis números”.",
@@ -194,6 +209,7 @@ var L = {
       desc: "Calculadora BRRRR gratis: comprar, remodelar, rentar, refinanciar y repetir. Mira el efectivo que queda en el trato y el flujo después de refinanciar.",
       crumb: "Estrategia BRRRR",
       h1: "Estrategia BRRRR",
+      lead: "Mira cuánto efectivo podría devolverte un refinanciamiento.",
       intro: "BRRRR viene del inglés buy, rehab, rent, refinance, repeat: comprar, remodelar, rentar, refinanciar y repetir. Compras una casa que necesita trabajo, la arreglas, la rentas y luego la {{refinance|refinancias}} con base en el nuevo valor para sacar parte de tu efectivo y usarlo en la siguiente. Esta página es para quien ya oyó el término y quiere ver cómo se mueven los números de verdad.",
       howto: [
         "Carga un ejemplo o pulsa “Probar con mis números”.",
@@ -228,6 +244,7 @@ var L = {
       desc: "Cómo funciona el wholesaling en bienes raíces, en palabras sencillas: contratos, cuotas de cesión, depósitos y MAO, con calculadora de oferta máxima.",
       crumb: "Guía de wholesaling",
       h1: "Guía de wholesaling",
+      lead: "Mira tu oferta máxima y la cuota que deja un trato.",
       intro: "El {{wholesaling}} consiste en poner una propiedad bajo contrato con un vendedor y luego pasarle ese contrato a un inversionista a cambio de una cuota, en lugar de comprar tú la casa. Muchas veces lo venden como una forma de empezar sin dinero. Esta guía explica cómo funciona de verdad, dónde sale mal y cómo revisar si un trato deja espacio para todos.",
       notice: "Algunos estados regulan el wholesaling o exigen una licencia de bienes raíces para parte o todo el proceso, y las reglas cambian. Revisa las reglas vigentes de tu estado, por ejemplo con la comisión de bienes raíces de tu estado, antes de anunciar una propiedad que no es tuya.",
       howto: [
@@ -263,6 +280,7 @@ var L = {
       desc: "Consulta la Renta Justa de Mercado de HUD por condado o código postal y número de recámaras, con una guía sencilla de Sección 8 para arrendadores.",
       crumb: "Guía de Sección 8",
       h1: "Guía de Sección 8",
+      lead: "Consulta la renta justa de mercado de HUD por condado o código postal.",
       intro: "El programa de vales de elección de vivienda, conocido como Sección 8, ayuda a familias a pagar la renta en viviendas privadas. Una {{pha}} local paga parte de la renta directamente al arrendador. Esta guía es para dueños y futuros arrendadores que quieren entender cómo funciona y cómo se ven las rentas en su zona.",
       howto: [
         "Carga un ejemplo o pulsa “Probar con mis números”.",

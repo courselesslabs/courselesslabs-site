@@ -24,10 +24,22 @@ function loadLang(code, cb) {
 }
 function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
 
+/* ---------- hub niche filter ---------- */
+var niche = "all";
+function applyNiche() {
+  Array.prototype.forEach.call(app.querySelectorAll("[data-niche]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-niche") === niche)); });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-niche-sec]"), function (sec) { sec.hidden = !(niche === "all" || sec.getAttribute("data-niche-sec") === niche); });
+}
+
 /* ---------- render ---------- */
 function ctx() { return { states: states }; }
+var openLearn = {};
 function renderAll(focusSel) {
+  Array.prototype.forEach.call(app.querySelectorAll("details.learn"), function (d) { openLearn[d.id] = d.open; });
   app.innerHTML = R.page(KEY, L, EN, ctx(), LANGS, state);
+  Array.prototype.forEach.call(app.querySelectorAll("details.learn"), function (d) { if (openLearn[d.id]) d.open = true; });
+  applyNiche();
+  if (window.CLChart) window.CLChart.mount();
   document.documentElement.lang = L.code;
   document.documentElement.classList.remove("i18n-pending");
   var m = R.meta(KEY, L); document.title = m.title;
@@ -84,6 +96,9 @@ document.addEventListener("keydown", function (e) {
 /* ---------- binding ---------- */
 function status(msg) { var s = document.getElementById("calc-status"); if (s) { s.textContent = ""; setTimeout(function () { s.textContent = msg; }, 30); } }
 function bind() {
+  Array.prototype.forEach.call(app.querySelectorAll("[data-niche]"), function (b) {
+    b.addEventListener("click", function () { niche = b.getAttribute("data-niche"); applyNiche(); });
+  });
   Array.prototype.forEach.call(app.querySelectorAll("[data-lang]"), function (b) {
     b.addEventListener("click", function () {
       var code = b.getAttribute("data-lang"); if (code === L.code) return;

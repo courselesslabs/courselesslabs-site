@@ -10,7 +10,7 @@ const EN = require("../resources/i18n/en.js");
 const states = JSON.parse(fs.readFileSync(path.join(ROOT, "resources/data/states.json"), "utf8"));
 const LANGS = [{ code: "en", name: "English" }, { code: "es", name: "Español" }];
 const SITE = "https://courselesslabs.com";
-const BUILD = "20261216b";
+const BUILD = "20261216d";
 
 const ORG = { "@context": "https://schema.org", "@type": "Organization", name: "Courseless Labs", url: SITE + "/", logo: SITE + "/assets/icon-512.png",
   description: "An indie studio building simulators and apps that let you practice real-world investing before you risk real money.", slogan: "Be your own guru", sameAs: ["https://www.instagram.com/courselesslabs/"] };
@@ -64,6 +64,7 @@ function html(key) {
     '<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>\n' +
     '<div id="app">\n' + body + "\n</div>\n" +
     '<script src="/resources/i18n/en.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/calc.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/render.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/app.js?v=' + BUILD + '"><\/script>\n' +
+    (key === "hub" ? '<script src="/resources/assets/chart.js?v=' + BUILD + '" defer><\/script>\n' : "") +
     "</body>\n</html>\n";
 }
 
