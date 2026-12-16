@@ -510,8 +510,11 @@ a.hub-card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:767px){.viz svg.fin-dia-d{display:none}.viz svg.fin-dia-m{display:block}.fin-cards>li{flex:0 0 86%}}
 .fin-lev input[type=range]{width:100%;accent-color:#FF5A1F}
 .fin-cmp td,.fin-cmp th{min-width:120px}
-@media(max-width:767px){.hub-grid.is-live .hub-card h3,.hub-grid.is-live .hub-card .hub-d{overflow-wrap:anywhere}}
+@media(max-width:767px){.hub-grid.is-live>li{min-width:0}.hub-grid.is-live .hub-card .hub-txt{grid-template-columns:minmax(0,1fr)}.hub-grid.is-live .hub-card h3,.hub-grid.is-live .hub-card .hub-d{overflow-wrap:break-word;hyphens:manual}}
+@media(max-width:767px){.hub-grid.is-live .hub-card h3{padding-right:0;font-size:.86rem}}
 
 /* financing under Real Estate */
 .fin-type-cards{display:none}
 @media(max-width:767px){.fin-cmp{display:none}.fin-type-cards{display:flex}.fin-type-cards>li{flex:0 0 86%}.fin-type-cards .fin-dl>div{flex-direction:column;gap:2px}.fin-type-cards .fin-dl dd{white-space:normal;font-weight:500;text-align:left}.fin-type-cards .fin-dl dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}}
+@media(max-width:374px){.hub-grid.is-live .hub-card h3{font-size:.8rem}}
+@media(max-width:767px){.hub-grid.is-live .hub-card .hub-d{padding-right:0}}
