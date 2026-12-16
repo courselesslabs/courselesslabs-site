@@ -32,22 +32,8 @@ const PRODUCTS = [
     img: { path: "images/curb-appeal-thumb", alt: "Concept art: a person holding a tablet on a golden-hour suburban street, looking at a run-down house among well-kept neighbors.", label: "Concept art" },
     cta: { label: "Explore Curb Appeal", href: "curb-appeal/" }
   },
-  {
-    name: "More coming",
-    status: "soon",
-    badge: "Coming later",
-    pitch: "More simulators and apps that let you practice real-world decisions before you risk the real thing.",
-    art: "soon",
-    cta: { label: "Follow for updates", href: INSTAGRAM_URL }
-  },
-  {
-    name: "Something new",
-    status: "soon",
-    badge: "In the lab",
-    pitch: "We’re cooking up more ways to learn by doing. Tell us you’re in and we’ll let you know first.",
-    art: "soon",
-    cta: { label: "Follow for updates", href: INSTAGRAM_URL }
-  }
+  // Two "coming soon" placeholder cards ("More coming", "Something new") were removed in the
+  // Aurora simplification. To bring them back, see main.js on the main branch in git history.
 ];
 
 const ART = {
