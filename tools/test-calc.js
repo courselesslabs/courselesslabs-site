@@ -74,3 +74,23 @@ t("dropship: no profit means no order count", () => {
   const d = C.dropship({ cost: 20, ship: 5, price: 25, platformPct: 2, procPct: 3, procFixed: 0.3, ads: 5, refundPct: 5, target: 1000 });
   assert.strictEqual(d.ordersNeeded, null);
 });
+
+// Financing: hand-checked conventional loan (see report)
+// price 200,000; 20% down -> loan 160,000; 6.5% / 30 yrs; 1 point; fees 3,000; rent 1,800;
+// taxes 2,400/yr; insurance 1,200/yr; hold 5 yrs
+const fi = { price: 200000, rent: 1800, taxesYear: 2400, insuranceYear: 1200, termYears: 30, holdYears: 5,
+  conv: { downPct: 20, ratePct: 6.5, pointsPct: 1, fees: 3000 }, fha: { downPct: 3.5, ratePct: 6.25, pointsPct: 1, fees: 3500 },
+  dscr: { downPct: 25, ratePct: 7.5, pointsPct: 1.5, fees: 4000 }, hard: { downPct: 20, ratePct: 11, pointsPct: 2, fees: 3000 } };
+const fo = C.financing(fi);
+t("financing: conventional loan $160,000, points $1,600, cash at closing $44,600", () => { near(fo.conv.loan, 160000, 1e-9, "loan"); near(fo.conv.points, 1600, 1e-9, "points"); near(fo.conv.cashNeeded, 44600, 1e-9, "cash"); });
+t("financing: conventional payment $1,011.31", () => near(fo.conv.payment, 1011.31, 0.01, "payment"));
+t("financing: conventional cash flow $488.69, cash-on-cash 13.15%, DSCR 1.37", () => { near(fo.conv.cashFlow, 488.69, 0.01, "cf"); near(fo.conv.cashOnCash, 13.15, 0.01, "coc"); near(fo.conv.dscr, 1.3725, 0.001, "dscr"); });
+t("financing: conventional interest over 5 yrs $50,456.09, balance $149,777.56", () => { near(fo.conv.totalInterest, 50456.09, 0.05, "interest"); near(fo.conv.balanceEnd, 149777.56, 0.05, "balance"); });
+t("financing: hard money is interest-only: $1,466.67/mo, interest $88,000 over 5 yrs, balance unchanged", () => { assert.strictEqual(fo.hard.io, true); near(fo.hard.payment, 1466.67, 0.01, "io payment"); near(fo.hard.totalInterest, 88000, 0.01, "io interest"); near(fo.hard.balanceEnd, 160000, 1e-9, "io balance"); });
+t("financing: hard money can amortize when io is false", () => { const h = C.financing(Object.assign({}, fi, { hard: { downPct: 20, ratePct: 11, pointsPct: 2, fees: 3000, io: false } })).hard; assert.strictEqual(h.io, false); near(h.payment, C.monthlyPayment(160000, 11, 30), 1e-9, "amortized"); });
+t("financing: FHA and DSCR defaults produce four results", () => { assert.deepStrictEqual(Object.keys(fo), ["conv", "fha", "dscr", "hard"]); near(fo.fha.cashNeeded, 12430, 1e-9, "fha cash"); near(fo.dscr.cashNeeded, 56250, 1e-9, "dscr cash"); });
+t("financing: 0% amortizing loan divides principal evenly", () => { const z = C.financing(Object.assign({}, fi, { conv: { downPct: 20, ratePct: 0, pointsPct: 0, fees: 0 } })).conv; near(z.payment, 160000 / 360, 1e-9, "0%"); near(z.totalInterest, 0, 1e-9, "0% interest"); });
+t("financing: hold longer than term counts interest only to the end of the term", () => { const l = C.financing(Object.assign({}, fi, { termYears: 2, holdYears: 5 })).conv; assert.strictEqual(l.holdMonths, 24); near(l.balanceEnd, 0, 0.01, "paid off"); });
+t("financing: negative cash flow gives negative cash-on-cash", () => { const n = C.financing(Object.assign({}, fi, { rent: 900 })).conv; assert.ok(n.cashFlow < 0 && n.cashOnCash < 0); });
+t("leverage: $200,000, 25% down, -10% value = -$20,000, -40% on cash vs -10% all cash", () => { const l = C.leverage(200000, 25, -10); near(l.cash, 50000, 1e-9, "cash"); near(l.change, -20000, 1e-9, "change"); near(l.cashReturnPct, -40, 1e-9, "lev"); near(l.allCashReturnPct, -10, 1e-9, "all"); near(l.equityLeft, 30000, 1e-9, "equity"); });
+t("leverage: +10% value = +40% on cash", () => near(C.leverage(200000, 25, 10).cashReturnPct, 40, 1e-9, "lev up"));

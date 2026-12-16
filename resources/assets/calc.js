@@ -133,7 +133,52 @@
     };
   }
 
-  var api = { monthlyPayment: monthlyPayment, maxOffer: maxOffer, deal: deal, brrrr: brrrr, wholesale: wholesale, fmrRange: fmrRange, section8Margin: section8Margin, dropship: dropship };
+  /* Financing: compare loan types for one rental deal.
+     Per loan type: down payment and points are % of price and of the loan amount; fees are dollars.
+     Amortizing loans: fixed-rate principal + interest. Interest-only loans (io): interest each month, principal due at the end.
+     Cash flow uses rent minus payment, taxes and insurance only (no vacancy, repairs or management), so it is an upper-bound estimate.
+     DSCR = annual rent / annual (payment + taxes + insurance). Total interest = interest paid over the hold, capped at the term. */
+  function loanCompare(i, L) {
+    var price = num(i.price), rent = num(i.rent);
+    var down = price * pct(L.downPct), loan = Math.max(0, price - down);
+    var points = loan * pct(L.pointsPct), fees = num(L.fees);
+    var cashNeeded = down + points + fees;
+    var ti = (num(i.taxesYear) + num(i.insuranceYear)) / 12;
+    var term = num(i.termYears), n = Math.round(term * 12), r = pct(L.ratePct) / 12;
+    var io = !!L.io;
+    var payment = io ? loan * r : monthlyPayment(loan, L.ratePct, term);
+    var hold = Math.max(0, Math.round(num(i.holdYears) * 12));
+    var months = Math.min(hold, n), interest = 0, bal = loan;
+    for (var m = 0; m < months; m++) {
+      var it = bal * r; interest += it;
+      if (!io) bal = Math.max(0, bal - (payment - it));
+    }
+    var cashFlow = rent - payment - ti;
+    var debt = payment + ti;
+    return {
+      loan: loan, down: down, points: points, fees: fees, cashNeeded: cashNeeded,
+      payment: payment, taxesIns: ti, cashFlow: cashFlow,
+      cashOnCash: cashNeeded > 0 ? cashFlow * 12 / cashNeeded * 100 : null,
+      dscr: debt > 0 ? rent / debt : null,
+      totalInterest: interest, balanceEnd: io ? loan : bal, io: io, holdMonths: months
+    };
+  }
+  var LOAN_TYPES = ["conv", "fha", "dscr", "hard"];
+  function financing(i) {
+    var out = {};
+    LOAN_TYPES.forEach(function (k) {
+      var L = i[k] || {};
+      out[k] = loanCompare(i, { downPct: L.downPct, ratePct: L.ratePct, pointsPct: L.pointsPct, fees: L.fees, io: k === "hard" ? (L.io !== false) : !!L.io });
+    });
+    return out;
+  }
+  /* Leverage: value change in dollars is the same with or without a loan; the % return is measured on cash invested. */
+  function leverage(price, downPct, changePct) {
+    var p = num(price), cash = p * pct(downPct), d = p * pct(changePct);
+    return { cash: cash, loan: p - cash, change: d, newValue: p + d, cashReturnPct: cash > 0 ? d / cash * 100 : null, allCashReturnPct: num(changePct), equityLeft: cash + d };
+  }
+
+  var api = { monthlyPayment: monthlyPayment, maxOffer: maxOffer, deal: deal, brrrr: brrrr, wholesale: wholesale, fmrRange: fmrRange, section8Margin: section8Margin, dropship: dropship, financing: financing, leverage: leverage };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.CLCalc = api;
 })(typeof window !== "undefined" ? window : this);

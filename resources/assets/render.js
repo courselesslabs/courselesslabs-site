@@ -23,6 +23,11 @@ var PAGES = {
   dsproducts: { path: "/resources/dropshipping/finding-products/", kind: "guide", tags: ["tagGuide"] },
   dsmargins: { path: "/resources/dropshipping/margins-and-fees/", kind: "guide", tags: ["tagGuide"] },
   dsflags: { path: "/resources/dropshipping/guru-red-flags/", kind: "guide", tags: ["tagGuide"] },
+  fincalc: { path: "/resources/financing/", kind: "guide", tags: ["tagCalculator"] },
+  finbasics: { path: "/resources/financing/basics/", kind: "guide", tags: ["tagGuide"] },
+  fintypes: { path: "/resources/financing/loan-types/", kind: "guide", tags: ["tagGuide"] },
+  finopm: { path: "/resources/financing/opm-myth/", kind: "guide", tags: ["tagGuide"] },
+  finflags: { path: "/resources/financing/guru-red-flags/", kind: "guide", tags: ["tagGuide"] },
   packs: { path: "/packs/", kind: "packs" }
 };
 
@@ -272,8 +277,8 @@ function toolPage(key, L, EN, ctx, langs, state) {
   h += learn("state", esc(u.areaTitle), stateBox(key, L, ctx, state.ctxState));
   h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, P.terms || PE.terms));
   h += "</div>";
-  h += viz(key, L) + dropViz(key, L);
-  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "");
+  h += viz(key, L) + dropViz(key, L) + finViz(key, L);
+  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "") + finInteractive(key, L);
   if (key === "deal") h += stateChart(L);
   h += sourcesBox(key, L);
   h += packCard(key, L);
@@ -283,9 +288,9 @@ function toolPage(key, L, EN, ctx, langs, state) {
 function hubCard(L, key, img) {
   var cd = L.hub.cards[key], u = L.ui;
   return '<li><a class="glass hub-card" href="' + PAGES[key].path + '">' +
-    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel", dscalc: "calc", dsbasics: "doc", dsproducts: "search", dsmargins: "calc", dsflags: "shield" }[key] || "doc") + "</span>") +
+    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel", dscalc: "calc", dsbasics: "doc", dsproducts: "search", dsmargins: "calc", dsflags: "shield", fincalc: "calc", finbasics: "doc", fintypes: "doc", finopm: "search", finflags: "shield" }[key] || "doc") + "</span>") +
     '<div class="hub-txt"><h3>' + esc(cd.t) + '&nbsp;<span class="hub-go" aria-hidden="true">→</span></h3>' + (cd.d ? '<p class="hub-d">' + esc(cd.d) + '</p>' : "") +
-    '<span class="hub-tag">' + esc(PAGES[key].kind === "tool" ? (L.ui2.hubCalc || "") : key === "dscalc" ? (L.ui2.hubCalc || "") : (L.ui2.hubGuide || "")) + "</span></div></a></li>";
+    '<span class="hub-tag">' + esc(PAGES[key].kind === "tool" ? (L.ui2.hubCalc || "") : (key === "dscalc" || key === "fincalc") ? (L.ui2.hubCalc || "") : (L.ui2.hubGuide || "")) + "</span></div></a></li>";
 }
 function soonCard(L, key) {
   var cd = L.hub.cards[key];
@@ -293,7 +298,7 @@ function soonCard(L, key) {
 }
 var NICHES = [
   { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"], soon: [] },
-  { id: "financing", live: [], soon: ["mortgage", "credit", "ratesbasic"], chart: true },
+  { id: "financing", live: ["fincalc", "finbasics", "fintypes", "finopm", "finflags"], soon: ["mortgage", "credit", "ratesbasic"], chart: true },
   { id: "dropshipping", live: ["dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags"], soon: [] },
   { id: "sidebusiness", live: [], soon: ["sideideas", "sidecosts"] },
   { id: "basics", live: [], soon: ["budget", "compound", "risk"] }
@@ -537,9 +542,19 @@ var SRCL = {
   mi: ["Michigan tax-sale info (example state)", "Información de ventas fiscales de Michigan (ejemplo estatal)", "https://tax-sale.info/"],
   shopify: ["Shopify pricing", "Precios de Shopify", "https://www.shopify.com/pricing"],
   stripe: ["Stripe pricing", "Precios de Stripe", "https://stripe.com/pricing"],
+  hudloans: ["HUD: FHA loans (down payment as low as 3.5%)", "HUD: Préstamos FHA (pago inicial desde 3.5%)", "https://www.hud.gov/buying/loans"],
+  fhahb: ["HUD: FHA Single Family Housing Policy Handbook 4000.1 (owner occupancy, investment properties)", "HUD: Manual de política de vivienda unifamiliar de la FHA 4000.1 (ocupación, propiedades de inversión)", "https://www.hud.gov/hud-partners/single-family-handbook-4000-1"],
+  cfpbcd: ["CFPB: Closing Disclosure", "CFPB: Declaración de cierre (Closing Disclosure)", "https://www.consumerfinance.gov/owning-a-home/closing-disclosure/"],
+  cfppoints: ["CFPB: Lender credits and points", "CFPB: Créditos del prestamista y puntos", "https://www.consumerfinance.gov/ask-cfpb/how-should-i-use-lender-credits-and-points-also-called-discount-points-en-136/"],
+  cfppmi: ["CFPB: What is private mortgage insurance?", "CFPB: ¿Qué es el seguro hipotecario privado?", "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/"],
+  cfpbmtg: ["CFPB: Mortgages", "CFPB: Hipotecas", "https://www.consumerfinance.gov/consumer-tools/mortgages/"],
+  cfpbfraud: ["CFPB: Fraud and scams", "CFPB: Fraude y estafas", "https://www.consumerfinance.gov/consumer-tools/fraud/"],
+  ftccredit: ["FTC: Fixing your credit FAQs", "FTC: Preguntas frecuentes sobre reparar tu crédito", "https://consumer.ftc.gov/articles/fixing-your-credit-faqs"],
+  fnmaocc: ["Fannie Mae Selling Guide: occupancy types", "Guía de venta de Fannie Mae: tipos de ocupación", "https://selling-guide.fanniemae.com/sel/b2-1.1-01/occupancy-types"],
+  fhlmc: ["Freddie Mac Single-Family Seller/Servicer Guide", "Guía para vendedores y administradores unifamiliares de Freddie Mac", "https://guide.freddiemac.com/app/guide/"],
   square: ["Square payments fees", "Comisiones de pagos de Square", "https://squareup.com/us/en/payments/our-fees"]
 };
-var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: ["irsllc", "irsbs", "sba"], taxdeeds: ["tx", "mi"], dsmargins: ["shopify", "stripe", "square"], dscalc: ["shopify", "stripe", "square"], dsbasics: ["shopify", "stripe", "square"], dsproducts: ["shopify", "stripe", "square"], dsflags: ["shopify", "stripe", "square"] };
+var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: ["irsllc", "irsbs", "sba"], taxdeeds: ["tx", "mi"], dsmargins: ["shopify", "stripe", "square"], dscalc: ["shopify", "stripe", "square"], dsbasics: ["shopify", "stripe", "square"], dsproducts: ["shopify", "stripe", "square"], dsflags: ["shopify", "stripe", "square"], fincalc: ["cfpbcd", "cfppoints", "hudloans", "cfppmi"], finbasics: ["cfpbmtg", "cfpbcd", "cfppoints", "fnmaocc"], fintypes: ["hudloans", "fhahb", "fnmaocc", "fhlmc", "cfppmi"], finopm: ["cfpbmtg", "fnmaocc", "fhlmc"], finflags: ["ftccredit", "cfpbfraud", "fhahb"] };
 function sourcesBox(key, L) {
   var list = SRCMAP[key]; if (!list || !list.length) return "";
   var es = L.code === "es";
@@ -621,6 +636,131 @@ function dropViz(key, L) {
   }
   return "";
 }
+/* ---------- financing ---------- */
+var FIN_DEFAULTS = { price: 200000, rent: 1800, taxesYear: 2400, insuranceYear: 1200, termYears: 30, holdYears: 5,
+  conv: { downPct: 20, ratePct: 6.5, pointsPct: 1, fees: 3000 },
+  fha: { downPct: 3.5, ratePct: 6.25, pointsPct: 1, fees: 3500 },
+  dscr: { downPct: 25, ratePct: 7.5, pointsPct: 1.5, fees: 4000 },
+  hard: { downPct: 20, ratePct: 11, pointsPct: 2, fees: 3000 } };
+var FIN_TYPES = ["conv", "fha", "dscr", "hard"];
+var LEV_DEFAULTS = { price: 200000, downPct: 25, changePct: -10 };
+var FHA_HB = "https://www.hud.gov/hud-partners/single-family-handbook-4000-1";
+var FX = {
+ en: { dealT: "The deal", loansT: "Loan options", ex: "example", price: "Purchase price", rent: "Monthly rent", taxesYear: "Property taxes per year", insuranceYear: "Insurance per year", termYears: "Loan term (amortizing loans)", holdYears: "Hold period", yrs: "yrs",
+  downPct: "Down payment", ratePct: "Interest rate", pointsPct: "Points", fees: "Fees and closing costs",
+  names: { conv: "Conventional", fha: "FHA", dscr: "DSCR", hard: "Hard money" },
+  ioNote: "Hard money is modeled as interest-only. Change that under the hard money inputs if yours amortizes.", io: "Interest-only",
+  cashNeeded: "Cash needed at closing", payment: "Monthly payment", cashFlow: "Monthly cash flow", coc: "Cash-on-cash return", dscr: "DSCR", interest: "Total interest over hold",
+  rateNote: "Default rates, points and fees are examples, not quotes or current market rates. Get current rates and terms from a lender.",
+  chart: "Monthly cash flow by loan type · Based on your inputs", cfLabel: "Cash flow",
+  resultsT: "Results side by side",
+  levT: "Try leverage", levIntro: "Move the value change to see gains and losses with a loan versus paying all cash. Saved in your browser.", changePct: "Change in property value",
+  levCash: "Your cash in (down payment)", levChange: "Change in value", levLev: "Return on your cash, with a loan", levAll: "Return, if you paid all cash", levEquity: "Your equity after the change",
+  levChart: "Same change in value, measured against your cash", levNote: "Ignores loan payments, costs and selling fees. If the value falls below the loan balance, equity goes negative." },
+ es: { dealT: "La operación", loansT: "Opciones de préstamo", ex: "ejemplo", price: "Precio de compra", rent: "Renta mensual", taxesYear: "Impuestos prediales al año", insuranceYear: "Seguro al año", termYears: "Plazo del préstamo (préstamos amortizables)", holdYears: "Periodo de tenencia", yrs: "años",
+  downPct: "Pago inicial", ratePct: "Tasa de interés", pointsPct: "Puntos", fees: "Comisiones y costos de cierre",
+  names: { conv: "Convencional", fha: "FHA", dscr: "DSCR", hard: "Dinero duro" },
+  ioNote: "El dinero duro se modela como solo intereses. Cámbialo en los datos de dinero duro si el tuyo se amortiza.", io: "Solo intereses",
+  cashNeeded: "Efectivo necesario al cierre", payment: "Pago mensual", cashFlow: "Flujo de caja mensual", coc: "Retorno sobre efectivo", dscr: "DSCR", interest: "Interés total durante la tenencia",
+  rateNote: "Las tasas, puntos y comisiones predeterminados son ejemplos, no cotizaciones ni tasas actuales del mercado. Pide tasas y condiciones actuales a un prestamista.",
+  chart: "Flujo de caja mensual por tipo de préstamo · Según tus datos", cfLabel: "Flujo de caja",
+  resultsT: "Resultados lado a lado",
+  levT: "Prueba el apalancamiento", levIntro: "Mueve el cambio de valor para ver ganancias y pérdidas con préstamo frente a pagar todo en efectivo. Se guarda en tu navegador.", changePct: "Cambio en el valor de la propiedad",
+  levCash: "Tu efectivo invertido (pago inicial)", levChange: "Cambio de valor", levLev: "Retorno sobre tu efectivo, con préstamo", levAll: "Retorno, si pagaste todo en efectivo", levEquity: "Tu plusvalía después del cambio",
+  levChart: "El mismo cambio de valor, medido contra tu efectivo", levNote: "No incluye pagos del préstamo, costos ni comisiones de venta. Si el valor cae por debajo del saldo del préstamo, la plusvalía se vuelve negativa." }
+};
+function finField(id, name, label, unit, val, ex, x) {
+  return '<div class="field"><label for="' + id + '">' + esc(label) + (ex ? ' <span class="guru-opt">(' + esc(x.ex) + ")</span>" : "") + '</label><div class="inp' + (unit === "$" ? " has-pre" : " has-suf") + '">' +
+    (unit === "$" ? '<span class="pre" aria-hidden="true">$</span>' : "") + '<input id="' + id + '" name="' + name + '" type="number" inputmode="decimal" min="0" step="' + (unit === "%" ? "0.125" : unit === "y" ? "1" : "100") + '" value="' + val + '">' +
+    (unit === "$" ? "" : '<span class="suf" aria-hidden="true">' + (unit === "y" ? (x.yrs || "yrs") : "%") + "</span>") + "</div></div>";
+}
+function finTool(L) {
+  var esL = L.code === "es", x = FX[esL ? "es" : "en"], D = FIN_DEFAULTS;
+  var h = '<section class="sec glass ds-calc fin-calc" id="calc" data-fin-calc aria-labelledby="fin-calc-h"><h2 id="fin-calc-h" class="accent-h">' + esc(x.dealT) + "</h2>" +
+    '<form class="ds-form" onsubmit="return false" novalidate><div class="ds-fields">' +
+    [["price", "$"], ["rent", "$"], ["taxesYear", "$"], ["insuranceYear", "$"], ["termYears", "y"], ["holdYears", "y"]].map(function (f) {
+      var fld = finField("fin-" + f[0], f[0], x[f[0]], f[1], D[f[0]], false, x);
+      return esL ? fld.replace(">yrs<", ">años<") : fld;
+    }).join("") + "</div>" +
+    '<h3 class="fin-sub">' + esc(x.loansT) + '</h3><div class="fin-loans">' + FIN_TYPES.map(function (k) {
+      return '<fieldset class="fin-loan"><legend>' + esc(x.names[k]) + "</legend>" +
+        [["downPct", "%"], ["ratePct", "%"], ["pointsPct", "%"], ["fees", "$"]].map(function (f) {
+          return finField("fin-" + k + "-" + f[0], k + "." + f[0], x[f[0]], f[1], D[k][f[0]], f[0] !== "downPct", x);
+        }).join("") +
+        (k === "hard" ? '<label class="fin-io"><input type="checkbox" name="hard.io" checked> ' + esc(x.io) + "</label>" : "") + "</fieldset>";
+    }).join("") + '</div><p class="muted small fin-note">' + esc(x.rateNote) + "</p></form>" +
+    '<div class="fin-out" data-fin-out aria-live="polite"></div><figure class="viz chart" data-finchart></figure><noscript><p class="muted small">' + esc(x.rateNote) + "</p></noscript></section>";
+  return h;
+}
+function finViz(key, L) {
+  var esL = L.code === "es";
+  if (key === "finbasics") {
+    var n = esL ? ["Tu efectivo", "Préstamo del prestamista", "Cierre", "Propiedad"] : ["Your cash", "Lender’s loan", "Closing", "Property"];
+    var c = esL ? ["Pago inicial, puntos y comisiones", "Capital que devuelves con interés", "Precio + costos de cierre", "La garantía del préstamo"] : ["Down payment, points and fees", "Principal you repay with interest", "Price + closing costs", "Secures the loan"];
+    var bx = function (i, j) { var X = 8 + j * 172; return '<rect x="' + X + '" y="' + (i * 70 + 8) + '" width="156" height="50" rx="12" fill="#161616" stroke="#FF5A1F" stroke-width="1.5"/><text x="' + (X + 78) + '" y="' + (i * 70 + 38) + '" text-anchor="middle" fill="#F5F3EE" font-size="14" font-weight="700">' + esc(n[i]) + "</text>"; };
+    var body = '<defs><marker id="fah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF5A1F"/></marker></defs>' +
+      bx(0, 0) + bx(1, 0) +
+      '<line x1="164" y1="33" x2="176" y2="60" stroke="#FF5A1F" stroke-width="2" marker-end="url(#fah)"/><line x1="164" y1="103" x2="176" y2="76" stroke="#FF5A1F" stroke-width="2" marker-end="url(#fah)"/>' +
+      '<rect x="180" y="43" width="156" height="50" rx="12" fill="#161616" stroke="#FF5A1F" stroke-width="1.5"/><text x="258" y="73" text-anchor="middle" fill="#F5F3EE" font-size="14" font-weight="700">' + esc(n[2]) + "</text>" +
+      '<line x1="336" y1="68" x2="348" y2="68" stroke="#FF5A1F" stroke-width="2" marker-end="url(#fah)"/>' +
+      '<rect x="352" y="43" width="156" height="50" rx="12" fill="#161616" stroke="#FF5A1F" stroke-width="1.5"/><text x="430" y="73" text-anchor="middle" fill="#F5F3EE" font-size="14" font-weight="700">' + esc(n[3]) + "</text>" +
+      '<text x="86" y="150" text-anchor="middle" fill="#BDBAB3" font-size="11">' + esc(c[0]) + '</text><text x="258" y="150" text-anchor="middle" fill="#BDBAB3" font-size="11">' + esc(c[2]) + '</text><text x="430" y="150" text-anchor="middle" fill="#BDBAB3" font-size="11">' + esc(c[3]) + "</text>";
+    // mobile-friendly vertical version
+    var vb = function (i, label, sub) { var Y = 8 + i * 84; return '<rect x="40" y="' + Y + '" width="240" height="46" rx="12" fill="#161616" stroke="#FF5A1F" stroke-width="1.5"/><text x="160" y="' + (Y + 28) + '" text-anchor="middle" fill="#F5F3EE" font-size="16" font-weight="700">' + esc(label) + '</text><text x="160" y="' + (Y + 64) + '" text-anchor="middle" fill="#BDBAB3" font-size="12">' + esc(sub) + "</text>"; };
+    var mbody = '<defs><marker id="fahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF5A1F"/></marker></defs>' +
+      [vb(0, n[0], c[0]), vb(1, n[1], c[1]), vb(2, n[2], c[2]), vb(3, n[3], c[3])].join("") +
+      [0, 1, 2].map(function (i) { var y = 54 + i * 84; return '<line x1="160" y1="' + (y + 14) + '" x2="160" y2="' + (y + 34) + '" stroke="#FF5A1F" stroke-width="2" marker-end="url(#fahm)"/>'; }).join("");
+    var cap = esL ? "De dónde sale el dinero" : "Where the money comes from";
+    var alt = esc(cap + ": " + n.join(", "));
+    return '<figure class="viz" data-viz><figcaption>' + esc(cap) + '</figcaption><svg class="fin-dia-d" viewBox="0 0 516 160" role="img" aria-label="' + alt + '">' + body + '</svg><svg class="fin-dia-m" viewBox="0 0 320 330" role="img" aria-label="' + alt + '">' + mbody + "</svg></figure>";
+  }
+  if (key === "fintypes") {
+    var H = esL ? ["Tipo de préstamo", "Pago inicial típico", "A quién le sirve", "Las trampas"] : ["Loan type", "Typical down payment", "Who it fits", "The catches"];
+    var hb = '<a href="' + FHA_HB + '" target="_blank" rel="noopener">' + (esL ? "Manual FHA 4000.1" : "FHA Handbook 4000.1") + "</a>";
+    var rows = esL ? [
+      ["Convencional", "Lo fija el prestamista; suele ser mayor para propiedades de inversión que para vivienda principal", "Compradores con buen crédito e ingresos documentados", "Requisitos de crédito e ingresos; seguro hipotecario privado con poco pago inicial"],
+      ["FHA", 'Tan bajo como 3.5% (<a href="https://www.hud.gov/buying/loans" target="_blank" rel="noopener">HUD</a>)', "Quien vive en la propiedad: al menos un prestatario debe ocuparla en 60 días y por al menos un año (" + hb + ")", "Las propiedades de inversión no son elegibles (" + hb + "); primas de seguro hipotecario de la FHA; límites de préstamo"],
+      ["DSCR", "Lo fija el prestamista", "Inversionistas que califican por la renta de la propiedad", "Suele costar más que un préstamo para vivienda principal; la renta debe cubrir el pago"],
+      ["Dinero duro", "Lo fija el prestamista; basado en el valor de la propiedad", "Compras cortas, como remodelar y vender", "Tasas y puntos altos; plazos cortos; pago global al final"],
+      ["Dinero privado", "Se negocia", "Quien tiene un prestamista particular de confianza", "Condiciones poco estandarizadas; revisa el contrato y las leyes estatales"],
+      ["Financiamiento del vendedor", "Se negocia", "Cuando el vendedor acepta cobrar en pagos", "La hipoteca existente del vendedor puede tener cláusula de vencimiento anticipado; pagos globales"]
+    ] : [
+      ["Conventional", "Set by the lender; usually higher for investment properties than for a primary home", "Buyers with solid credit and documented income", "Credit and income requirements; private mortgage insurance with a small down payment"],
+      ["FHA", 'As low as 3.5% (<a href="https://www.hud.gov/buying/loans" target="_blank" rel="noopener">HUD</a>)', "People who live in the property: at least one borrower must occupy it within 60 days and for at least one year (" + hb + ")", "Investment properties are not eligible (" + hb + "); FHA mortgage insurance premiums; loan limits"],
+      ["DSCR", "Set by the lender", "Investors who qualify on the property’s rent", "Often costs more than a primary-home loan; rent must cover the payment"],
+      ["Hard money", "Set by the lender; based on the property’s value", "Short projects, like fix and sell", "High rates and points; short terms; balloon payment at the end"],
+      ["Private money", "Negotiated", "People with a trusted individual lender", "Terms are not standardized; check the contract and state law"],
+      ["Seller financing", "Negotiated", "When the seller agrees to be paid over time", "The seller’s existing mortgage may have a due-on-sale clause; balloon payments"]
+    ];
+    var t = esL ? "Comparación de tipos de préstamo" : "Loan types compared";
+    return fig(t, '<div class="cmp fin-cmp"><table><thead><tr>' + H.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<p class="muted small">' + esc(esL ? "Las condiciones varían por prestamista y cambian con el tiempo. Pide cotizaciones por escrito." : "Terms vary by lender and change over time. Ask for written quotes.") + "</p>");
+  }
+  if (key === "finflags") {
+    var P = L.guides.finflags;
+    return '<ul class="flag-cards" data-viz>' + P.sections.map(function (s) { return '<li class="glass flag-card"><p class="flag-h"><span aria-hidden="true">⚑</span> ' + esc(s.h) + "</p><p>" + esc(s.b) + "</p></li>"; }).join("") + "</ul>";
+  }
+  return "";
+}
+function finInteractive(key, L) {
+  var x = FX[L.code === "es" ? "es" : "en"], D = LEV_DEFAULTS;
+  if (key === "finopm") {
+    return '<section class="glass ix fin-lev" data-fin-lev id="interactive"><p class="ix-t">' + esc(x.levT) + '</p><p class="muted small">' + esc(x.levIntro) + '</p><div class="ds-fields">' +
+      '<div class="field"><label for="lev-price">' + esc(x.price) + '</label><div class="inp has-pre"><span class="pre" aria-hidden="true">$</span><input id="lev-price" name="price" type="number" inputmode="decimal" min="0" step="1000" value="' + D.price + '"></div></div>' +
+      '<div class="field"><label for="lev-downPct">' + esc(x.downPct) + '</label><div class="inp has-suf"><input id="lev-downPct" name="downPct" type="number" inputmode="decimal" min="1" max="100" step="1" value="' + D.downPct + '"><span class="suf" aria-hidden="true">%</span></div></div>' +
+      '<div class="field"><label for="lev-changePct">' + esc(x.changePct) + ': <output data-lev-val>' + D.changePct + '%</output></label><input id="lev-changePct" name="changePct" type="range" min="-30" max="30" step="1" value="' + D.changePct + '"></div>' +
+      '</div><div data-lev-out aria-live="polite"></div><figure class="viz chart" data-levchart></figure><p class="muted small">' + esc(x.levNote) + "</p></section>";
+  }
+  if (key === "finflags") {
+    var pf = L.code === "es" ? ["¿Dice que financiarás tus operaciones con “nuestros socios”?", "¿Ofrece apilar tarjetas de crédito o préstamos para “fondear” operaciones?", "¿Cobra por un programa de “fondeo” o acceso a prestamistas?", "¿Promete comprar sin dinero propio?", "¿Usa presión de tiempo o “lugares limitados”?"]
+      : ["Does it say you’ll fund deals through “our partners”?", "Does it pitch stacking credit cards or loans to “fund” deals?", "Does it charge for a “funding” program or access to lenders?", "Does it promise to buy with none of your own money?", "Does it use time pressure or “limited spots”?"];
+    var tt = L.code === "es" ? ["¿Es esto una oferta de financiamiento?", "Responde sobre una oferta que estás considerando.", "Reiniciar"] : ["Is this a financing pitch?", "Answer about an offer you’re considering.", "Reset"];
+    return '<section class="glass ix" data-fin-pitch id="interactive"><p class="ix-t">' + esc(tt[0]) + '</p><p class="muted small">' + esc(tt[1]) + '</p><ul class="ix-check">' +
+      pf.map(function (c, i) { return '<li><label><input type="checkbox" data-fin-p="' + i + '"><span>' + esc(c) + "</span></label></li>"; }).join("") + '</ul><div class="ix-act"><button type="button" class="btn btn-outline btn-sm" data-fin-reset>' + esc(tt[2]) + '</button></div><p class="ix-out" data-fin-pout role="status" aria-live="polite"></p></section>';
+  }
+  return "";
+}
 /* ---------- resources-v2: guide pages, packs, soft pack card ---------- */
 function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
@@ -648,17 +788,18 @@ function guidePage(key, L, EN, langs) {
   if (P.notice) h += callout(esc(P.notice));
   h += '<div class="guide g-read"><p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" + "</div>";
   if (key === "dscalc") h += dropTool(key, L);
-  if (key !== "dsflags") h += '<div class="g-list">' + P.sections.map(function (s, i) {
+  if (key === "fincalc") h += finTool(L);
+  if (key !== "dsflags" && key !== "finflags") h += '<div class="g-list">' + P.sections.map(function (s, i) {
     var inner = prosecons(s.b, L, c, EN);
-    if (key.indexOf("ds") === 0) return '<section class="g-sec g-open" data-tab="' + esc(s.tab || "overview") + '"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
+    if (key.indexOf("ds") === 0 || key.indexOf("fin") === 0) return '<section class="g-sec g-open" data-tab="' + esc(s.tab || "overview") + '"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
     if (key === "sourcing") return '<section class="g-sec g-open"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
     if (key === "taxdeeds" && i === 5) return '<section class="g-sec g-open" id="sec-5"><h2 class="accent-h">' + esc(s.h) + "</h2>" + stepCards(L.code === "es" ? TD_STEPS.es : TD_STEPS.en, L, c, EN) + "</section>";
     return '<details class="acc g-acc" id="sec-' + i + '"><summary><span>' + esc(s.h) + '</span></summary><div class="acc-body">' + inner + "</div></details>";
   }).join("") + "</div>";
   if (key !== "dsflags") {} else { /* flags rendered as cards */ }
   if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h" class="accent-h">' + esc(L.ui2.stepsTitle) + "</h2>" + stepCards(P.steps, L, c, EN) + "</section>";
-  h += viz(key, L) + dropViz(key, L);
-  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "");
+  h += viz(key, L) + dropViz(key, L) + finViz(key, L);
+  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "") + finInteractive(key, L);
   if (key === "sourcing") h += tracker(L);
   h += learn("faq", esc(u.faqTitle), faqBlock(P));
   var used = Object.keys(c.used);

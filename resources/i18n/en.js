@@ -433,7 +433,27 @@ var L = {
    "dsflags": {
     "t": "Guru Red Flags",
     "d": "Spot a course pitch before you pay."
-   }
+   },
+   "fincalc": {
+    "t": "Loan Comparison Calculator",
+    "d": "Compare conventional, FHA, DSCR and hard money for one deal."
+   },
+   "finbasics": {
+    "t": "Financing Basics",
+    "d": "How investment property loans work, and where the money comes from."
+   },
+   "fintypes": {
+    "t": "Loan Types",
+    "d": "Conventional, FHA, DSCR, hard money, private and seller financing compared."
+   },
+   "finopm": {
+    "t": "The “Other People’s Money” Myth",
+    "d": "What “no money down” leaves out, and how leverage cuts both ways."
+   },
+   "finflags": {
+    "t": "Financing Red Flags",
+    "d": "Funding partners, credit stacking and paid funding programs."
+   },
   },
   "request": {
    "h": "What’s your guru selling?",
@@ -1485,6 +1505,294 @@ var L = {
      "a": "Check the refund policy and your payment provider’s dispute options."
     }
    ]
+  },
+  "fincalc": {
+   "title": "Loan Comparison Calculator: Conventional, FHA, DSCR, Hard Money",
+   "desc": "Compare conventional, FHA, DSCR and hard-money loans for one rental deal: cash needed at closing, monthly payment, cash flow, cash-on-cash return, DSCR and total interest.",
+   "crumb": "Loan Comparison Calculator",
+   "h1": "Loan Comparison Calculator",
+   "lead": "See what each loan really costs you.",
+   "keyPoints": [
+    "Compare four loan types for the same deal.",
+    "Cash needed at closing = down payment + points + fees.",
+    "Cash flow = rent − payment − taxes − insurance.",
+    "Default rates are examples. Get current rates from a lender."
+   ],
+   "notice": "Educational estimate only. Rates, points and fees are examples. Your lender’s terms will differ.",
+   "intro": "Enter the deal once, then set each loan’s down payment, rate, points and fees.",
+   "sections": [
+    {
+     "h": "How the numbers are worked out",
+     "b": "The loan is the price minus the down payment. Points are a percent of the loan. Cash needed at closing is the down payment plus points plus fees. Conventional, FHA and DSCR loans are amortized over the term. Hard money is interest-only by default, so its payment is interest only and the principal is due at the end.",
+     "tab": "overview"
+    },
+    {
+     "h": "What is left out",
+     "b": "Cash flow here does not subtract vacancy, repairs, management or FHA mortgage insurance premiums. Treat it as a best case. Hard-money loans are short-term, so check the balloon date against your hold period.",
+     "tab": "risks"
+    },
+    {
+     "h": "FHA is for homes you live in",
+     "b": "FHA loans require at least one borrower to occupy the property, and investment properties are generally not eligible. It is included so you can compare the math, for example a house hack where you live in one unit.",
+     "tab": "risks"
+    }
+   ],
+   "steps": [
+    "Enter the price, rent, taxes and insurance.",
+    "Set the loan term and your hold period.",
+    "For each loan, enter the down payment, rate, points and fees from a lender.",
+    "Compare cash needed, payment, cash flow, cash-on-cash, DSCR and interest.",
+    "Check what is left out before deciding."
+   ],
+   "faq": [
+    {
+     "q": "Are the default rates current?",
+     "a": "No. They are example values so the calculator shows something. Get current rates and terms from a lender."
+    },
+    {
+     "q": "How is DSCR calculated?",
+     "a": "Monthly rent divided by the monthly payment plus taxes and insurance. Above 1 means the rent covers those costs."
+    },
+    {
+     "q": "Does cash-on-cash include repairs or vacancy?",
+     "a": "No. It uses annual cash flow after the payment, taxes and insurance, divided by cash needed at closing."
+    },
+    {
+     "q": "Can I use an FHA loan for a rental?",
+     "a": "Generally no. FHA loans are for owner-occupied homes. You could live in one unit of a 2–4 unit property and rent the others."
+    }
+   ]
+  },
+  "finbasics": {
+   "title": "Financing Basics: How Investment Property Loans Work",
+   "desc": "How investment property financing works: down payment, loan, points, closing costs, payments and equity, with a simple diagram of where the money comes from.",
+   "crumb": "Financing Basics",
+   "h1": "Financing Basics",
+   "lead": "Where the money comes from, and what it costs.",
+   "keyPoints": [
+    "You bring a down payment; the lender brings the rest.",
+    "Points and closing costs are paid at closing.",
+    "The payment covers interest and usually principal.",
+    "Investment loans often cost more than loans for a home you live in."
+   ],
+   "notice": "General information, not financial, legal or tax advice.",
+   "intro": "Most investment purchases mix your own cash with a loan secured by the property.",
+   "sections": [
+    {
+     "h": "Down payment and loan",
+     "b": "The down payment is your share of the price. The loan covers the rest. A bigger down payment means a smaller loan and payment, but more of your cash is tied up.",
+     "tab": "overview"
+    },
+    {
+     "h": "Points and closing costs",
+     "b": "Points are upfront fees, each point usually 1% of the loan. Closing costs include lender, title and other fees. The Closing Disclosure lists them.",
+     "tab": "overview"
+    },
+    {
+     "h": "Payments and equity",
+     "b": "Each payment usually pays interest plus some principal. The part that repays principal builds equity, along with any change in value.",
+     "tab": "overview"
+    },
+    {
+     "h": "Occupancy matters",
+     "b": "Lenders price and underwrite loans differently for a primary residence, a second home and an investment property.",
+     "tab": "overview"
+    },
+    {
+     "h": "Risks",
+     "b": "Payments continue when the property is vacant or needs repairs. If you can’t pay, the lender can foreclose. Rates and terms change over time.",
+     "tab": "risks"
+    }
+   ],
+   "steps": [
+    "Estimate the price and your down payment.",
+    "Ask lenders for written Loan Estimates.",
+    "Compare rate, points, fees and term, not just the rate.",
+    "Add taxes, insurance and reserves.",
+    "Run the numbers in the loan comparison calculator."
+   ],
+   "faq": [
+    {
+     "q": "What is a point?",
+     "a": "A fee equal to a percent of the loan, usually 1% per point, paid at closing."
+    },
+    {
+     "q": "Why do investment loans cost more?",
+     "a": "Lenders see more risk when the borrower doesn’t live in the property, so rates, down payments or fees are often higher."
+    },
+    {
+     "q": "What is equity?",
+     "a": "The property’s value minus what you owe on it."
+    }
+   ]
+  },
+  "fintypes": {
+   "title": "Loan Types for Investment Property Compared",
+   "desc": "Compare conventional, FHA, DSCR, hard money, private money and seller financing: typical down payment, who each fits, and the catches.",
+   "crumb": "Loan Types",
+   "h1": "Loan Types",
+   "lead": "Six ways to finance, and the catches of each.",
+   "keyPoints": [
+    "FHA loans are for owner-occupied homes.",
+    "DSCR loans qualify on the property’s rent.",
+    "Hard money is short-term and expensive.",
+    "Private and seller financing are negotiated deal by deal."
+   ],
+   "notice": "General information, not financial or legal advice. Terms vary by lender.",
+   "intro": "Each loan type trades cost, speed and requirements differently.",
+   "sections": [
+    {
+     "h": "Conventional and FHA",
+     "b": "Conventional loans follow lender and investor guidelines. FHA loans are insured by the government and allow down payments as low as 3.5%, but require owner occupancy.",
+     "tab": "overview"
+    },
+    {
+     "h": "DSCR loans",
+     "b": "A DSCR loan is judged mainly on whether the property’s rent covers its debt payments, rather than on your personal income. Rules and costs vary by lender.",
+     "tab": "overview"
+    },
+    {
+     "h": "Hard, private and seller money",
+     "b": "Hard money lenders focus on the property and lend short-term. Private lenders are individuals. In seller financing, the seller lends you the price.",
+     "tab": "overview"
+    },
+    {
+     "h": "Catches to check",
+     "b": "Balloon payments, prepayment penalties, personal guarantees, due-on-sale clauses and adjustable rates can all change the real cost.",
+     "tab": "risks"
+    }
+   ],
+   "faq": [
+    {
+     "q": "What does DSCR mean?",
+     "a": "Debt service coverage ratio: the property’s income divided by its debt payments."
+    },
+    {
+     "q": "Is FHA 3.5% down available for rentals?",
+     "a": "FHA loans require the borrower to live in the property. Investment properties are generally not eligible."
+    },
+    {
+     "q": "What is a balloon payment?",
+     "a": "A large payment of the remaining balance due at the end of a short loan term."
+    }
+   ]
+  },
+  "finopm": {
+   "title": "The “Other People’s Money” Myth: No Money Down Explained",
+   "desc": "The guru line about using other people’s money or buying with no money down, versus reality: leverage cuts both ways, carrying costs and personal guarantees.",
+   "crumb": "The “Other People’s Money” Myth",
+   "h1": "The “Other People’s Money” Myth",
+   "lead": "Borrowed money is still owed.",
+   "keyPoints": [
+    "“No money down” rarely means no costs.",
+    "Leverage magnifies gains and losses.",
+    "Carrying costs continue even when rent stops.",
+    "Personal guarantees put your own assets on the line."
+   ],
+   "notice": "General information, not financial or legal advice.",
+   "intro": "“Use other people’s money” sounds like the lender takes the risk. The debt is still yours.",
+   "sections": [
+    {
+     "h": "The pitch vs. reality",
+     "b": "<strong>Pros:</strong> A loan can let you buy with less of your own cash. <strong>Cons:</strong> You repay the loan with interest, pay points and fees, and carry the costs if the deal underperforms.",
+     "tab": "overview"
+    },
+    {
+     "h": "Leverage cuts both ways",
+     "b": "A 10% rise in value can be a 40% gain on a 25% down payment. A 10% drop is a 40% loss on that cash. The dollar change is the same; it just looks bigger against a smaller amount of cash.",
+     "tab": "overview"
+    },
+    {
+     "h": "Carrying costs",
+     "b": "Loan payments, taxes, insurance and upkeep continue during vacancy, repairs or a slow sale.",
+     "tab": "risks"
+    },
+    {
+     "h": "Personal guarantees",
+     "b": "Loans to an LLC often require the owner to personally guarantee repayment. If the property doesn’t cover the debt, the lender may pursue the guarantor.",
+     "tab": "risks"
+    },
+    {
+     "h": "“No money down”",
+     "b": "Even with no down payment, there are usually closing costs, reserves, repairs or higher rates. Ask what you pay in total.",
+     "tab": "risks"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Is using other people’s money bad?",
+     "a": "Not by itself. It is a tool with costs and risks. Run the numbers including a downside case."
+    },
+    {
+     "q": "Does an LLC protect me from a personal guarantee?",
+     "a": "Generally no. A personal guarantee is your own promise to repay."
+    },
+    {
+     "q": "Can I lose more than my down payment?",
+     "a": "Yes. Carrying costs, repairs, selling costs and a personal guarantee can add losses beyond the down payment."
+    }
+   ]
+  },
+  "finflags": {
+   "title": "Financing Guru Red Flags: Funding Pitches to Question",
+   "desc": "Financing-specific red flags in guru pitches: “fund your deals with our partners”, credit-stacking offers, paid funding programs and no-money-down promises.",
+   "crumb": "Financing Red Flags",
+   "h1": "Financing Red Flags",
+   "lead": "Question the funding pitch before you pay.",
+   "keyPoints": [
+    "“Our funding partners” may be a referral funnel.",
+    "Credit stacking adds debt you must repay.",
+    "Paid “funding” programs sell access, not approval.",
+    "No lender can promise approval."
+   ],
+   "notice": "General information, not advice. Check any offer carefully before paying.",
+   "intro": "Some pitches sell funding instead of teaching how loans work. These signs suggest a sales pitch.",
+   "sections": [
+    {
+     "h": "“Fund your deals with our partners”",
+     "b": "May lead to lenders who pay the seller a referral fee, or to more paid programs.",
+     "tab": "risks"
+    },
+    {
+     "h": "Credit-stacking pitches",
+     "b": "Opening many credit cards or loans to fund deals adds debt, fees and credit risk, whatever the property does.",
+     "tab": "risks"
+    },
+    {
+     "h": "Paid “funding” programs",
+     "b": "An upfront fee for access to lenders or “approval” is a warning sign. You can approach lenders directly.",
+     "tab": "risks"
+    },
+    {
+     "h": "“No money down” promises",
+     "b": "Promises that you won’t need your own money skip closing costs, reserves and risk.",
+     "tab": "risks"
+    },
+    {
+     "h": "Guaranteed approval",
+     "b": "No legitimate lender guarantees approval before reviewing you and the property.",
+     "tab": "risks"
+    },
+    {
+     "h": "Pressure to act fast",
+     "b": "Countdown timers and “limited spots” push you to pay before checking terms.",
+     "tab": "risks"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Is credit stacking illegal?",
+     "a": "Not necessarily, but it creates debt you owe personally. Read every card and loan agreement."
+    },
+    {
+     "q": "Should I pay for access to lenders?",
+     "a": "Be careful. Compare any paid program with contacting lenders directly."
+    },
+    {
+     "q": "How do I check a lender?",
+     "a": "Ask for a written Loan Estimate or term sheet, and check licensing with your state regulator."
+    }
+   ]
   }
  },
  "packs": {
@@ -1622,6 +1930,31 @@ var L = {
     "t": "Want a dropshipping research kit?",
     "p": "Everything · $9.97",
     "tier": "everything"
+   },
+   "fincalc": {
+    "t": "Want the deal numbers in a ready-made spreadsheet?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
+   },
+   "finbasics": {
+    "t": "Want the deal numbers in a ready-made spreadsheet?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
+   },
+   "fintypes": {
+    "t": "Want the deal numbers in a ready-made spreadsheet?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
+   },
+   "finopm": {
+    "t": "Want the deal numbers in a ready-made spreadsheet?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
+   },
+   "finflags": {
+    "t": "Want the deal numbers in a ready-made spreadsheet?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
    }
   },
   "cardNote": "Optional. Everything on this page stays free.",

@@ -427,7 +427,27 @@ var L = {
    "dsflags": {
     "t": "Señales de alerta de gurús",
     "d": "Detecta una venta de curso antes de pagar."
-   }
+   },
+   "fincalc": {
+    "t": "Calculadora de comparación de préstamos",
+    "d": "Compara préstamos convencionales, FHA, DSCR y de dinero duro para una operación."
+   },
+   "finbasics": {
+    "t": "Conceptos básicos de financiamiento",
+    "d": "Cómo funcionan los préstamos para propiedades de inversión y de dónde sale el dinero."
+   },
+   "fintypes": {
+    "t": "Tipos de préstamo",
+    "d": "Convencional, FHA, DSCR, dinero duro, privado y financiamiento del vendedor."
+   },
+   "finopm": {
+    "t": "El mito del “dinero de otros”",
+    "d": "Lo que “sin dinero inicial” deja fuera y cómo el apalancamiento corta en ambos sentidos."
+   },
+   "finflags": {
+    "t": "Señales de alerta de financiamiento",
+    "d": "Socios de fondeo, acumulación de crédito y programas de fondeo pagados."
+   },
   },
   "request": {
    "h": "¿Qué está vendiendo tu gurú?",
@@ -1318,6 +1338,294 @@ var L = {
      "a": "Revisa la política de reembolso y las opciones de disputa de tu proveedor de pago."
     }
    ]
+  },
+  "fincalc": {
+   "title": "Calculadora de comparación de préstamos: convencional, FHA, DSCR, dinero duro",
+   "desc": "Compara préstamos convencionales, FHA, DSCR y de dinero duro para una propiedad de renta: efectivo al cierre, pago mensual, flujo de caja, retorno sobre efectivo, DSCR e interés total.",
+   "crumb": "Calculadora de comparación de préstamos",
+   "h1": "Calculadora de comparación de préstamos",
+   "lead": "Mira cuánto te cuesta realmente cada préstamo.",
+   "keyPoints": [
+    "Compara cuatro tipos de préstamo para la misma operación.",
+    "Efectivo al cierre = pago inicial + puntos + comisiones.",
+    "Flujo de caja = renta − pago − impuestos − seguro.",
+    "Las tasas predeterminadas son ejemplos. Pide tasas actuales a un prestamista."
+   ],
+   "notice": "Solo una estimación educativa. Las tasas, puntos y comisiones son ejemplos. Las condiciones de tu prestamista serán distintas.",
+   "intro": "Ingresa la operación una vez y luego ajusta el pago inicial, la tasa, los puntos y las comisiones de cada préstamo.",
+   "sections": [
+    {
+     "h": "Cómo se calculan los números",
+     "b": "El préstamo es el precio menos el pago inicial. Los puntos son un porcentaje del préstamo. El efectivo al cierre es el pago inicial más puntos más comisiones. Los préstamos convencionales, FHA y DSCR se amortizan durante el plazo. El dinero duro es solo intereses por defecto, así que su pago es solo interés y el capital se debe al final.",
+     "tab": "overview"
+    },
+    {
+     "h": "Lo que queda fuera",
+     "b": "El flujo de caja aquí no resta vacancia, reparaciones, administración ni las primas de seguro hipotecario de la FHA. Tómalo como el mejor caso. Los préstamos de dinero duro son a corto plazo; revisa la fecha del pago global frente a tu periodo de tenencia.",
+     "tab": "risks"
+    },
+    {
+     "h": "La FHA es para viviendas donde vives",
+     "b": "Los préstamos FHA exigen que al menos un prestatario ocupe la propiedad, y las propiedades de inversión por lo general no son elegibles. Se incluye para comparar los números, por ejemplo si vives en una unidad y rentas las demás.",
+     "tab": "risks"
+    }
+   ],
+   "steps": [
+    "Ingresa el precio, la renta, los impuestos y el seguro.",
+    "Define el plazo del préstamo y tu periodo de tenencia.",
+    "Para cada préstamo, ingresa el pago inicial, la tasa, los puntos y las comisiones de un prestamista.",
+    "Compara efectivo al cierre, pago, flujo de caja, retorno sobre efectivo, DSCR e intereses.",
+    "Revisa lo que queda fuera antes de decidir."
+   ],
+   "faq": [
+    {
+     "q": "¿Las tasas predeterminadas son actuales?",
+     "a": "No. Son valores de ejemplo para que la calculadora muestre algo. Pide tasas y condiciones actuales a un prestamista."
+    },
+    {
+     "q": "¿Cómo se calcula el DSCR?",
+     "a": "Renta mensual dividida entre el pago mensual más impuestos y seguro. Más de 1 significa que la renta cubre esos costos."
+    },
+    {
+     "q": "¿El retorno sobre efectivo incluye reparaciones o vacancia?",
+     "a": "No. Usa el flujo de caja anual después del pago, impuestos y seguro, dividido entre el efectivo necesario al cierre."
+    },
+    {
+     "q": "¿Puedo usar un préstamo FHA para una propiedad de renta?",
+     "a": "Por lo general no. Los préstamos FHA son para viviendas ocupadas por el dueño. Podrías vivir en una unidad de una propiedad de 2 a 4 unidades y rentar las demás."
+    }
+   ]
+  },
+  "finbasics": {
+   "title": "Conceptos básicos de financiamiento: cómo funcionan los préstamos de inversión",
+   "desc": "Cómo funciona el financiamiento de propiedades de inversión: pago inicial, préstamo, puntos, costos de cierre, pagos y plusvalía, con un diagrama simple de dónde sale el dinero.",
+   "crumb": "Conceptos básicos de financiamiento",
+   "h1": "Conceptos básicos de financiamiento",
+   "lead": "De dónde sale el dinero y cuánto cuesta.",
+   "keyPoints": [
+    "Tú aportas el pago inicial; el prestamista aporta el resto.",
+    "Los puntos y costos de cierre se pagan al cierre.",
+    "El pago cubre intereses y normalmente capital.",
+    "Los préstamos de inversión suelen costar más que los de una vivienda donde vives."
+   ],
+   "notice": "Información general, no asesoría financiera, legal ni fiscal.",
+   "intro": "La mayoría de las compras de inversión combinan tu propio efectivo con un préstamo garantizado por la propiedad.",
+   "sections": [
+    {
+     "h": "Pago inicial y préstamo",
+     "b": "El pago inicial es tu parte del precio. El préstamo cubre el resto. Un pago inicial mayor significa un préstamo y un pago menores, pero más efectivo tuyo inmovilizado.",
+     "tab": "overview"
+    },
+    {
+     "h": "Puntos y costos de cierre",
+     "b": "Los puntos son comisiones iniciales; cada punto suele ser el 1% del préstamo. Los costos de cierre incluyen comisiones del prestamista, del título y otras. La Declaración de cierre los detalla.",
+     "tab": "overview"
+    },
+    {
+     "h": "Pagos y plusvalía",
+     "b": "Cada pago normalmente cubre intereses más algo de capital. La parte que paga capital aumenta tu plusvalía, junto con cualquier cambio de valor.",
+     "tab": "overview"
+    },
+    {
+     "h": "La ocupación importa",
+     "b": "Los prestamistas fijan precios y evalúan de forma distinta una vivienda principal, una segunda vivienda y una propiedad de inversión.",
+     "tab": "overview"
+    },
+    {
+     "h": "Riesgos",
+     "b": "Los pagos continúan cuando la propiedad está vacía o necesita reparaciones. Si no puedes pagar, el prestamista puede ejecutar la hipoteca. Las tasas y condiciones cambian con el tiempo.",
+     "tab": "risks"
+    }
+   ],
+   "steps": [
+    "Estima el precio y tu pago inicial.",
+    "Pide a los prestamistas Estimaciones de préstamo por escrito.",
+    "Compara tasa, puntos, comisiones y plazo, no solo la tasa.",
+    "Suma impuestos, seguro y reservas.",
+    "Haz los números en la calculadora de comparación de préstamos."
+   ],
+   "faq": [
+    {
+     "q": "¿Qué es un punto?",
+     "a": "Una comisión igual a un porcentaje del préstamo, normalmente 1% por punto, pagada al cierre."
+    },
+    {
+     "q": "¿Por qué cuestan más los préstamos de inversión?",
+     "a": "Los prestamistas ven más riesgo cuando el prestatario no vive en la propiedad, así que las tasas, pagos iniciales o comisiones suelen ser mayores."
+    },
+    {
+     "q": "¿Qué es la plusvalía (equity)?",
+     "a": "El valor de la propiedad menos lo que debes por ella."
+    }
+   ]
+  },
+  "fintypes": {
+   "title": "Tipos de préstamo para propiedades de inversión comparados",
+   "desc": "Compara préstamos convencionales, FHA, DSCR, dinero duro, dinero privado y financiamiento del vendedor: pago inicial típico, a quién le sirve cada uno y las trampas.",
+   "crumb": "Tipos de préstamo",
+   "h1": "Tipos de préstamo",
+   "lead": "Seis formas de financiar y las trampas de cada una.",
+   "keyPoints": [
+    "Los préstamos FHA son para viviendas ocupadas por el dueño.",
+    "Los préstamos DSCR califican por la renta de la propiedad.",
+    "El dinero duro es a corto plazo y caro.",
+    "El dinero privado y el financiamiento del vendedor se negocian caso por caso."
+   ],
+   "notice": "Información general, no asesoría financiera ni legal. Las condiciones varían por prestamista.",
+   "intro": "Cada tipo de préstamo equilibra costo, rapidez y requisitos de forma distinta.",
+   "sections": [
+    {
+     "h": "Convencional y FHA",
+     "b": "Los préstamos convencionales siguen las pautas del prestamista y de los inversionistas. Los préstamos FHA están asegurados por el gobierno y permiten pagos iniciales desde 3.5%, pero exigen que el dueño ocupe la vivienda.",
+     "tab": "overview"
+    },
+    {
+     "h": "Préstamos DSCR",
+     "b": "Un préstamo DSCR se evalúa principalmente según si la renta de la propiedad cubre sus pagos de deuda, más que por tus ingresos personales. Las reglas y costos varían por prestamista.",
+     "tab": "overview"
+    },
+    {
+     "h": "Dinero duro, privado y del vendedor",
+     "b": "Los prestamistas de dinero duro se enfocan en la propiedad y prestan a corto plazo. Los prestamistas privados son personas. En el financiamiento del vendedor, el vendedor te presta el precio.",
+     "tab": "overview"
+    },
+    {
+     "h": "Trampas a revisar",
+     "b": "Pagos globales, penalizaciones por pago anticipado, garantías personales, cláusulas de vencimiento anticipado y tasas ajustables pueden cambiar el costo real.",
+     "tab": "risks"
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Qué significa DSCR?",
+     "a": "Ratio de cobertura del servicio de la deuda: los ingresos de la propiedad divididos entre sus pagos de deuda."
+    },
+    {
+     "q": "¿El 3.5% de pago inicial de la FHA sirve para rentas?",
+     "a": "Los préstamos FHA exigen que el prestatario viva en la propiedad. Las propiedades de inversión por lo general no son elegibles."
+    },
+    {
+     "q": "¿Qué es un pago global?",
+     "a": "Un pago grande del saldo restante que se debe al final de un plazo corto."
+    }
+   ]
+  },
+  "finopm": {
+   "title": "El mito del “dinero de otros”: comprar sin dinero inicial explicado",
+   "desc": "La frase de gurú sobre usar el dinero de otros o comprar sin dinero inicial, frente a la realidad: el apalancamiento corta en ambos sentidos, costos de mantenimiento y garantías personales.",
+   "crumb": "El mito del “dinero de otros”",
+   "h1": "El mito del “dinero de otros”",
+   "lead": "El dinero prestado igual se debe.",
+   "keyPoints": [
+    "“Sin dinero inicial” rara vez significa sin costos.",
+    "El apalancamiento amplifica ganancias y pérdidas.",
+    "Los costos de mantenimiento siguen aunque la renta pare.",
+    "Las garantías personales ponen en riesgo tus propios bienes."
+   ],
+   "notice": "Información general, no asesoría financiera ni legal.",
+   "intro": "“Usa el dinero de otros” suena como si el prestamista asumiera el riesgo. La deuda sigue siendo tuya.",
+   "sections": [
+    {
+     "h": "La promesa frente a la realidad",
+     "b": "<strong>Pros:</strong> Un préstamo puede permitirte comprar con menos efectivo propio. <strong>Contras:</strong> Devuelves el préstamo con intereses, pagas puntos y comisiones, y asumes los costos si la operación rinde menos.",
+     "tab": "overview"
+    },
+    {
+     "h": "El apalancamiento corta en ambos sentidos",
+     "b": "Una subida del 10% en el valor puede ser una ganancia del 40% sobre un pago inicial del 25%. Una caída del 10% es una pérdida del 40% sobre ese efectivo. El cambio en dólares es el mismo; solo parece mayor frente a menos efectivo.",
+     "tab": "overview"
+    },
+    {
+     "h": "Costos de mantenimiento",
+     "b": "Los pagos del préstamo, impuestos, seguro y mantenimiento continúan durante la vacancia, las reparaciones o una venta lenta.",
+     "tab": "risks"
+    },
+    {
+     "h": "Garantías personales",
+     "b": "Los préstamos a una LLC a menudo exigen que el dueño garantice personalmente el pago. Si la propiedad no cubre la deuda, el prestamista puede ir contra el garante.",
+     "tab": "risks"
+    },
+    {
+     "h": "“Sin dinero inicial”",
+     "b": "Aun sin pago inicial, suele haber costos de cierre, reservas, reparaciones o tasas más altas. Pregunta cuánto pagas en total.",
+     "tab": "risks"
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Es malo usar el dinero de otros?",
+     "a": "No por sí mismo. Es una herramienta con costos y riesgos. Haz los números incluyendo un escenario negativo."
+    },
+    {
+     "q": "¿Una LLC me protege de una garantía personal?",
+     "a": "Por lo general no. Una garantía personal es tu propia promesa de pagar."
+    },
+    {
+     "q": "¿Puedo perder más que mi pago inicial?",
+     "a": "Sí. Los costos de mantenimiento, reparaciones, costos de venta y una garantía personal pueden sumar pérdidas más allá del pago inicial."
+    }
+   ]
+  },
+  "finflags": {
+   "title": "Señales de alerta de financiamiento: ofertas de fondeo a cuestionar",
+   "desc": "Señales de alerta de financiamiento en ofertas de gurús: “financia tus operaciones con nuestros socios”, acumulación de crédito, programas de fondeo pagados y promesas sin dinero inicial.",
+   "crumb": "Señales de alerta de financiamiento",
+   "h1": "Señales de alerta de financiamiento",
+   "lead": "Cuestiona la oferta de fondeo antes de pagar.",
+   "keyPoints": [
+    "“Nuestros socios de fondeo” puede ser un embudo de referidos.",
+    "Acumular crédito suma deuda que debes pagar.",
+    "Los programas de “fondeo” pagados venden acceso, no aprobación.",
+    "Ningún prestamista puede prometer aprobación."
+   ],
+   "notice": "Información general, no asesoría. Revisa cualquier oferta con cuidado antes de pagar.",
+   "intro": "Algunas ofertas venden fondeo en lugar de enseñar cómo funcionan los préstamos. Estas señales sugieren una venta.",
+   "sections": [
+    {
+     "h": "“Financia tus operaciones con nuestros socios”",
+     "b": "Puede llevar a prestamistas que pagan una comisión por referido a quien vende, o a más programas pagados.",
+     "tab": "risks"
+    },
+    {
+     "h": "Ofertas de acumulación de crédito",
+     "b": "Abrir muchas tarjetas o préstamos para fondear operaciones suma deuda, comisiones y riesgo crediticio, haga lo que haga la propiedad.",
+     "tab": "risks"
+    },
+    {
+     "h": "Programas de “fondeo” pagados",
+     "b": "Una comisión por adelantado por acceso a prestamistas o “aprobación” es una señal de alerta. Puedes contactar prestamistas directamente.",
+     "tab": "risks"
+    },
+    {
+     "h": "Promesas de “sin dinero inicial”",
+     "b": "Las promesas de que no necesitarás tu propio dinero omiten costos de cierre, reservas y riesgo.",
+     "tab": "risks"
+    },
+    {
+     "h": "Aprobación garantizada",
+     "b": "Ningún prestamista legítimo garantiza la aprobación antes de evaluarte a ti y a la propiedad.",
+     "tab": "risks"
+    },
+    {
+     "h": "Presión para actuar rápido",
+     "b": "Los conteos regresivos y “lugares limitados” te empujan a pagar antes de revisar condiciones.",
+     "tab": "risks"
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Es ilegal acumular crédito?",
+     "a": "No necesariamente, pero crea deuda que debes personalmente. Lee cada contrato de tarjeta y préstamo."
+    },
+    {
+     "q": "¿Debo pagar por acceso a prestamistas?",
+     "a": "Ten cuidado. Compara cualquier programa pagado con contactar prestamistas directamente."
+    },
+    {
+     "q": "¿Cómo verifico a un prestamista?",
+     "a": "Pide una Estimación de préstamo o hoja de condiciones por escrito y verifica su licencia con el regulador de tu estado."
+    }
+   ]
   }
  },
  "packs": {
@@ -1455,6 +1763,31 @@ var L = {
     "t": "¿Quieres un kit de investigación de dropshipping?",
     "p": "Completo · $9.97",
     "tier": "everything"
+   },
+   "fincalc": {
+    "t": "¿Quieres los números de la operación en una hoja de cálculo lista?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
+   },
+   "finbasics": {
+    "t": "¿Quieres los números de la operación en una hoja de cálculo lista?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
+   },
+   "fintypes": {
+    "t": "¿Quieres los números de la operación en una hoja de cálculo lista?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
+   },
+   "finopm": {
+    "t": "¿Quieres los números de la operación en una hoja de cálculo lista?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
+   },
+   "finflags": {
+    "t": "¿Quieres los números de la operación en una hoja de cálculo lista?",
+    "p": "Starter · $2.47",
+    "tier": "starter"
    }
   },
   "cardNote": "Opcional. Todo lo de esta página sigue siendo gratis.",
