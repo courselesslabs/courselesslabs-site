@@ -1,0 +1,25 @@
+/* Guides: small additions on top of the resources design. */
+.g-answer{padding:18px 20px;margin:8px 0 28px;max-width:760px;border-left:3px solid var(--accent)}
+.g-answer .kp-h{margin:0 0 6px;color:var(--accent);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.g-answer p{margin:0}
+.g-sec{max-width:760px;margin:0 0 28px}
+.g-sec h2{font-size:1.25rem;margin:0 0 10px}
+.g-sec h3{font-size:1.02rem;margin:18px 0 6px}
+.g-sec p{margin:0 0 10px}
+.g-sec a,.g-answer a,.g-next a{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.g-ul{margin:0 0 12px;padding-left:1.2em;display:grid;gap:8px}
+.g-ul li::marker{color:var(--accent)}
+.g-sec .steps{margin:0 0 12px}
+.g-table{margin:0 0 14px;overflow-x:auto;max-width:100%}
+.g-table table{width:100%;border-collapse:collapse;font-size:.92rem}
+.g-next{margin:8px 0 28px;max-width:760px}
+.g-tool-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-tool{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;text-decoration:none!important;color:var(--text);font-weight:600}
+.g-tool span{color:var(--accent)}
+.g-more{margin:20px 0 0}
+.g-more a{color:var(--accent)}
+.g-grid .g-card{display:block;padding:18px}
+.g-grid .g-card .eyebrow{margin:0 0 6px}
+.g-grid > li{display:flex}
+.g-grid .g-card{width:100%}
+@media(min-width:768px){.g-tool-list{grid-template-columns:repeat(4,minmax(0,1fr))}}

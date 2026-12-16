@@ -107,7 +107,7 @@ function footer(L) {
   var u = L.ui;
   return '<footer class="site-footer"><div class="wrap footer-inner"><div><p class="footer-brand">COURSELESS LABS</p><p class="footer-tag">' + esc(u.footerTag) + "</p></div>" +
     '<ul class="socials">' +
-    '<li><a href="/resources/">' + esc(u.navResources) + '</a></li><li><a href="/packs/">' + esc(L.ui2.navPacks) + '</a></li><li><a href="/links/">' + esc(u.footerLinks) + '</a></li><li><a href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener me">Instagram</a></li>' +
+    '<li><a href="/resources/">' + esc(u.navResources) + '</a></li><li><a href="/packs/">' + esc(L.ui2.navPacks) + '</a></li><li><a href="/guides/">' + (L.code === "es" ? "Guías" : "Guides") + '</a></li><li><a href="/links/">' + esc(u.footerLinks) + '</a></li><li><a href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener me">Instagram</a></li>' +
     '<li><a href="/disclaimer/">' + esc(u.footerDisclaimer) + '</a></li><li><a href="/terms/">' + esc(u.footerTerms) + '</a></li><li><a href="/privacy/">' + esc(u.footerPrivacy) + "</a></li></ul>" +
     '<p class="copy">© 2026 Courseless Labs</p></div></footer>';
 }
