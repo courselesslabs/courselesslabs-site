@@ -193,3 +193,8 @@ h2{font-weight:800;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.12;margin-
   .brand-name{font-size:.64rem}
 }
 .hero-product .badge{display:table}
+
+/* header: keep nav on one line on small phones (Instagram stays in the footer) */
+@media(max-width:480px){.nav .nav-ig{display:none}}
+@media(max-width:400px){.brand-name{display:none}}
+.socials{flex-wrap:wrap;row-gap:10px}

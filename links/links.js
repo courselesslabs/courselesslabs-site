@@ -12,6 +12,7 @@
 */
 var LINKS = [
   { title: "Curb Appeal", sub: "In development — follow the build", href: "../curb-appeal/", icon: "house", thumb: "../images/curb-appeal-thumb-640.jpg", thumbAlt: "Concept art for Curb Appeal" },
+  { title: "Free resources", sub: "Real estate calculators and guides", href: "../resources/", icon: "calc" },
   { title: "Our website", sub: "courselesslabs.com", href: "../", icon: "globe" },
   { title: "Instagram", sub: "@courselesslabs", href: "https://www.instagram.com/courselesslabs/", icon: "instagram", external: true },
   // Un-hide X and YouTube once the accounts exist (set the real URL, then hidden: false).
@@ -22,6 +23,7 @@ var LINKS = [
 
 var ICONS = {
   house: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="currentColor"/><rect x="10" y="14" width="4" height="6" fill="#0B0B0B"/></svg>',
+  calc: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>',
   globe: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
   instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
   x: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 4l14 16M19 4 5 20"/></svg>',

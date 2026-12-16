@@ -1,0 +1,310 @@
+/* Courseless Labs resources: page renderer.
+   Turns the strings in i18n/<lang>.js into HTML. The same code runs at build time in Node
+   (tools/build-resources.js prerenders English for SEO and no-JS readers) and in the browser
+   (assets/app.js re-renders when someone switches language). Pure string building, no DOM. */
+(function (root) {
+"use strict";
+var Calc = (typeof module === "object" && module.exports) ? require("./calc.js") : root.CLCalc;
+
+var PAGES = {
+  hub: { path: "/resources/", kind: "hub" },
+  deal: { path: "/resources/deal-calculator/", kind: "tool", tags: ["tagCalculator", "tagGuide"] },
+  brrrr: { path: "/resources/brrrr/", kind: "tool", tags: ["tagCalculator", "tagGuide"] },
+  wholesaling: { path: "/resources/wholesaling/", kind: "tool", tags: ["tagGuide", "tagCalculator"] },
+  section8: { path: "/resources/section-8/", kind: "tool", tags: ["tagGuide", "tagData"] },
+  disclaimer: { path: "/disclaimer/", kind: "legal" },
+  terms: { path: "/terms/", kind: "legal" },
+  privacy: { path: "/privacy/", kind: "legal" }
+};
+
+/* Calculator fields: [key, unit, step]. unit: "$" money, "%" percent, "y" years, "m" months. */
+var FORMS = {
+  deal: [
+    ["property", [["price", "$", 1000], ["closingPct", "%", 0.5], ["rehab", "$", 500], ["arv", "$", 1000]]],
+    ["rentCosts", [["rent", "$", 25], ["taxesYear", "$", 50], ["insuranceYear", "$", 50], ["vacancyPct", "%", 1], ["managementPct", "%", 1], ["repairsPct", "%", 1], ["otherMonthly", "$", 10]]],
+    ["financing", [["downPct", "%", 0.5], ["ratePct", "%", 0.125], ["termYears", "y", 1]]],
+    ["flip", [["holdMonths", "m", 1], ["sellingPct", "%", 0.5]]]
+  ],
+  brrrr: [
+    ["buy", [["price", "$", 1000], ["closingPct", "%", 0.5], ["shortLoanPct", "%", 5], ["shortRatePct", "%", 0.25]]],
+    ["rehabG", [["rehab", "$", 500], ["rehabMonths", "m", 1], ["holdingMonthly", "$", 25], ["arv", "$", 1000]]],
+    ["refi", [["ltvPct", "%", 1], ["refiRatePct", "%", 0.125], ["refiTermYears", "y", 1], ["refiCostPct", "%", 0.5]]],
+    ["rentG", [["rent", "$", 25], ["taxesYear", "$", 50], ["insuranceYear", "$", 50], ["vacancyPct", "%", 1], ["managementPct", "%", 1], ["repairsPct", "%", 1], ["otherMonthly", "$", 10]]]
+  ],
+  wholesaling: [
+    ["deal", [["arv", "$", 1000], ["repairs", "$", 500], ["buyerPct", "%", 1]]],
+    ["contractG", [["fee", "$", 500], ["contract", "$", 1000], ["earnest", "$", 100]]]
+  ]
+};
+/* What "Try with my numbers" resets to: money fields blank, common starting assumptions you can change. */
+var BLANK = {
+  deal: { price: "", closingPct: 3, rehab: "", arv: "", rent: "", taxesYear: "", insuranceYear: "", vacancyPct: 5, managementPct: 8, repairsPct: 5, otherMonthly: "", downPct: 20, ratePct: 7, termYears: 30, holdMonths: 6, sellingPct: 8 },
+  brrrr: { price: "", closingPct: 3, shortLoanPct: 0, shortRatePct: 0, rehab: "", rehabMonths: 4, holdingMonthly: "", arv: "", ltvPct: 75, refiRatePct: 7, refiTermYears: 30, refiCostPct: 3, rent: "", taxesYear: "", insuranceYear: "", vacancyPct: 5, managementPct: 8, repairsPct: 5, otherMonthly: "" },
+  wholesaling: { arv: "", repairs: "", buyerPct: 70, fee: "", contract: "", earnest: "" },
+  section8: { st: "", place: "", zip: "", beds: 2, costs: "" }
+};
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function fill(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+function strip(s) { return String(s).replace(/\{\{(\w+)(?:\|([^}]*))?\}\}/g, function (m, k, t) { return t || k; }).replace(/<[^>]+>/g, ""); }
+
+function fmt(L) {
+  var loc = L.locale || "en-US";
+  var money = new Intl.NumberFormat(loc, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  var pct = new Intl.NumberFormat(loc, { style: "percent", maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  var pct2 = new Intl.NumberFormat(loc, { style: "percent", maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  return {
+    money: function (n) { return n == null || !isFinite(n) ? L.ui.na : money.format(Math.round(n)).replace(/^-/, "\u2212"); },
+    abs: function (n) { return money.format(Math.abs(Math.round(n))); },
+    pct: function (n) { return n == null || !isFinite(n) ? L.ui.na : pct.format(n / 100).replace(/^-/, "\u2212"); },
+    pct2: function (n) { return n == null || !isFinite(n) ? L.ui.na : pct2.format(n / 100); }
+  };
+}
+
+/* Glossary terms inside text. ctx.n numbers the popovers, ctx.used collects which terms appear. */
+function terms(str, L, ctx, EN) {
+  return String(str).replace(/\{\{(\w+)(?:\|([^}]*))?\}\}/g, function (m, key, text) {
+    var g = L.glossary[key] || (EN && EN.glossary[key]);
+    if (!g) return text || key;
+    ctx.used[key] = 1;
+    var id = "tp" + (++ctx.n);
+    return '<span class="term-wrap"><button type="button" class="term" data-term="' + key + '" aria-expanded="false" aria-controls="' + id + '">' + (text || g.t) + '</button>' +
+      '<span class="term-pop" id="' + id + '" role="note" hidden><strong>' + esc(g.t) + '</strong> ' + esc(g.d) + '</span></span>';
+  });
+}
+
+function icon(name) {
+  var p = {
+    calc: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+    cycle: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>',
+    doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    key: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2"/><path d="M12 16v3"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+    shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
+    gavel: '<path d="M14 4l6 6M11 7l6 6M12.5 5.5l-5 5M4 20l7-7"/><path d="M3 21h8"/>'
+  }[name] || "";
+  return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
+}
+
+function header(L, key) {
+  var cur = PAGES[key] && PAGES[key].path.indexOf("/resources/") === 0;
+  return '<a class="skip-link" href="#main">' + esc(L.ui.skip) + "</a>" +
+    '<header class="site-header"><div class="wrap header-inner">' +
+    '<a class="brand" href="/" aria-label="Courseless Labs home"><img src="/assets/mark-96.png" width="36" height="36" alt="" class="brand-mark"><span class="brand-name">Courseless Labs</span></a>' +
+    '<nav class="nav" aria-label="' + esc(L.ui.navLabel) + '"><a href="/resources/"' + (cur ? ' aria-current="page"' : "") + ">" + esc(L.ui.navResources) + '</a><a href="/curb-appeal/">' + esc(L.ui.navCurb) + '</a><a class="nav-ig" href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener">' + esc(L.ui.navInstagram) + "</a></nav>" +
+    "</div></header>";
+}
+function footer(L) {
+  var u = L.ui;
+  return '<footer class="site-footer"><div class="wrap footer-inner"><div><p class="footer-brand">COURSELESS LABS</p><p class="footer-tag">' + esc(u.footerTag) + "</p></div>" +
+    '<ul class="socials">' +
+    '<li><a href="/resources/">' + esc(u.navResources) + '</a></li><li><a href="/links/">' + esc(u.footerLinks) + '</a></li><li><a href="https://www.instagram.com/courselesslabs/" target="_blank" rel="noopener me">Instagram</a></li>' +
+    '<li><a href="/disclaimer/">' + esc(u.footerDisclaimer) + '</a></li><li><a href="/terms/">' + esc(u.footerTerms) + '</a></li><li><a href="/privacy/">' + esc(u.footerPrivacy) + "</a></li></ul>" +
+    '<p class="copy">© 2026 Courseless Labs</p></div></footer>';
+}
+function langSwitch(L, langs) {
+  return '<div class="lang" role="group" aria-label="' + esc(L.ui.langLabel) + '">' + langs.map(function (l) {
+    return '<button type="button" data-lang="' + l.code + '" lang="' + l.code + '" aria-pressed="' + (l.code === L.code) + '" title="' + esc(l.name) + '"><span aria-hidden="true">' + l.code.toUpperCase() + '</span><span class="sr-only">' + esc(l.name) + "</span></button>";
+  }).join("") + "</div>";
+}
+function pagebar(L, key, langs, crumb) {
+  var c = crumb ? '<nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">' + esc(L.ui.crumbResources) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(crumb) + "</span></nav>" : "<span></span>";
+  return '<div class="pagebar">' + c + langSwitch(L, langs) + "</div>";
+}
+function disclaimerBox(L) {
+  return '<aside class="disc-box" aria-label="' + esc(L.ui.disclaimerTitle) + '"><p><strong>' + esc(L.ui.disclaimerTitle) + ".</strong> " + esc(L.ui.disclaimer) + "</p></aside>";
+}
+
+/* ---------- forms ---------- */
+function input(L, key, unit, step, val) {
+  var id = "f-" + key;
+  var pre = unit === "$" ? '<span class="affix" aria-hidden="true">$</span>' : "";
+  var suf = unit === "%" ? '<span class="affix" aria-hidden="true">%</span>' : "";
+  return '<div class="field"><label for="' + id + '">' + esc(L.fields[key]) + '</label><div class="inp' + (pre ? " has-pre" : "") + (suf ? " has-suf" : "") + '">' + pre +
+    '<input id="' + id + '" name="' + key + '" type="number" inputmode="decimal" min="0" step="' + step + '" value="' + esc(val == null ? "" : val) + '">' + suf + "</div></div>";
+}
+function form(key, L, v) {
+  return '<form class="calc-form" novalidate onsubmit="return false">' + FORMS[key].map(function (g) {
+    return '<fieldset><legend>' + esc(L.groups[g[0]]) + '</legend><div class="fields">' + g[1].map(function (f) { return input(L, f[0], f[1], f[2], v[f[0]]); }).join("") + "</div></fieldset>";
+  }).join("") + "</form>";
+}
+function row(label, value, cls) { return '<div class="r-row' + (cls ? " " + cls : "") + '"><dt>' + label + "</dt><dd>" + value + "</dd></div>"; }
+function big(label, value, cls) { return '<div class="r-big ' + (cls || "") + '"><span class="r-label">' + label + '</span><span class="r-value">' + value + "</span></div>"; }
+function sign(n) { return n > 0.5 ? "pos" : (n < -0.5 ? "neg" : ""); }
+
+function results(key, L, v, extra) {
+  var F = fmt(L), R = L.results, V = L.verdicts, U = L.ui, out = "", say = [];
+  var need = { deal: "price", brrrr: "price", wholesaling: "arv" }[key];
+  if (need && !(Number(v[need]) > 0)) return '<p class="r-msg">' + esc(need === "arv" ? U.needArv : U.needPrice) + "</p>";
+  if (key === "deal") {
+    var d = Calc.deal(v);
+    out += '<div class="r-group"><h3>' + esc(R.rental) + "</h3>" + big(esc(R.cashFlow), F.money(d.cashFlowMonthly) + '<small>' + U.perMonth + "</small>", sign(d.cashFlowMonthly)) +
+      "<dl>" + row(esc(R.capRate), F.pct(d.capRate)) + row(esc(R.coc), F.pct(d.cashOnCash)) + row(esc(R.noi), F.money(d.noiYear) + U.perYear) +
+      row(esc(R.payment), F.money(d.payment) + U.perMonth) + row(esc(R.opex), F.money(d.opexMonthly) + U.perMonth) + row(esc(R.cashIn), F.money(d.cashIn)) + "</dl></div>";
+    out += '<div class="r-group"><h3>' + esc(R.flipT) + "</h3><dl>" + row(esc(R.mao), F.money(d.mao)) + row(esc(R.flipProfit), '<span class="' + sign(d.flip.profit) + '">' + F.money(d.flip.profit) + "</span>") +
+      row(esc(R.flipRoi), F.pct(d.flip.roi)) + row(esc(R.flipCosts), F.money(d.flip.holding + d.flip.selling)) + "</dl></div>";
+    var cf = d.cashFlowMonthly;
+    say.push(Math.abs(cf) < 50 ? fill(V.dealCfEven, { cf: F.abs(cf) }) : fill(cf > 0 ? V.dealCfPos : V.dealCfNeg, { cf: F.abs(cf) }));
+    if (cf >= 50 && d.cashOnCash != null) say.push(fill(V.dealCoc, { coc: F.pct(d.cashOnCash) }));
+    if (Number(v.arv) > 0) say.push(fill(d.priceVsMao <= 0 ? V.dealMaoUnder : V.dealMaoOver, { gap: F.abs(d.priceVsMao) }));
+    if (Number(v.arv) > 0 && Number(v.holdMonths) > 0) say.push(fill(d.flip.profit >= 0 ? V.dealFlip : V.dealFlipLoss, { months: v.holdMonths, profit: F.abs(d.flip.profit) }));
+  } else if (key === "brrrr") {
+    var b = Calc.brrrr(v);
+    out += '<div class="r-group">' + big(esc(R.cashLeft), b.allCashBack ? esc(R.allBack) : F.money(b.cashLeft), b.allCashBack ? "pos" : "") +
+      "<dl>" + row(esc(R.cashInB), F.money(b.cashIn)) + row(esc(R.newLoan), F.money(b.newLoan)) + row(esc(R.cashOut), F.money(b.cashOut)) + row(esc(R.equity), F.money(b.equity)) + "</dl></div>";
+    out += '<div class="r-group">' + big(esc(R.postCf), F.money(b.cashFlowMonthly) + "<small>" + U.perMonth + "</small>", sign(b.cashFlowMonthly)) +
+      "<dl>" + row(esc(R.payment), F.money(b.payment) + U.perMonth) + row(esc(R.opex), F.money(b.opexMonthly) + U.perMonth) + row(esc(R.postCoc), b.allCashBack ? "\u221E" : F.pct(b.cashOnCash)) + "</dl></div>";
+    if (Number(v.arv) > 0) say.push(b.allCashBack ? fill(V.brrrrBack, { extra: F.abs(b.cashLeft) }) : fill(V.brrrrLeft, { left: F.abs(b.cashLeft), pct: F.pct(b.cashIn > 0 ? b.cashLeft / b.cashIn * 100 : null) }));
+    say.push(fill(b.cashFlowMonthly >= 0 ? V.brrrrCfPos : V.brrrrCfNeg, { cf: F.abs(b.cashFlowMonthly) }));
+  } else if (key === "wholesaling") {
+    var w = Calc.wholesale(v);
+    out += '<div class="r-group">' + big(esc(R.myMax), F.money(w.myMax), "") + "<dl>" + row(esc(R.buyerMax), F.money(w.buyerMax)) +
+      row(esc(R.assignFee), '<span class="' + sign(w.assignmentFee) + '">' + F.money(w.assignmentFee) + "</span>") + row(esc(R.spread), F.pct(w.spreadPctOfArv)) + row(esc(R.earnestRisk), F.money(w.earnest)) + "</dl></div>";
+    if (Number(v.arv) > 0 && Number(v.contract) > 0) {
+      if (w.assignmentFee <= 0) say.push(V.wsNeg);
+      else if (w.contractOk) say.push(fill(V.wsOk, { fee: F.abs(w.assignmentFee) }));
+      else say.push(fill(V.wsOver, { gap: F.abs(Number(v.contract) - w.myMax), fee: F.abs(w.assignmentFee) }));
+    }
+  } else if (key === "section8") {
+    return s8results(L, v, extra || {});
+  }
+  if (say.length) out += '<div class="verdict"><h3>' + esc(R.verdict) + "</h3><p>" + say.join(" ") + "</p></div>";
+  return out + '<p class="disc-small">' + esc(U.disclaimerSmall) + "</p>";
+}
+
+function s8results(L, v, x) {
+  var F = fmt(L), R = L.results, V = L.verdicts, U = L.ui, b = Number(v.beds) || 0;
+  if (x.status === "loading") return '<p class="r-msg">' + esc(R.s8Loading) + "</p>";
+  if (x.status === "error") return '<p class="r-msg">' + esc(R.s8LoadError) + "</p>";
+  if (x.status === "zipbad") return '<p class="r-msg">' + esc(R.s8ZipBad) + "</p>";
+  if (x.status === "zipnotfound") return '<p class="r-msg">' + esc(R.s8ZipNotFound) + "</p>";
+  if (!x.area) return '<p class="r-msg">' + esc(R.s8Pick) + "</p>";
+  var a = x.area, fmrV = a.fmr ? a.fmr[b] : null, out = "";
+  var main = x.zip && x.safmr ? x.safmr[b] : fmrV;
+  var rg = Calc.fmrRange(main);
+  out += '<div class="r-group"><p class="r-area"><span>' + esc(R.area) + "</span> " + esc(a.name) + (x.zip ? " · ZIP " + esc(x.zip) : "") + "</p>" +
+    big(esc(x.zip && x.safmr ? R.safmr : R.fmr) + " · " + esc(R.beds[b]), F.money(main) + "<small>" + U.perMonth + "</small>", "") +
+    "<dl>" + row(esc(R.range), F.money(rg.low) + " – " + F.money(rg.high)) + (x.zip && x.safmr && fmrV ? row(esc(R.metroFmr), F.money(fmrV) + U.perMonth) : "");
+  var costs = Number(v.costs) || 0;
+  if (costs > 0) { var m = Calc.section8Margin(main, costs); out += row(esc(R.margin), '<span class="' + sign(m) + '">' + F.money(m) + "</span>"); }
+  out += "</dl>" + (x.multi ? '<p class="r-note">' + esc(fill(R.s8MultiArea, { area: a.name })) + "</p>" : "") + "</div>";
+  if (costs > 0) { var mm = main - costs; out += '<div class="verdict"><h3>' + esc(R.verdict) + "</h3><p>" + fill(V.s8Margin, { m: F.abs(mm), dir: mm >= 0 ? V.above : V.below }) + "</p></div>"; }
+  out += '<p class="r-source">' + esc(fill(R.s8Source, { fy: x.fy || 2027, start: (x.fy || 2027) - 1 })) + ' <a href="https://www.huduser.gov/portal/datasets/fmr.html" target="_blank" rel="noopener">huduser.gov</a></p>';
+  return out + '<p class="disc-small">' + esc(U.disclaimerSmall) + "</p>";
+}
+
+function s8form(L, v, ctx) {
+  var st = ctx.states && ctx.states.meta ? ctx.states.meta.fmrStates : {};
+  var opts = '<option value="">' + esc(L.ui.statePick) + "</option>" + Object.keys(st).map(function (k) { return '<option value="' + k + '"' + (k === v.st ? " selected" : "") + ">" + esc(st[k]) + "</option>"; }).join("");
+  var beds = L.results.beds.map(function (t, i) { return '<option value="' + i + '"' + (Number(v.beds) === i ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
+  return '<form class="calc-form" novalidate onsubmit="return false"><fieldset><legend>' + esc(L.groups.area) + '</legend><div class="fields">' +
+    '<div class="field"><label for="f-st">' + esc(L.fields.s8State) + '</label><select id="f-st" name="st">' + opts + "</select></div>" +
+    '<div class="field"><label for="f-place">' + esc(L.fields.s8Place) + '</label><select id="f-place" name="place"' + (v.st ? "" : " disabled") + '><option value="">—</option></select></div>' +
+    '<div class="field field-wide"><label for="f-zip">' + esc(L.fields.s8Zip) + '</label><div class="zip-row"><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" value="' + esc(v.zip || "") + '"><button type="button" class="btn btn-outline btn-sm" id="zip-go">' + esc(L.fields.zipLookup) + "</button></div></div>" +
+    "</div></fieldset><fieldset><legend>" + esc(L.groups.unit) + '</legend><div class="fields">' +
+    '<div class="field"><label for="f-beds">' + esc(L.fields.s8Beds) + '</label><select id="f-beds" name="beds">' + beds + "</select></div>" +
+    input(L, "s8Costs", "$", 25, v.costs).replace('id="f-s8Costs" name="s8Costs"', 'id="f-costs" name="costs"').replace('for="f-s8Costs"', 'for="f-costs"') +
+    "</div></fieldset></form>";
+}
+
+function stateBox(key, L, ctx, st) {
+  var S = ctx.states ? ctx.states.states : {}, u = L.ui, F = fmt(L);
+  var opts = '<option value="">' + esc(u.statePick) + "</option>" + Object.keys(S).sort(function (a, b) { return S[a].name < S[b].name ? -1 : 1; }).map(function (k) { return '<option value="' + k + '"' + (k === st ? " selected" : "") + ">" + esc(S[k].name) + "</option>"; }).join("");
+  var s = S[st], body = "";
+  if (s) {
+    body = '<dl class="st-grid">' + '<div><dt>' + esc(u.stMedValue) + "</dt><dd>" + F.money(s.medValue) + "</dd></div>" + '<div><dt>' + esc(u.stMedRent) + "</dt><dd>" + F.money(s.medRent) + u.perMonth + "</dd></div>" +
+      '<div><dt>' + esc(u.stTaxRate) + "</dt><dd>" + F.pct2(s.taxRate) + "</dd></div></dl>" +
+      '<p class="st-note">' + esc(u.stTaxRateNote) + "</p>" +
+      ((key === "deal" || key === "brrrr") ? '<button type="button" class="btn btn-outline btn-sm" id="use-tax">' + esc(u.useTaxRate) + "</button>" : "") +
+      '<p class="st-source">' + esc(u.stSource) + ' <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">census.gov</a></p>';
+  }
+  return '<section class="sec" id="area" aria-labelledby="area-h"><h2 id="area-h">' + esc(u.areaTitle) + "</h2><p class=\"muted\">" + esc(u.areaIntro) + '</p><div class="glass st-box"><div class="field"><label for="ctx-st">' + esc(u.stateLabel) + '</label><select id="ctx-st">' + opts + '</select></div><div id="st-body">' + body + "</div></div></section>";
+}
+
+function glossaryList(L, ctx, EN, keys) {
+  var all = {}; (keys || []).forEach(function (k) { all[k] = 1; }); for (var k in ctx.used) all[k] = 1;
+  var list = Object.keys(all).map(function (k) { return [k, L.glossary[k] || EN.glossary[k]]; }).filter(function (x) { return x[1]; })
+    .sort(function (a, b) { return a[1].t.toLowerCase() < b[1].t.toLowerCase() ? -1 : 1; });
+  return '<section class="sec" id="glossary" aria-labelledby="gl-h"><h2 id="gl-h">' + esc(L.ui.glossaryTitle) + '</h2><p class="muted">' + esc(L.ui.glossaryIntro) + '</p><dl class="gloss">' +
+    list.map(function (x) { return '<div id="g-' + x[0] + '"><dt>' + esc(x[1].t) + "</dt><dd>" + esc(x[1].d) + "</dd></div>"; }).join("") + "</dl></section>";
+}
+
+/* ---------- pages ---------- */
+function toolPage(key, L, EN, ctx, langs, state) {
+  var P = L.pages[key], PE = EN.pages[key], u = L.ui, c = { n: 0, used: {} };
+  var h = "";
+  h += pagebar(L, key, langs, P.crumb);
+  h += '<header class="res-hero"><p class="eyebrow">' + esc(u.free) + " · " + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + terms(P.intro, L, c, EN) + "</p></header>";
+  if (P.notice) h += '<aside class="notice" role="note"><p>' + terms(P.notice, L, c, EN) + "</p></aside>";
+  h += disclaimerBox(L);
+  h += '<section class="sec" aria-labelledby="how-h"><h2 id="how-h">' + esc(u.howToTitle) + '</h2><ol class="steps">' + P.howto.map(function (s) { return "<li>" + terms(s, L, c, EN) + "</li>"; }).join("") + "</ol></section>";
+  h += '<section class="sec" aria-labelledby="ex-h"><h2 id="ex-h">' + esc(u.examplesTitle) + '</h2><div class="ex-grid">' + P.examples.map(function (e, i) {
+    return '<article class="glass ex"><h3>' + esc(e.title) + "</h3><p>" + terms(e.story, L, c, EN) + '</p><button type="button" class="btn btn-outline btn-sm" data-example="' + i + '" aria-pressed="' + (state.example === i) + '">' + esc(fill(u.loadExample, { name: e.name })) + "</button></article>";
+  }).join("") + '</div><p class="muted small">' + esc(u.examplesNote) + '</p><p><button type="button" class="btn btn-accent" id="try-mine">' + esc(u.tryMine) + '</button></p><p class="sr-only" id="calc-status" role="status" aria-live="polite"></p></section>';
+  h += '<section class="sec" id="calc" aria-labelledby="calc-h"><h2 id="calc-h">' + esc(u.calcTitle) + '</h2><div class="calc">' +
+    (key === "section8" ? s8form(L, state.v, ctx) : form(key, L, state.v)) +
+    '<div class="glass results" id="results" aria-labelledby="res-h"><h3 class="r-title" id="res-h">' + esc(u.resultsTitle) + '</h3><div id="results-body">' + results(key, L, state.v, state.s8) + "</div></div></div></section>";
+  h += stateBox(key, L, ctx, state.ctxState);
+  h += '<section class="sec" aria-labelledby="guide-h"><h2 id="guide-h">' + esc(u.guideTitle) + '</h2><div class="guide">' + P.guide.filter(function (s) { return s.tier === "free" || (ctx.tiers && ctx.tiers[s.tier]); }).map(function (s) {
+    return '<div class="g-sec"><h3>' + esc(s.h) + "</h3><p>" + terms(s.b, L, c, EN) + "</p></div>";
+  }).join("") + "</div></section>";
+  h += '<section class="sec" aria-labelledby="faq-h"><h2 id="faq-h">' + esc(u.faqTitle) + '</h2><div class="faq">' + P.faq.map(function (f) { return "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>"; }).join("") + "</div></section>";
+  h += glossaryList(L, c, EN, P.terms || PE.terms);
+  h += disclaimerBox(L);
+  return h;
+}
+
+function hubPage(L, EN, ctx, langs) {
+  var H = L.hub, u = L.ui;
+  var live = [["deal", "calc"], ["brrrr", "cycle"], ["wholesaling", "doc"], ["section8", "key"]];
+  var soon = [["sourcing", "search"], ["llc", "shield"], ["taxdeeds", "gavel"]];
+  var h = pagebar(L, "hub", langs, null);
+  h += '<header class="res-hero"><p class="eyebrow">' + esc(u.free) + "</p><h1>" + esc(H.h1) + '</h1><p class="lead">' + esc(H.intro) + "</p></header>";
+  h += '<section class="sec" aria-labelledby="g-re"><h2 id="g-re">' + esc(H.groupRE) + '</h2><ul class="hub-grid is-live">' +
+    live.map(function (x) {
+      var cd = H.cards[x[0]];
+      return '<li><a class="glass hub-card" href="' + PAGES[x[0]].path + '">' + icon(x[1]) + '<span class="hub-tags">' + PAGES[x[0]].tags.map(function (t) { return "<span>" + esc(u[t]) + "</span>"; }).join("") + '</span><h3>' + esc(cd.t) + "</h3><p>" + esc(cd.d) + '</p><span class="hub-go">' + esc(u.open) + ' <span aria-hidden="true">→</span></span></a></li>';
+    }).join("") + '</ul><h3 class="soon-h">' + esc(u.comingSoon) + '</h3><ul class="hub-grid is-soon">' +
+    soon.map(function (x) {
+      var cd = H.cards[x[0]];
+      return '<li><div class="glass hub-card is-soon">' + icon(x[1]) + "<div><h4>" + esc(cd.t) + "</h4><p>" + esc(cd.d) + "</p></div></div></li>";
+    }).join("") + "</ul></section>";
+  h += disclaimerBox(L);
+  return h;
+}
+
+function legalPage(key, L, EN, langs) {
+  var P = L.pages[key], u = L.ui;
+  var h = pagebar(L, key, langs, null);
+  h += '<header class="res-hero"><h1>' + esc(P.h1) + "</h1></header>";
+  h += '<aside class="notice" role="note"><p><strong>' + esc(u.templateNote) + "</strong></p></aside>";
+  h += '<div class="legal">' + P.sections.map(function (s) { return "<h2>" + esc(s.h) + "</h2><p>" + s.b + "</p>"; }).join("") + '<p class="muted small">' + esc(L.pages.legalUpdated) + "</p></div>";
+  h += disclaimerBox(L);
+  return h;
+}
+
+/* Full #app content for a page. state: { v: calculator values, example: index, ctxState, s8 } */
+function page(key, L, EN, ctx, langs, state) {
+  var kind = PAGES[key].kind, main;
+  if (kind === "hub") main = hubPage(L, EN, ctx, langs);
+  else if (kind === "legal") main = legalPage(key, L, EN, langs);
+  else main = toolPage(key, L, EN, ctx, langs, state);
+  return header(L, key) + '<main id="main" tabindex="-1"><div class="wrap res">' + main + "</div></main>" + footer(L);
+}
+
+/* Initial calculator state for a tool page, from its first example. */
+function initialState(key, EN) {
+  var P = EN.pages[key]; if (!P || !P.examples) return {};
+  var e = P.examples[0];
+  var v = {}; for (var k in e.v) v[k] = e.v[k];
+  return { v: v, example: 0, ctxState: e.state || e.v.st || "" };
+}
+function meta(key, L) {
+  if (key === "hub") return { title: L.hub.title, desc: L.hub.desc };
+  return { title: L.pages[key].title, desc: L.pages[key].desc };
+}
+
+var api = { PAGES: PAGES, FORMS: FORMS, BLANK: BLANK, page: page, results: results, stateBox: stateBox, initialState: initialState, meta: meta, strip: strip, esc: esc, fill: fill, fmt: fmt };
+if (typeof module === "object" && module.exports) module.exports = api;
+else root.CLRender = api;
+})(typeof window !== "undefined" ? window : this);
