@@ -121,7 +121,14 @@ function langSwitch(L, langs) {
     return '<button type="button" data-lang="' + l.code + '" lang="' + l.code + '" aria-pressed="' + (l.code === L.code) + '" title="' + esc(l.name) + '"><span aria-hidden="true">' + l.code.toUpperCase() + '</span><span class="sr-only">' + esc(l.name) + "</span></button>";
   }).join("") + "</div>";
 }
+var FIN_KEYS = ["fincalc", "finbasics", "fintypes", "finopm", "finflags"];
 function pagebar(L, key, langs, crumb) {
+  if (crumb && FIN_KEYS.indexOf(key) >= 0) {
+    var sep = '<span aria-hidden="true">/</span>';
+    var re = '<a href="/resources/#g-realestate">' + esc(L.hub.niches.realestate) + "</a>";
+    var fin = key === "fincalc" ? '<span aria-current="page">' + esc(L.hub.niches.financing) + "</span>" : '<a href="/resources/financing/">' + esc(L.hub.niches.financing) + "</a>" + sep + '<span aria-current="page">' + esc(crumb) + "</span>";
+    return '<div class="pagebar"><nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">' + esc(L.ui.crumbResources) + "</a>" + sep + re + sep + fin + "</nav>" + langSwitch(L, langs) + "</div>";
+  }
   var c = crumb ? '<nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">' + esc(L.ui.crumbResources) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(crumb) + "</span></nav>" : "<span></span>";
   return '<div class="pagebar">' + c + langSwitch(L, langs) + "</div>";
 }
@@ -297,8 +304,7 @@ function soonCard(L, key) {
   return '<li><div class="glass hub-card is-soon"><div><h4>' + esc(cd.t) + '</h4><span class="soon-tag" aria-hidden="true">' + esc(L.ui.soonTag) + '</span><span class="sr-only"> · ' + esc(L.ui.comingSoon) + "</span></div></div></li>";
 }
 var NICHES = [
-  { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"], soon: [] },
-  { id: "financing", live: ["fincalc", "finbasics", "fintypes", "finopm", "finflags"], soon: ["mortgage", "credit", "ratesbasic"], chart: true },
+  { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"], fin: ["fincalc", "finbasics", "fintypes", "finopm", "finflags"], soon: [], chart: true },
   { id: "dropshipping", live: ["dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags"], soon: [] },
   { id: "sidebusiness", live: [], soon: ["sideideas", "sidecosts"] },
   { id: "basics", live: [], soon: ["budget", "compound", "risk"] }
@@ -336,6 +342,7 @@ function hubPage(L, EN, ctx, langs) {
     h += '<section class="sec niche" data-niche-sec="' + n.id + '" aria-labelledby="g-' + n.id + '"><h2 id="g-' + n.id + '">' + esc(H.niches[n.id]) + "</h2>";
     if (n.chart) h += '<div class="glass rates" data-rates data-chart-lang="' + esc(L.code) + '"></div>';
     if (n.live.length) h += '<ul class="hub-grid is-live">' + n.live.map(function (k) { return hubCard(L, k, ["deal", "brrrr", "wholesaling", "section8"].indexOf(k) >= 0); }).join("") + "</ul>";
+    if (n.fin) h += '<h3 class="soon-h sub-h" id="g-financing">' + esc(H.niches.financing) + '</h3><ul class="hub-grid is-live">' + n.fin.map(function (k) { return hubCard(L, k, false); }).join("") + "</ul>";
     if (n.soon.length) h += '<h3 class="soon-h">' + esc(u.comingSoon) + "</h3>" + '<ul class="hub-grid is-soon">' + n.soon.map(function (k) { return soonCard(L, k); }).join("") + "</ul>";
     h += "</section>";
   });
@@ -733,7 +740,10 @@ function finViz(key, L) {
       ["Seller financing", "Negotiated", "When the seller agrees to be paid over time", "The seller’s existing mortgage may have a due-on-sale clause; balloon payments"]
     ];
     var t = esL ? "Comparación de tipos de préstamo" : "Loan types compared";
-    return fig(t, '<div class="cmp fin-cmp"><table><thead><tr>' + H.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+    var cards = '<ul class="flag-cards fin-type-cards" data-viz>' + rows.map(function (r) {
+      return '<li class="glass flag-card"><p class="flag-h">' + r[0] + '</p><dl class="fin-dl">' + [1, 2, 3].map(function (j) { return "<div><dt>" + esc(H[j]) + "</dt><dd>" + r[j] + "</dd></div>"; }).join("") + '</dl></li>';
+    }).join("") + "</ul>";
+    return fig(t, cards + '<div class="cmp fin-cmp"><table><thead><tr>' + H.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<p class="muted small">' + esc(esL ? "Las condiciones varían por prestamista y cambian con el tiempo. Pide cotizaciones por escrito." : "Terms vary by lender and change over time. Ask for written quotes.") + "</p>");
   }

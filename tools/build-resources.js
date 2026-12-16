@@ -10,7 +10,7 @@ const EN = require("../resources/i18n/en.js");
 const states = JSON.parse(fs.readFileSync(path.join(ROOT, "resources/data/states.json"), "utf8"));
 const LANGS = [{ code: "en", name: "English" }, { code: "es", name: "Español" }];
 const SITE = "https://courselesslabs.com";
-const BUILD = "20261217f";
+const BUILD = "20261217g";
 
 const ORG = { "@context": "https://schema.org", "@type": "Organization", name: "Courseless Labs", url: SITE + "/", logo: SITE + "/assets/icon-512.png",
   description: "An indie studio building simulators and apps that let you practice real-world investing before you risk real money.", slogan: "Be your own guru", sameAs: ["https://www.instagram.com/courselesslabs/"] };
@@ -34,7 +34,11 @@ function extraLd(key) {
       step: P.howto.map((s, i) => ({ "@type": "HowToStep", position: i + 1, text: R.strip(s) })) });
     out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: P.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   }
-  if (R.PAGES[key] && R.PAGES[key].kind === "guide") crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" }, { "@type": "ListItem", position: 3, name: EN.guides[key].crumb, item: SITE + R.PAGES[key].path });
+  if (R.PAGES[key] && R.PAGES[key].kind === "guide" && key.indexOf("fin") === 0) {
+    crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" }, { "@type": "ListItem", position: 3, name: EN.hub.niches.realestate, item: SITE + "/resources/#g-realestate" },
+      { "@type": "ListItem", position: 4, name: EN.hub.niches.financing, item: SITE + "/resources/financing/" });
+    if (key !== "fincalc") crumbs.push({ "@type": "ListItem", position: 5, name: EN.guides[key].crumb, item: SITE + R.PAGES[key].path });
+  } else if (R.PAGES[key] && R.PAGES[key].kind === "guide") crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" }, { "@type": "ListItem", position: 3, name: EN.guides[key].crumb, item: SITE + R.PAGES[key].path });
   if (R.PAGES[key] && R.PAGES[key].kind === "guide" && EN.guides[key] && EN.guides[key].faq) out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: EN.guides[key].faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   if (key === "packs") crumbs.push({ "@type": "ListItem", position: 2, name: "Packs", item: SITE + "/packs/" });
   if (R.PAGES[key] && R.PAGES[key].kind === "legal") crumbs.push({ "@type": "ListItem", position: 2, name: EN.pages[key].crumb || EN.pages[key].h1, item: SITE + R.PAGES[key].path });
