@@ -1,0 +1,343 @@
+/* Courseless Labs: mobile-only tabs + swipe rows (below 768px). Without JS, all content shows. */
+(function () {
+"use strict";
+var app = document.getElementById("app");
+if (!app) return;
+var KEY = document.body.getAttribute("data-page");
+var mq = window.matchMedia("(max-width: 767px)");
+var TABPAGES = ["sourcing", "llc", "taxdeeds", "deal", "brrrr", "wholesaling", "section8"];
+var ORDER = ["overview", "tool", "steps", "risks", "faq"];
+var LBL = { en: { overview: "Overview", tool: "Tool", steps: "Steps", risks: "Risks", faq: "FAQ", tabs: "Page sections" },
+            es: { overview: "Resumen", tool: "Herramienta", steps: "Pasos", risks: "Riesgos", faq: "Preguntas", tabs: "Secciones" } };
+var RISK = { llc: [1, 2, 3, 5], taxdeeds: [2, 3, 4] };
+var active = null, built = false;
+
+function isTool() { return ["deal", "brrrr", "wholesaling", "section8"].indexOf(KEY) >= 0; }
+function lang() { return document.documentElement.lang === "es" ? "es" : "en"; }
+
+/* Assign each movable block to a tab. Returns array of [node, tab] or null. */
+function plan(root) {
+  var out = [], kids = Array.prototype.slice.call(root.children), ok = false;
+  function add(n, t) { out.push([n, t]); }
+  if (!isTool()) {
+    kids.forEach(function (n) {
+      if (n.matches(".callout, .guide, [data-ix], [data-viz]")) add(n, "overview");
+      else if (n.matches(".g-list")) {
+        Array.prototype.forEach.call(n.children, function (s, i) {
+          var t = "overview";
+          if (RISK[KEY] && RISK[KEY].indexOf(i) >= 0) t = "risks";
+          if (KEY === "taxdeeds" && i === 5) t = "steps";
+          add(s, t);
+        });
+        n.setAttribute("data-mholder", "");
+      } else if (n.matches("#tracker")) add(n, "tool");
+      else if (n.matches("section[aria-labelledby='steps-h']")) add(n, "steps");
+      else if (n.matches("#faq, #glossary")) add(n, "faq");
+    });
+  } else {
+    kids.forEach(function (n) {
+      if (n.matches(".callout")) add(n, "overview");
+      else if (n.matches("#calc")) add(n, "tool");
+      else if (n.matches(".learn-list")) {
+        Array.prototype.forEach.call(n.children, function (d) {
+          if (d.id === "how") add(d, "steps");
+          else if (d.id === "guide") {
+            var fh = d.querySelector(".faq-h"), fq = d.querySelector(".faq");
+            add(d, "overview");
+            if (fh) add(fh, "faq");
+            if (fq) add(fq, "faq");
+          } else if (d.id === "glossary") add(d, "faq");
+          else add(d, "overview");
+        });
+        n.setAttribute("data-mholder", "");
+      } else if (n.matches("[data-viz]")) add(n, "overview");
+      else if (n.matches("[data-ix]")) add(n, "steps");
+    });
+  }
+  out.forEach(function (x) { if (x[1] !== "overview") ok = true; });
+  return ok ? out : null;
+}
+
+function build() {
+  var root = app.querySelector(".wrap.res");
+  if (!root || TABPAGES.indexOf(KEY) < 0 || !root.querySelector(".keypoints")) return;
+  var items = plan(root);
+  if (!items) return;
+  // remember original positions
+  Array.prototype.forEach.call(root.querySelectorAll("*"), function (n, i) { n.__ord = i; });
+  var tabs = ORDER.filter(function (t) { return items.some(function (x) { return x[1] === t; }); });
+  var lb = LBL[lang()];
+  var bar = document.createElement("div");
+  bar.className = "mtabbar"; bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", lb.tabs);
+  var panels = {};
+  tabs.forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "mtab"; b.id = "tab-" + t; b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", "mpanel-" + t); b.setAttribute("data-tab", t); b.textContent = lb[t];
+    bar.appendChild(b);
+    var p = document.createElement("div");
+    p.className = "mpanel"; p.id = "mpanel-" + t; p.setAttribute("data-panel", t); p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "tab-" + t); p.tabIndex = 0;
+    panels[t] = p;
+  });
+  var kp = root.querySelector(".keypoints");
+  var anchor = kp.nextElementSibling && kp.nextElementSibling.matches(".callout") && isTool() ? kp.nextElementSibling : kp;
+  // keep callout in overview for guides; for tools callout goes to overview too, bar goes after keypoints
+  anchor = kp;
+  anchor.after(bar);
+  var last = bar;
+  tabs.forEach(function (t) { last.after(panels[t]); last = panels[t]; });
+  items.forEach(function (x) { panels[x[1]].appendChild(x[0]); });
+  root.classList.add("mtabs-on");
+  built = true;
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest("[role=tab]"); if (!b) return;
+    select(b.getAttribute("data-tab"), true);
+  });
+  bar.addEventListener("keydown", function (e) {
+    var bs = Array.prototype.slice.call(bar.querySelectorAll("[role=tab]")), i = bs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = e.key === "ArrowRight" ? (i + 1) % bs.length : e.key === "ArrowLeft" ? (i - 1 + bs.length) % bs.length : e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault(); bs[j].focus(); select(bs[j].getAttribute("data-tab"), true);
+  });
+  var want = tabForHash(location.hash, root);
+  select(want || (active && panels[active] ? active : tabs[0]), false);
+}
+function tabForHash(h, root) {
+  h = (h || "").replace(/^#/, ""); if (!h) return null;
+  if (ORDER.indexOf(h) >= 0 && root.querySelector('.mpanel[data-panel="' + h + '"]')) return h;
+  var el = document.getElementById(h); if (!el) return null;
+  var p = el.closest(".mpanel"); return p ? p.getAttribute("data-panel") : null;
+}
+function select(t, push) {
+  var root = app.querySelector(".wrap.res.mtabs-on"); if (!root) return;
+  var panel = root.querySelector('.mpanel[data-panel="' + t + '"]'); if (!panel || !panel.classList.contains("mpanel")) return;
+  active = t;
+  Array.prototype.forEach.call(root.querySelectorAll(".mtabbar [role=tab]"), function (b) {
+    var on = b.getAttribute("data-tab") === t;
+    b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+  });
+  Array.prototype.forEach.call(root.querySelectorAll(".mpanel"), function (p) { p.hidden = p.getAttribute("data-panel") !== t; });
+  if (push && history.replaceState) history.replaceState(null, "", "#" + t);
+  dots();
+}
+function teardown() {
+  var root = app.querySelector(".wrap.res.mtabs-on"); if (!root) { built = false; return; }
+  var moved = [];
+  Array.prototype.forEach.call(root.querySelectorAll(".mpanel *"), function (n) { if (n.__ord != null && n.parentNode.closest && direct(n)) moved.push(n); });
+  // restore: nodes that were direct children or inside holders
+  var holders = {};
+  Array.prototype.forEach.call(root.querySelectorAll("[data-mholder]"), function (h) { holders[h.className] = h; });
+  root.querySelectorAll(".mpanel").forEach(function (p) {
+    Array.prototype.slice.call(p.children).forEach(function (n) {
+      if (n.matches(".faq-h, .faq") && isTool()) { var g = root.querySelector("#guide .learn-body") || document.querySelector("#guide .learn-body"); if (g) g.appendChild(n); return; }
+      if (n.matches(".g-sec, .g-acc")) { var gl = root.querySelector(".g-list"); if (gl) gl.appendChild(n); return; }
+      if (n.matches("details.learn") && isTool()) { var ll = root.querySelector(".learn-list"); if (ll) ll.appendChild(n); return; }
+      root.appendChild(n);
+    });
+  });
+  // order top-level children by remembered order
+  var top = Array.prototype.slice.call(root.children).filter(function (n) { return !n.matches(".mtabbar, .mpanel"); });
+  top.sort(function (a, b) { return (a.__ord || 0) - (b.__ord || 0); });
+  top.forEach(function (n) { root.appendChild(n); });
+  [".g-list", ".learn-list", "#guide .learn-body"].forEach(function (s) {
+    var h = root.querySelector(s); if (!h) return;
+    var c = Array.prototype.slice.call(h.children); c.sort(function (a, b) { return (a.__ord || 0) - (b.__ord || 0); }); c.forEach(function (n) { h.appendChild(n); });
+  });
+  root.querySelectorAll(".mtabbar, .mpanel").forEach(function (n) { n.remove(); });
+  root.querySelectorAll("[data-mholder]").forEach(function (n) { n.removeAttribute("data-mholder"); });
+  root.classList.remove("mtabs-on");
+  built = false;
+}
+function direct() { return true; }
+
+/* ---- swipe dots ---- */
+function dots() {
+  if (!mq.matches) { app.querySelectorAll(".swipe-dots").forEach(function (d) { d.remove(); }); return; }
+  app.querySelectorAll(".step-cards, .pc, .pack-grid").forEach(function (row) {
+    var d = row.nextElementSibling && row.nextElementSibling.classList.contains("swipe-dots") ? row.nextElementSibling : null;
+    var n = row.children.length;
+    if (!d) {
+      d = document.createElement("div"); d.className = "swipe-dots"; d.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < n; i++) d.appendChild(document.createElement("span"));
+      row.after(d);
+      row.addEventListener("scroll", function () { paint(row, d); }, { passive: true });
+    }
+    paint(row, d);
+  });
+}
+function paint(row, d) {
+  var mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9;
+  Array.prototype.forEach.call(row.children, function (c, i) {
+    var cc = c.offsetLeft - row.offsetLeft + c.offsetWidth / 2, dd = Math.abs(cc - mid);
+    if (dd < bd) { bd = dd; best = i; }
+  });
+  Array.prototype.forEach.call(d.children, function (s, i) { s.className = i === best ? "on" : ""; });
+}
+function centerPacks() {
+  var row = app.querySelector(".pack-grid"), mid = app.querySelector(".pack.is-mid");
+  if (!mq.matches || !row || !mid || row.__centered) return;
+  row.__centered = true;
+  row.scrollLeft = mid.offsetLeft - row.offsetLeft - (row.clientWidth - mid.offsetWidth) / 2;
+}
+
+function refresh() {
+  if (mq.matches) { if (!app.querySelector(".mtabs-on")) build(); }
+  else teardown();
+  dots(); centerPacks();
+}
+var pending = false;
+new MutationObserver(function () {
+  if (pending) return; pending = true;
+  setTimeout(function () { pending = false; if (!app.querySelector(".mtabs-on") || !mq.matches) refresh(); else { dots(); } }, 0);
+}).observe(app, { childList: true });
+window.addEventListener("hashchange", function () {
+  if (!mq.matches) return;
+  var t = tabForHash(location.hash); if (!t) return;
+  select(t, false);
+  var el = document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === "DETAILS") el.open = true;
+  var bar = app.querySelector(".mtabbar"); if (bar && ORDER.indexOf(location.hash.slice(1)) < 0) bar.scrollIntoView({ block: "start" });
+});
+if (mq.addEventListener) mq.addEventListener("change", refresh); else mq.addListener(refresh);
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh); else refresh();
+window.addEventListener("load", function () { refresh(); var t = mq.matches && tabForHash(location.hash); if (t && location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el && el.tagName === "DETAILS") el.open = true; } });
+})();
+
+/* ---------- interactives (saved in localStorage, no email) ---------- */
+(function () {
+"use strict";
+var app = document.getElementById("app"); if (!app) return;
+function lang() { return document.documentElement.lang === "es" ? "es" : "en"; }
+var T = {
+ en: { ok: "No red flags in your answers. Still confirm title, redemption and costs with a title company or attorney before bidding.", warn: "Pause on: {list}. Research these, or price them in, before bidding.",
+  flags: ["title and other liens", "occupancy", "redemption rules", "repairs and condition"], done: "{n} of {t} done",
+  a: "An LLC is often considered by rental owners who want separation. It is not a substitute for insurance.", b: "If you don’t own a rental, an LLC may not be relevant yet.",
+  ins: "Insurance usually comes first, so ask an insurance agent about coverage.", mort: "A mortgage can have a due-on-sale clause, so ask your lender in writing.", cost: "Fees and filings are part of keeping an LLC, so weigh the cost.", end: "Talk to a CPA or attorney before forming an LLC or moving a property into one.",
+  ch: ["Driving for dollars", "MLS and agents", "Wholesalers", "Direct mail", "Probate", "Expired listings"] },
+ es: { ok: "No hay alertas en tus respuestas. Aun así, confirma título, rescate y costos con una compañía de títulos o un abogado antes de ofertar.", warn: "Detente en: {list}. Investiga estos puntos, o inclúyelos en el precio, antes de ofertar.",
+  flags: ["título y otros gravámenes", "ocupación", "reglas de rescate", "reparaciones y estado"], done: "{n} de {t} listos",
+  a: "Muchos dueños de rentas que buscan separación consideran una LLC. No sustituye al seguro.", b: "Si no tienes una renta, quizá una LLC todavía no sea relevante.",
+  ins: "El seguro suele ir primero, así que pregunta a un agente de seguros por la cobertura.", mort: "Una hipoteca puede tener una cláusula de vencimiento anticipado; pregunta a tu prestamista por escrito.", cost: "Las tarifas e informes son parte de mantener una LLC; considera el costo.", end: "Habla con un CPA o un abogado antes de formar una LLC o pasar una propiedad a una.",
+  ch: ["Recorrer barrios en auto", "MLS y agentes", "Mayoristas (wholesalers)", "Correo directo", "Sucesiones (probate)", "Listados vencidos"] }
+};
+function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function answers(form, prefix, n) {
+  var a = [];
+  for (var i = 0; i < n; i++) { var c = form.querySelector('input[name="' + prefix + i + '"]:checked'); a.push(c ? c.value : null); }
+  return a;
+}
+function restoreRadios(form, prefix, a) {
+  if (!a) return;
+  a.forEach(function (v, i) { if (!v) return; var el = form.querySelector('input[name="' + prefix + i + '"][value="' + v + '"]'); if (el) el.checked = true; });
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function showYN(form, kind, a) {
+  var t = T[lang()], out = form.querySelector("[data-ix-out]"); if (!out) return;
+  if (!a || a.some(function (v) { return !v; })) { out.textContent = ""; out.className = "ix-out"; return; }
+  if (kind === "taxdeeds") {
+    var bad = a.map(function (v, i) { return v === "n" ? t.flags[i] : null; }).filter(Boolean);
+    out.textContent = bad.length ? t.warn.replace("{list}", bad.join(", ")) : t.ok;
+    out.className = "ix-out " + (bad.length ? "is-warn" : "is-ok");
+  } else {
+    var lines = [a[0] === "y" ? t.a : t.b];
+    if (a[2] === "n") lines.push(t.ins);
+    if (a[3] === "y") lines.push(t.mort);
+    if (a[4] === "n") lines.push(t.cost);
+    out.innerHTML = "<ul>" + lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul><p class=\"ix-end\">" + esc(t.end) + "</p>";
+    out.className = "ix-out is-ok";
+  }
+}
+function picks(form, v) {
+  var out = form.querySelector("[data-ix-out]"); if (!out || !v) return;
+  var t = T[lang()];
+  var score = [0, 0, 0, 0, 0, 0];
+  if (v.budget === "low") { score[0] += 2; score[4] += 1; } else { score[3] += 2; score[2] += 1; score[1] += 1; }
+  if (v.time === "high") { score[0] += 2; score[4] += 1; } else { score[1] += 2; score[2] += 1; score[5] += 1; }
+  if (v.skill === "beg") { score[1] += 2; score[0] += 1; } else { score[4] += 1; score[5] += 1; score[2] += 1; score[3] += 1; }
+  var idx = [0, 1, 2, 3, 4, 5].sort(function (a, b) { return score[b] - score[a] || a - b; }).slice(0, 2);
+  out.innerHTML = idx.map(function (i) { return "<li>" + esc(t.ch[i]) + "</li>"; }).join("");
+}
+function checklist(ul) {
+  var key = ul.getAttribute("data-ix-check"), saved = get("cl-ix-chk-" + key) || [];
+  var boxes = ul.querySelectorAll("input[type=checkbox]");
+  Array.prototype.forEach.call(boxes, function (b, i) { b.checked = !!saved[i]; });
+  paint(ul);
+}
+function paint(ul) {
+  var box = ul.closest("[data-ix]"), boxes = ul.querySelectorAll("input[type=checkbox]"), n = 0;
+  Array.prototype.forEach.call(boxes, function (b) { if (b.checked) n++; });
+  var bar = box.querySelector("[data-ix-bar]"), cnt = box.querySelector("[data-ix-count]");
+  if (bar) bar.style.width = (boxes.length ? Math.round(n / boxes.length * 100) : 0) + "%";
+  if (cnt) cnt.textContent = T[lang()].done.replace("{n}", n).replace("{t}", boxes.length);
+}
+function init() {
+  app.querySelectorAll('form[data-ix-form]').forEach(function (f) {
+    var k = f.getAttribute("data-ix-form"), v = get("cl-ix-" + k);
+    if (k === "sourcing") {
+      if (v) ["budget", "time", "skill"].forEach(function (n) { var el = f.querySelector('input[name="' + n + '"][value="' + v[n] + '"]'); if (el) el.checked = true; });
+      picks(f, v);
+    } else { restoreRadios(f, k === "llc" ? "llc" : "td", v); showYN(f, k, v); }
+  });
+  app.querySelectorAll("[data-ix-check]").forEach(checklist);
+}
+app.addEventListener("submit", function (e) {
+  var f = e.target.closest && e.target.closest("form[data-ix-form]"); if (!f) return;
+  e.preventDefault();
+  var k = f.getAttribute("data-ix-form");
+  if (k === "sourcing") {
+    var v = {}; ["budget", "time", "skill"].forEach(function (n) { var c = f.querySelector('input[name="' + n + '"]:checked'); v[n] = c ? c.value : "low"; });
+    set("cl-ix-sourcing", v); picks(f, v);
+  } else { var a = answers(f, k === "llc" ? "llc" : "td", k === "llc" ? 5 : 4); set("cl-ix-" + k, a); showYN(f, k, a); }
+});
+app.addEventListener("change", function (e) {
+  var b = e.target;
+  if (b.matches && b.matches("[data-ix-check] input[type=checkbox]")) {
+    var ul = b.closest("[data-ix-check]"), arr = [];
+    ul.querySelectorAll("input[type=checkbox]").forEach(function (x) { arr.push(x.checked); });
+    set("cl-ix-chk-" + ul.getAttribute("data-ix-check"), arr); paint(ul);
+  }
+});
+app.addEventListener("click", function (e) {
+  var r = e.target.closest && e.target.closest("[data-ix-reset]"); if (!r) return;
+  var f = r.closest("form"), k = f.getAttribute("data-ix-form");
+  f.querySelectorAll("input[type=radio]").forEach(function (x) { x.checked = false; });
+  set("cl-ix-" + k, null); showYN(f, k, null);
+});
+var pend = false;
+new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; init(); }, 0); }).observe(app, { childList: true });
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+/* ---------- ACS scatter: median rent vs median home value by state ---------- */
+(function () {
+"use strict";
+var app = document.getElementById("app"); if (!app) return;
+var cache = null;
+function draw() {
+  var fig = app.querySelector("[data-statechart]"); if (!fig || fig.__done) return;
+  fig.__done = true;
+  var go = function (d) {
+    var st = d.states || {}, pts = Object.keys(st).map(function (k) { return st[k]; }).filter(function (s) { return s.medRent > 0 && s.medValue > 0; });
+    if (!pts.length) return;
+    var es = document.documentElement.lang === "es";
+    var W = 640, H = 360, L = 64, B = 44, Tp = 12, Rr = 14;
+    var maxV = Math.ceil(Math.max.apply(null, pts.map(function (p) { return p.medValue; })) / 200000) * 200000;
+    var maxR = Math.ceil(Math.max.apply(null, pts.map(function (p) { return p.medRent; })) / 500) * 500;
+    var X = function (v) { return L + v / maxV * (W - L - Rr); }, Y = function (r) { return H - B - r / maxR * (H - B - Tp); };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (es ? "Gráfica de dispersión: renta mediana frente a valor mediano de vivienda por estado" : "Scatter chart: median rent versus median home value by state") + '">';
+    for (var r = 0; r <= maxR; r += 500) s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(r) + '" y2="' + Y(r) + '" stroke="rgba(255,255,255,.08)"/><text x="' + (L - 8) + '" y="' + (Y(r) + 4) + '" text-anchor="end" fill="#BDBAB3" font-size="12">$' + r.toLocaleString("en-US") + "</text>";
+    for (var v = 0; v <= maxV; v += 200000) s += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle" fill="#BDBAB3" font-size="12">$' + (v / 1000) + "k</text>";
+    s += '<text x="' + ((L + W - Rr) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#F5F3EE" font-size="12">' + (es ? "Valor mediano de vivienda" : "Median home value") + "</text>";
+    s += '<text transform="translate(14 ' + ((Tp + H - B) / 2) + ') rotate(-90)" text-anchor="middle" fill="#F5F3EE" font-size="12">' + (es ? "Renta mediana mensual" : "Median monthly rent") + "</text>";
+    pts.forEach(function (p) { s += '<circle cx="' + X(p.medValue).toFixed(1) + '" cy="' + Y(p.medRent).toFixed(1) + '" r="5" fill="#FF5A1F" fill-opacity=".8" stroke="#0B0B0B"><title>' + String(p.name).replace(/[<>&]/g, "") + ": $" + p.medRent.toLocaleString("en-US") + " / $" + p.medValue.toLocaleString("en-US") + "</title></circle>"; });
+    s += "</svg>";
+    fig.querySelector("[data-chart-box]").innerHTML = s;
+  };
+  if (cache) go(cache);
+  else fetch("/resources/data/states.json").then(function (r) { return r.json(); }).then(function (d) { cache = d; go(d); }).catch(function () {});
+}
+new MutationObserver(function () { setTimeout(draw, 0); }).observe(app, { childList: true });
+document.addEventListener("DOMContentLoaded", draw); window.addEventListener("load", draw); draw();
+})();

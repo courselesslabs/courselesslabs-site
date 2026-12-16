@@ -264,6 +264,10 @@ function toolPage(key, L, EN, ctx, langs, state) {
   h += learn("state", esc(u.areaTitle), stateBox(key, L, ctx, state.ctxState));
   h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, P.terms || PE.terms));
   h += "</div>";
+  h += viz(key, L);
+  h += interactive(key, L);
+  if (key === "deal") h += stateChart(L);
+  h += sourcesBox(key, L);
   h += packCard(key, L);
   return h;
 }
@@ -347,7 +351,7 @@ var RICON = {
 function keyPoints(P, L) {
   if (!P.keyPoints || !P.keyPoints.length) return "";
   return '<aside class="glass keypoints" aria-labelledby="kp-h"><p class="kp-h" id="kp-h">' + RICON.list + esc(L.ui2.keyPoints) + '</p><ul>' +
-    P.keyPoints.map(function (k) { return "<li>" + RICON.check + "<span>" + esc(k) + "</span></li>"; }).join("") + "</ul></aside>";
+    P.keyPoints.map(function (k) { return "<li><span>" + esc(k) + "</span></li>"; }).join("") + "</ul></aside>";
 }
 function callout(html) {
   return '<aside class="callout" role="note"><span class="callout-ico">' + RICON.info + "</span><p>" + html + "</p></aside>";
@@ -365,6 +369,170 @@ function prosecons(b, L, c, EN) {
     '<div class="pc-card pc-con"><p class="pc-h">' + RICON.caution + (es ? "Contras" : "Cons") + "</p><p>" + terms(m[3].trim(), L, c, EN) + "</p></div></div>";
 }
 
+
+/* ---------- mobile/interactive pass: visuals, interactives, sources ---------- */
+var IX = {
+ en: {
+  tdT: "Worth bidding? Quick check", tdIntro: "Answer for one property. General information, not advice.",
+  tdQ: ["Did a title search or title company check for other liens?", "Is the property vacant, or is occupancy clear?", "Do you know the redemption rules and deadlines?", "Have you estimated repairs from what you can see?"],
+  tdYes: "Yes", tdNo: "No / not sure", tdGo: "Check", tdReset: "Reset",
+  tdOk: "No red flags in your answers. Still confirm title, redemption and costs with a title company or attorney before bidding.",
+  tdWarn: "Pause on: {list}. Research these, or price them in, before bidding.",
+  llcT: "Do I need an LLC? Quick helper", llcIntro: "General information, not legal or tax advice.",
+  llcQ: ["Do you own, or plan to own, a rental property?", "Do you want the rental’s finances kept separate from your own?", "Do you have landlord liability insurance?", "Does the property have a mortgage?", "Are you comfortable with state fees and annual filings?"],
+  llcEnd: "Talk to a CPA or attorney before forming an LLC or moving a property into one.",
+  llcA: "An LLC is often considered by rental owners who want separation. It is not a substitute for insurance.",
+  llcB: "If you don’t own a rental, an LLC may not be relevant yet.",
+  llcIns: "Insurance usually comes first, so ask an insurance agent about coverage.",
+  llcMort: "A mortgage can have a due-on-sale clause, so ask your lender in writing.",
+  llcCost: "Fees and filings are part of keeping an LLC, so weigh the cost.",
+  pickT: "Channel picker", pickIntro: "Pick what fits you. We suggest 2 channels to start.",
+  budget: "Budget", time: "Time", skill: "Experience", low: "Low", high: "Higher", some: "Some", beg: "New", exp: "Experienced", pickGo: "Show my channels",
+  ch: ["Driving for dollars", "MLS and agents", "Wholesalers", "Direct mail", "Probate", "Expired listings"],
+  chkT: "Due-diligence checklist", chkDone: "{n} of {t} done",
+  chk: {
+   brrrr: ["Checked the purchase price against recent sales", "Got a written rehab estimate", "Checked rents for similar rentals nearby", "Asked a lender about refinance LTV and seasoning", "Tested a lower ARV or rent", "Budgeted reserves for vacancy and repairs"],
+   wholesaling: ["Confirmed the contract allows assignment", "Told the seller you may assign", "Ran the numbers from ARV and repairs", "Checked your state’s wholesaling rules", "Lined up possible end buyers", "Only put down earnest money you can afford to lose"],
+   section8: ["Looked up the FMR or payment standard for the area", "Checked local inspection requirements", "Compared rent with similar units nearby", "Checked local source-of-income rules", "Planned tenant screening", "Estimated repairs needed to pass inspection"]
+  },
+  srcT: "Sources"
+ },
+ es: {
+  tdT: "¿Vale la pena ofertar? Revisión rápida", tdIntro: "Responde para una propiedad. Información general, no asesoría.",
+  tdQ: ["¿Una búsqueda o compañía de títulos revisó otros gravámenes?", "¿La propiedad está vacía o sabes quién la ocupa?", "¿Conoces las reglas y plazos de rescate?", "¿Calculaste reparaciones con lo que puedes ver?"],
+  tdYes: "Sí", tdNo: "No / no sé", tdGo: "Revisar", tdReset: "Reiniciar",
+  tdOk: "No hay alertas en tus respuestas. Aun así, confirma título, rescate y costos con una compañía de títulos o un abogado antes de ofertar.",
+  tdWarn: "Detente en: {list}. Investiga estos puntos, o inclúyelos en el precio, antes de ofertar.",
+  llcT: "¿Necesito una LLC? Ayuda rápida", llcIntro: "Información general, no asesoría legal ni fiscal.",
+  llcQ: ["¿Tienes, o piensas tener, una propiedad en renta?", "¿Quieres mantener las finanzas de la renta separadas de las tuyas?", "¿Tienes seguro de responsabilidad para arrendadores?", "¿La propiedad tiene hipoteca?", "¿Te parecen bien las tarifas estatales y los informes anuales?"],
+  llcEnd: "Habla con un CPA o un abogado antes de formar una LLC o pasar una propiedad a una.",
+  llcA: "Muchos dueños de rentas que buscan separación consideran una LLC. No sustituye al seguro.",
+  llcB: "Si no tienes una renta, quizá una LLC todavía no sea relevante.",
+  llcIns: "El seguro suele ir primero, así que pregunta a un agente de seguros por la cobertura.",
+  llcMort: "Una hipoteca puede tener una cláusula de vencimiento anticipado; pregunta a tu prestamista por escrito.",
+  llcCost: "Las tarifas e informes son parte de mantener una LLC; considera el costo.",
+  pickT: "Selector de canales", pickIntro: "Elige lo que te queda. Te sugerimos 2 canales para empezar.",
+  budget: "Presupuesto", time: "Tiempo", skill: "Experiencia", low: "Bajo", high: "Mayor", some: "Algo", beg: "Nuevo", exp: "Con experiencia", pickGo: "Ver mis canales",
+  ch: ["Recorrer barrios en auto", "MLS y agentes", "Mayoristas (wholesalers)", "Correo directo", "Sucesiones (probate)", "Listados vencidos"],
+  chkT: "Lista de debida diligencia", chkDone: "{n} de {t} listos",
+  chk: {
+   brrrr: ["Comparé el precio de compra con ventas recientes", "Tengo un presupuesto de remodelación por escrito", "Revisé rentas de propiedades parecidas", "Pregunté a un prestamista por el LTV y el seasoning", "Probé un ARV o una renta menor", "Reservé dinero para vacancia y reparaciones"],
+   wholesaling: ["Confirmé que el contrato permite la cesión", "Le dije al vendedor que podría cederlo", "Hice las cuentas desde el ARV y las reparaciones", "Revisé las reglas de wholesaling de mi estado", "Busqué posibles compradores finales", "Solo puse un depósito que puedo perder"],
+   section8: ["Busqué la FMR o el estándar de pago de la zona", "Revisé los requisitos locales de inspección", "Comparé la renta con viviendas parecidas", "Revisé las reglas locales sobre fuente de ingresos", "Planeé cómo evaluar inquilinos", "Calculé las reparaciones para pasar la inspección"]
+  },
+  srcT: "Fuentes"
+ }
+};
+function ixLang(L) { return IX[L.code === "es" ? "es" : "en"]; }
+function yn(name, q, x, i) {
+  return '<fieldset class="ix-q"><legend>' + esc(q) + '</legend><div class="ix-opts">' +
+    '<label><input type="radio" name="' + name + i + '" value="y"><span>' + esc(x.tdYes) + "</span></label>" +
+    '<label><input type="radio" name="' + name + i + '" value="n"><span>' + esc(x.tdNo) + "</span></label></div></fieldset>";
+}
+function interactive(key, L) {
+  var x = ixLang(L), h = "";
+  if (key === "taxdeeds") {
+    h = '<p class="ix-t">' + esc(x.tdT) + '</p><p class="muted small">' + esc(x.tdIntro) + '</p><form data-ix-form="taxdeeds" novalidate>' +
+      x.tdQ.map(function (q, i) { return yn("td", q, x, i); }).join("") +
+      '<div class="ix-act"><button type="submit" class="btn btn-accent btn-sm">' + esc(x.tdGo) + '</button><button type="button" class="btn btn-outline btn-sm" data-ix-reset>' + esc(x.tdReset) + "</button></div>" +
+      '<p class="ix-out" data-ix-out role="status" aria-live="polite"></p></form>';
+  } else if (key === "llc") {
+    h = '<p class="ix-t">' + esc(x.llcT) + '</p><p class="muted small">' + esc(x.llcIntro) + '</p><form data-ix-form="llc" novalidate>' +
+      x.llcQ.map(function (q, i) { return yn("llc", q, x, i); }).join("") +
+      '<div class="ix-act"><button type="submit" class="btn btn-accent btn-sm">' + esc(x.tdGo) + '</button><button type="button" class="btn btn-outline btn-sm" data-ix-reset>' + esc(x.tdReset) + "</button></div>" +
+      '<div class="ix-out" data-ix-out role="status" aria-live="polite"></div></form>';
+  } else if (key === "sourcing") {
+    var grp = function (name, label, opts) {
+      return '<fieldset class="ix-q"><legend>' + esc(label) + '</legend><div class="ix-opts">' + opts.map(function (o, i) {
+        return '<label><input type="radio" name="' + name + '" value="' + o[0] + '"' + (i === 0 ? " checked" : "") + "><span>" + esc(o[1]) + "</span></label>"; }).join("") + "</div></fieldset>";
+    };
+    h = '<p class="ix-t">' + esc(x.pickT) + '</p><p class="muted small">' + esc(x.pickIntro) + '</p><form data-ix-form="sourcing" novalidate>' +
+      grp("budget", x.budget, [["low", x.low], ["high", x.high]]) + grp("time", x.time, [["low", x.low], ["high", x.some]]) + grp("skill", x.skill, [["beg", x.beg], ["exp", x.exp]]) +
+      '<div class="ix-act"><button type="submit" class="btn btn-accent btn-sm">' + esc(x.pickGo) + "</button></div>" +
+      '<ul class="ix-picks" data-ix-out role="status" aria-live="polite"></ul></form>';
+  } else if (x.chk[key]) {
+    h = '<p class="ix-t">' + esc(x.chkT) + '</p><div class="ix-bar" aria-hidden="true"><span data-ix-bar></span></div><p class="muted small" data-ix-count role="status"></p>' +
+      '<ul class="ix-check" data-ix-check="' + key + '">' + x.chk[key].map(function (c, i) {
+        return '<li><label><input type="checkbox" data-ix-i="' + i + '"><span>' + esc(c) + "</span></label></li>"; }).join("") + "</ul>";
+  }
+  return h ? '<section class="glass ix" data-ix="' + key + '" id="interactive">' + h + "</section>" : "";
+}
+var TD_STEPS = {"en": ["Get the county list and read its sale rules.", "Check the state’s redemption rules.", "Search the title for other liens.", "Check assessor and GIS maps; view it from the street.", "Estimate repairs and costs.", "Set a maximum bid and stick to it."], "es": ["Consigue la lista del condado y lee sus reglas.", "Revisa las reglas de rescate del estado.", "Busca otros gravámenes en el título.", "Revisa los mapas del tasador y del SIG; mírala desde la calle.", "Calcula reparaciones y costos.", "Fija una oferta máxima y respétala."]};
+var SRC = {
+  sourcing: [["FTC: scam calls and texts", "FTC: llamadas y mensajes fraudulentos", "https://consumer.ftc.gov/articles/how-block-unwanted-calls"], ["USA.gov: buying a home", "USA.gov: comprar una casa", "https://www.usa.gov/buyer-home"]],
+  llc: [["IRS: LLC filing information", "IRS: información sobre LLC", "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc"], ["SBA: choose a business structure", "SBA: elegir una estructura de negocio", "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure"], ["CFPB: due-on-sale (Regulation Z)", "CFPB: vencimiento anticipado (Regulación Z)", "https://www.consumerfinance.gov/rules-policy/regulations/1026/34/"]],
+  taxdeeds: []
+};
+
+/* inline SVG explainers */
+function viz(key, L) {
+  var es = L.code === "es", t, body = "";
+  var box = function (x, y, w, label, sub) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="52" rx="12" fill="#161616" stroke="#FF5A1F" stroke-width="1.5"/>' +
+      '<text x="' + (x + w / 2) + '" y="' + (y + (sub ? 23 : 31)) + '" text-anchor="middle" fill="#F5F3EE" font-size="14" font-weight="700">' + esc(label) + "</text>" +
+      (sub ? '<text x="' + (x + w / 2) + '" y="' + (y + 40) + '" text-anchor="middle" fill="#BDBAB3" font-size="11">' + esc(sub) + "</text>" : "");
+  };
+  var arrow = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF5A1F"/></marker></defs>';
+  if (key === "taxdeeds") {
+    t = es ? "De impuestos sin pagar a escritura" : "From unpaid taxes to deed";
+    var labs = es ? [["Impuestos sin pagar", ""], ["Subasta", "gravamen o escritura"], ["Rescate", "varía por estado"], ["Escritura", "revisa el título"]] : [["Unpaid taxes", ""], ["Auction", "lien or deed"], ["Redemption", "varies by state"], ["Deed", "check title"]];
+    body = arrow + labs.map(function (l, i) { return box(8 + i * 172, 14, 140, l[0], l[1]); }).join("") +
+      [0, 1, 2].map(function (i) { var x = 148 + i * 172; return '<line x1="' + x + '" y1="40" x2="' + (x + 28) + '" y2="40" stroke="#FF5A1F" stroke-width="2" marker-end="url(#ah)"/>'; }).join("");
+    return fig(t, '<svg viewBox="0 0 684 80" role="img" aria-label="' + esc(t) + '">' + body + "</svg>");
+  }
+  if (key === "llc") {
+    t = es ? "¿Ayuda una LLC?" : "Does an LLC help?";
+    var rows = es ? [["Separa finanzas y registros", "No cubre tu propia negligencia"], ["Puede limitar responsabilidad", "Garantía personal del prestamista"], ["Facilita tener socios", "Suma tarifas e informes"]] : [["Separates finances and records", "No cover for your own negligence"], ["May limit liability", "Lender personal guarantee"], ["Can make partners easier", "Adds fees and filings"]];
+    var hd = es ? ["Puede ayudar", "No ayuda mucho"] : ["Can help", "Doesn’t help much"];
+    return fig(t, '<div class="cmp"><table><thead><tr><th scope="col" class="cmp-y">✓ ' + esc(hd[0]) + '</th><th scope="col" class="cmp-n">△ ' + esc(hd[1]) + "</th></tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>");
+  }
+  if (key === "brrrr") {
+    t = es ? "El ciclo BRRRR" : "The BRRRR loop";
+    var b = es ? ["Comprar", "Remodelar", "Rentar", "Refinanciar", "Repetir"] : ["Buy", "Rehab", "Rent", "Refinance", "Repeat"];
+    var cx = 170, cy = 120, R = 82;
+    body = arrow + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="rgba(255,90,31,.35)" stroke-width="2" stroke-dasharray="6 6"/>' +
+      b.map(function (l, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+        return '<circle cx="' + x + '" cy="' + y + '" r="30" fill="#161616" stroke="#FF5A1F" stroke-width="1.5"/><text x="' + x + '" y="' + (y - 2) + '" text-anchor="middle" fill="#FF5A1F" font-size="11" font-weight="800">' + (i + 1) + '</text><text x="' + x + '" y="' + (y + 12) + '" text-anchor="middle" fill="#F5F3EE" font-size="11" font-weight="700">' + esc(l) + "</text>"; }).join("");
+    return fig(t, '<svg viewBox="0 0 340 240" role="img" aria-label="' + esc(t) + '" style="max-width:340px">' + body + "</svg>");
+  }
+  if (key === "wholesaling") {
+    t = es ? "Cómo fluye un trato de wholesaling" : "How a wholesale deal flows";
+    var w = es ? [["Vendedor", "firma contrato"], ["Tú", "cedes el contrato"], ["Comprador final", "paga y cierra"]] : [["Seller", "signs contract"], ["You", "assign contract"], ["End buyer", "pays and closes"]];
+    body = arrow + w.map(function (l, i) { return box(8 + i * 230, 14, 180, l[0], l[1]); }).join("") +
+      [0, 1].map(function (i) { var x = 188 + i * 230; return '<line x1="' + x + '" y1="40" x2="' + (x + 44) + '" y2="40" stroke="#FF5A1F" stroke-width="2" marker-end="url(#ah)"/>'; }).join("");
+    return fig(t, '<svg viewBox="0 0 684 80" role="img" aria-label="' + esc(t) + '">' + body + "</svg>");
+  }
+  if (key === "section8") {
+    t = es ? "¿Quién paga la renta?" : "Who pays the rent?";
+    var s1 = es ? "Inquilino: ~30% de su ingreso ajustado" : "Tenant: ~30% of adjusted income";
+    var s2 = es ? "Autoridad de vivienda: el resto, hasta su estándar" : "Housing authority: the rest, up to its standard";
+    body = '<rect x="8" y="14" width="200" height="40" rx="10" fill="#FF5A1F"/><rect x="208" y="14" width="468" height="40" rx="10" fill="#2a2a2a" stroke="#FF5A1F"/>' +
+      '<text x="18" y="76" fill="#FF5A1F" font-size="13" font-weight="700">' + esc(s1) + '</text><text x="676" y="76" text-anchor="end" fill="#F5F3EE" font-size="13" font-weight="700">' + esc(s2) + "</text>";
+    return fig(t, '<svg viewBox="0 0 684 90" role="img" aria-label="' + esc(t + ". " + s1 + ". " + s2) + '">' + body + "</svg>");
+  }
+  return "";
+}
+function fig(t, inner) { return '<figure class="viz" data-viz><figcaption>' + esc(t) + "</figcaption>" + inner + "</figure>"; }
+
+/* sources accordion + data chart */
+var SRCL = {
+  hud: ["HUD User: Fair Market Rents", "HUD User: Rentas Justas de Mercado", "https://www.huduser.gov/portal/datasets/fmr.html"],
+  acs: ["U.S. Census Bureau: American Community Survey", "Oficina del Censo de EE. UU.: Encuesta sobre la Comunidad Estadounidense", "https://www.census.gov/programs-surveys/acs"]
+};
+var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: [], taxdeeds: [] };
+function sourcesBox(key, L) {
+  var list = SRCMAP[key]; if (!list || !list.length) return "";
+  var es = L.code === "es";
+  return '<details class="acc src-acc" id="sources"><summary><span>' + (es ? "Fuentes" : "Sources") + '</span></summary><div class="acc-body"><ul class="src-list">' +
+    list.map(function (k) { var s = SRCL[k]; return '<li><a href="' + s[2] + '" target="_blank" rel="noopener">' + esc(s[es ? 1 : 0]) + "</a></li>"; }).join("") + "</ul></div></details>";
+}
+function stateChart(L) {
+  var es = L.code === "es";
+  var t = es ? "Renta mediana vs. valor mediano de vivienda, por estado" : "Median rent vs. median home value, by state";
+  return '<figure class="viz chart" data-statechart><figcaption>' + esc(t) + '</figcaption><div data-chart-box></div>' +
+    '<p class="muted small src-line">' + esc(es ? "Fuente: Oficina del Censo de EE. UU., ACS 2025, estimaciones de 1 año (tablas B25064, B25077). Cada punto es un estado." : "Source: U.S. Census Bureau, ACS 2025 1-year estimates (tables B25064, B25077). Each dot is one state.") + ' <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">census.gov</a></p></figure>';
+}
 /* ---------- resources-v2: guide pages, packs, soft pack card ---------- */
 function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
@@ -394,14 +562,18 @@ function guidePage(key, L, EN, langs) {
   h += '<div class="g-list">' + P.sections.map(function (s, i) {
     var inner = prosecons(s.b, L, c, EN);
     if (key === "sourcing") return '<section class="g-sec g-open"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
+    if (key === "taxdeeds" && i === 5) return '<section class="g-sec g-open" id="sec-5"><h2 class="accent-h">' + esc(s.h) + "</h2>" + stepCards(L.code === "es" ? TD_STEPS.es : TD_STEPS.en, L, c, EN) + "</section>";
     return '<details class="acc g-acc" id="sec-' + i + '"><summary><span>' + esc(s.h) + '</span></summary><div class="acc-body">' + inner + "</div></details>";
   }).join("") + "</div>";
   if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h" class="accent-h">' + esc(L.ui2.stepsTitle) + "</h2>" + stepCards(P.steps, L, c, EN) + "</section>";
+  h += viz(key, L);
+  h += interactive(key, L);
   if (key === "sourcing") h += tracker(L);
   h += learn("faq", esc(u.faqTitle), faqBlock(P));
   var used = Object.keys(c.used);
   if (used.length) h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, used));
   h += disclaimerBox(L);
+  h += sourcesBox(key, L);
   h += packCard(key, L);
   return h;
 }

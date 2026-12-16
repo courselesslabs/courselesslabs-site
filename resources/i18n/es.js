@@ -237,10 +237,10 @@ var L = {
       intro: "BRRRR viene del inglés buy, rehab, rent, refinance, repeat: comprar, remodelar, rentar, refinanciar y repetir. Compras una casa que necesita trabajo, la arreglas, la rentas y luego la {{refinance|refinancias}} con base en el nuevo valor para sacar parte de tu efectivo y usarlo en la siguiente. Esta página es para quien ya oyó el término y quiere ver cómo se mueven los números de verdad.",
       howto: [
         "Carga un ejemplo o pulsa “Probar con mis números”.",
-        "Escribe la compra, el presupuesto de {{rehab}} y cuánto tardará el trabajo. Si usas un {{hardmoney}}, pon qué parte del precio cubre.",
-        "Escribe el {{arv}} y las condiciones del refinanciamiento, incluido el {{ltv}} que te podría ofrecer un prestamista.",
-        "Agrega la renta y los gastos mensuales, y luego lee cuánto efectivo queda en el trato y el flujo después de refinanciar.",
-        "Prueba con un ARV o un LTV más bajos para ver qué tan sensible es el plan."
+        "Escribe el precio, el presupuesto de {{rehab}} y el plazo.",
+        "Escribe el {{arv}} y las condiciones del refinanciamiento, incluido el {{ltv}}.",
+        "Agrega renta y gastos mensuales. Lee el efectivo que queda y el flujo.",
+        "Prueba un ARV o LTV menor para poner a prueba el plan."
       ],
       examples: [
         { id: "keisha", name: "Keisha", title: "Keisha, cartera del servicio postal en Tennessee",
@@ -251,10 +251,10 @@ var L = {
           v: null, state: "PA" }
       ],
       guide: [
-        { tier: "free", h: "Comprar y remodelar", b: "El BRRRR empieza con una propiedad comprada por debajo de lo que valdrá ya arreglada. Muchos inversionistas usan efectivo o un {{hardmoney}} a corto plazo, porque algunos prestamistas tradicionales no prestan sobre una casa que necesita mucho trabajo." },
-        { tier: "free", h: "Rentar", b: "Tener un inquilino importa porque muchos prestamistas revisan el contrato y la renta para decidir cuánto prestar sobre una propiedad en renta." },
-        { tier: "free", h: "Refinanciar", b: "Un {{cashout}} cambia el primer préstamo por uno nuevo basado en el {{arv}} tasado. Los prestamistas suelen limitar el préstamo a cierto {{ltv}}, a menudo entre 70% y 75% en propiedades de inversión, y muchos piden primero un {{seasoning}}. La tasación puede salir más baja de lo que esperabas." },
-        { tier: "free", h: "Repetir, con cuidado", b: "El efectivo que recuperas puede ir al siguiente trato, pero cada refinanciamiento también significa un préstamo y un pago mensual más grandes. El {{equity}} que dejas en la propiedad es un colchón si bajan los valores o las rentas." }
+        { tier: "free", h: "Comprar y remodelar", b: "Empieza con una propiedad comprada por debajo de su valor después de reparar. Muchos usan efectivo o {{hardmoney}}." },
+        { tier: "free", h: "Rentar", b: "Tener un inquilino importa: muchos prestamistas revisan el contrato y la renta." },
+        { tier: "free", h: "Refinanciar", b: "Un refinanciamiento {{cashout}} se basa en el {{arv}} tasado. Los prestamistas suelen limitar el {{ltv}} a cerca de 70% a 75% y pueden pedir {{seasoning}}. La tasación puede salir baja." },
+        { tier: "free", h: "Repetir, con cuidado", b: "El efectivo recuperado puede financiar el siguiente trato, pero el nuevo préstamo y pago son mayores. El {{equity}} que dejas es tu colchón." }
       ],
       faq: [
         { q: "¿Qué significa “efectivo que queda en el trato”?", a: "Todo lo que gastaste para comprar, arreglar y mantener la propiedad, menos el efectivo que te devuelve el refinanciamiento. Si es cero o menos, recuperaste todo tu efectivo." },
@@ -274,10 +274,10 @@ var L = {
       notice: "Algunos estados regulan el wholesaling o exigen una licencia de bienes raíces para parte o todo el proceso, y las reglas cambian. Revisa las reglas vigentes de tu estado, por ejemplo con la comisión de bienes raíces de tu estado, antes de anunciar una propiedad que no es tuya.",
       howto: [
         "Carga un ejemplo o pulsa “Probar con mis números”.",
-        "Escribe el {{arv}} y un estimado honesto de las reparaciones.",
-        "Pon la regla que usan tus inversionistas compradores. Muchos usan la {{rule70}}; algunos pagan más en mercados competidos.",
-        "Escribe la cuota que buscas y el precio que acordaste con el vendedor.",
-        "Revisa si tu precio de contrato cabe debajo de tu {{mao}} y cuánto {{earnest}} tendrías en riesgo."
+        "Escribe el {{arv}} y un cálculo honesto de reparaciones.",
+        "Define la regla de tus compradores. Muchos usan la {{rule70}}.",
+        "Escribe tu comisión objetivo y el precio del contrato.",
+        "Revisa si tu precio cabe bajo tu {{mao}} y qué {{earnest}} arriesgas."
       ],
       examples: [
         { id: "jordan", name: "Jordan", title: "Jordan, conductor de rideshare de medio tiempo en Georgia",
@@ -288,10 +288,10 @@ var L = {
           v: null, state: "AZ" }
       ],
       guide: [
-        { tier: "free", h: "Cómo funciona un trato de wholesaling", b: "Firmas un contrato de compra con un vendedor. Después, o haces una {{assignment}} del contrato a un {{endbuyer}} a cambio de una {{assignfee}}, o haces un {{doubleclose}}. El comprador final pone el dinero y cierra la compra." },
-        { tier: "free", h: "De dónde sale la cuota", b: "Tu cuota es la diferencia entre lo que acordaste pagarle al vendedor y lo que pagará un inversionista. Los inversionistas calculan hacia atrás a partir del {{arv}} y las reparaciones, así que el {{mao}} marca tu techo." },
-        { tier: "free", h: "Habla claro con los vendedores", b: "Dile al vendedor sin rodeos que podrías ceder el contrato o venderlo a otro comprador. Asegúrate de que el contrato permita la cesión y pon solo un {{earnest}} que puedas darte el lujo de perder." },
-        { tier: "free", h: "Las reglas cambian según el estado", b: "Algunos estados regulan el wholesaling o piden licencia, sobre todo para anunciar una propiedad que todavía no es tuya. Revisa las reglas vigentes de tu estado antes de empezar." }
+        { tier: "free", h: "Cómo funciona un trato de wholesaling", b: "Firmas un contrato con el vendedor y luego lo {{assignment|cedes}} a un {{endbuyer}} por una {{assignfee}}, o haces un {{doubleclose}}." },
+        { tier: "free", h: "De dónde sale la cuota", b: "Tu comisión es la diferencia entre tu precio de contrato y lo que paga un inversionista. El {{mao}} marca tu techo." },
+        { tier: "free", h: "Habla claro con los vendedores", b: "Dile al vendedor que podrías ceder el contrato. Asegúrate de que lo permita. Pon solo un {{earnest}} que puedas perder." },
+        { tier: "free", h: "Las reglas cambian según el estado", b: "Algunos estados regulan el wholesaling o piden licencia. Revisa primero las reglas de tu estado." }
       ],
       faq: [
         { q: "¿El wholesaling es legal?", a: "Depende del estado y de cómo se haga. Algunos estados lo regulan o piden licencia. Revisa las reglas vigentes de tu estado y habla con un abogado de bienes raíces de tu zona." },
@@ -310,10 +310,10 @@ var L = {
       intro: "El programa de vales de elección de vivienda, conocido como Sección 8, ayuda a familias a pagar la renta en viviendas privadas. Una {{pha}} local paga parte de la renta directamente al arrendador. Esta guía es para dueños y futuros arrendadores que quieren entender cómo funciona y cómo se ven las rentas en su zona.",
       howto: [
         "Carga un ejemplo o pulsa “Probar con mis números”.",
-        "Elige tu estado y luego tu condado o pueblo. O escribe un código postal.",
-        "Elige el número de recámaras.",
-        "Lee la {{fmr}} y el rango típico del {{paystd}}. En zonas metropolitanas, el código postal también muestra la {{safmr}}.",
-        "Si quieres, escribe tus gastos mensuales para comparar. La renta real la decide la autoridad de vivienda."
+        "Elige tu estado y luego tu condado o pueblo, o escribe un código postal.",
+        "Elige las recámaras.",
+        "Lee la {{fmr}} y el rango del {{paystd}}.",
+        "Si quieres, agrega gastos mensuales para comparar."
       ],
       examples: [
         { id: "denise", name: "Denise", title: "Denise, maestra jubilada en Ohio",
@@ -324,10 +324,10 @@ var L = {
           v: null }
       ],
       guide: [
-        { tier: "free", h: "Cómo funciona el dinero", b: "El inquilino normalmente paga cerca del 30% de su ingreso ajustado para la renta. La {{pha}} paga el resto, hasta su {{paystd}}, directamente a ti mediante un {{hap}}. Esa es la {{tenantshare}} y la parte de la autoridad de vivienda." },
-        { tier: "free", h: "La Renta Justa de Mercado", b: "Cada año HUD publica la {{fmr}} por zona y número de recámaras. Las autoridades de vivienda suelen fijar el estándar de pago entre el 90% y el 110% de esa cifra. Algunas zonas metropolitanas usan la {{safmr}}." },
-        { tier: "free", h: "Inspección y aprobación de la renta", b: "Antes de que empiece el contrato, la vivienda tiene que pasar una {{inspection}} y la renta tiene que pasar la revisión de {{rentreason}}: debe ir de acuerdo con viviendas parecidas de la zona. Las reparaciones que salgan en la inspección se tienen que hacer." },
-        { tier: "free", h: "Tú sigues eligiendo al inquilino", b: "Tú eliges a tu inquilino y lo evalúas igual que a cualquier otro. Algunos estados y ciudades no permiten rechazar a alguien por usar un {{voucher}}, así que revisa las reglas de tu zona." }
+        { tier: "free", h: "Cómo funciona el dinero", b: "El inquilino normalmente paga cerca del 30% de su ingreso ajustado. La {{pha}} paga el resto, hasta su {{paystd}}, directamente a ti." },
+        { tier: "free", h: "La Renta Justa de Mercado", b: "HUD publica la {{fmr}} cada año por zona y recámaras. El estándar de pago suele ser del 90% al 110%." },
+        { tier: "free", h: "Inspección y aprobación de la renta", b: "La vivienda debe pasar una {{inspection}} y la renta la revisión de {{rentreason}}. Hay que hacer las reparaciones señaladas." },
+        { tier: "free", h: "Tú sigues eligiendo al inquilino", b: "Tú eliges y evalúas inquilinos como siempre. Algunos lugares prohíben rechazar a quien usa {{voucher}}; revisa las reglas locales." }
       ],
       faq: [
         { q: "¿Voy a recibir la Renta Justa de Mercado completa?", a: "No necesariamente. La autoridad de vivienda aprueba una renta según su estándar de pago y lo que se cobra por viviendas parecidas. La FMR es un punto de referencia." },
@@ -397,21 +397,21 @@ var L = {
       crumb: "Cómo encontrar tratos", h1: "Cómo encontrar tratos",
       lead: "Dónde encuentran propiedades los inversionistas y cuánto cuesta cada camino.",
       keyPoints: ["Elige una o dos fuentes y trabájalas cada semana.", "Cada fuente cambia el equilibrio entre dinero, tiempo y competencia.", "Anota cada prospecto y da seguimiento con cortesía.", "Haz las cuentas antes de hacer una oferta."],
-      intro: "Un “trato” suele ser una propiedad que puedes comprar a un precio que deja margen para reparaciones, costos y ganancia o flujo de efectivo. Los buenos tratos rara vez se publican a ese precio, así que los inversionistas buscan en varios lugares. Cada fuente cambia el equilibrio entre dinero, tiempo y competencia.",
+      intro: "Un “trato” es una propiedad con un precio lo bastante bajo para dejar margen para reparaciones, costos y ganancia. Los buenos tratos rara vez se publican así, así que los inversionistas buscan en varios lugares.",
       sections: [
-        { h: "Recorrer barrios en auto", b: "Recorres barrios en auto o a pie y anotas casas que parecen vacías o descuidadas: patios crecidos, ventanas tapiadas, correo acumulado. Luego buscas al dueño y lo contactas. <strong>Pros:</strong> es barato y ves la propiedad tú mismo. <strong>Contras:</strong> es lento, muchos dueños no tienen interés, y debes respetar las reglas locales sobre contactar personas y entrar a propiedad ajena." },
-        { h: "MLS y agentes", b: "El {{mls}} es donde los agentes publican casas en venta. Un agente con experiencia con inversionistas puede crear alertas y señalar bajas de precio. <strong>Pros:</strong> información clara, fotos y declaraciones, además de financiamiento e inspecciones normales. <strong>Contras:</strong> es donde hay más competencia, así que los grandes descuentos son raros. Fíjate en los días en el mercado y las rebajas." },
-        { h: "Mayoristas (wholesalers)", b: "Un mayorista pone una propiedad bajo contrato y vende ese contrato a un inversionista por una comisión. <strong>Pros:</strong> los tratos pueden llegarte, a veces por debajo del precio de mercado. <strong>Contras:</strong> la comisión va incluida en el precio, las fotos pueden ocultar problemas y suele haber poco tiempo para inspeccionar. Haz siempre tus propias cuentas y revisa el contrato. Mira la <a href=\"/resources/wholesaling/\">guía de wholesaling</a>." },
-        { h: "Correo directo", b: "Envías cartas o postales a dueños de una lista, como dueños que no viven en la propiedad, dueños desde hace muchos años o propiedades con infracciones. <strong>Pros:</strong> eliges a quién llegar y puedes repetirlo. <strong>Contras:</strong> el costo por carta se acumula, las respuestas suelen ser pocas, y las llamadas y mensajes de marketing están regulados, así que revisa las reglas antes de llamar." },
-        { h: "Sucesiones (probate)", b: "Cuando alguien fallece, su propiedad puede pasar por {{probate}}, el proceso judicial para liquidar la herencia. A veces los herederos quieren vender rápido. <strong>Pros:</strong> menos competencia que en el mercado abierto. <strong>Contras:</strong> tiempos lentos en el tribunal, varios herederos que deben estar de acuerdo, y se trata de familias en duelo, así que sé respetuoso y nunca presiones a nadie. Las reglas cambian según el estado." },
-        { h: "Listados vencidos", b: "Un listado vencido es una casa que estuvo publicada con un agente pero no se vendió antes de que terminara el contrato. <strong>Pros:</strong> el dueño ya demostró que quiere vender. <strong>Contras:</strong> el dueño puede tener un precio poco realista o estar cansado de ofertas, y el acceso a estos datos suele venir de un agente o un servicio pagado." }
+        { h: "Recorrer barrios en auto", b: "Recorres barrios en auto o a pie y anotas casas que parecen vacías o descuidadas. <strong>Pros:</strong> es barato y ves la propiedad tú mismo. <strong>Contras:</strong> es lento, y debes respetar las reglas locales sobre contactar personas y entrar a propiedad ajena." },
+        { h: "MLS y agentes", b: "El {{mls}} es donde los agentes publican casas. <strong>Pros:</strong> información clara, fotos, financiamiento e inspecciones normales. <strong>Contras:</strong> es donde hay más competencia, así que los grandes descuentos son raros." },
+        { h: "Mayoristas (wholesalers)", b: "Un mayorista te vende un contrato por una comisión. <strong>Pros:</strong> los tratos pueden llegarte. <strong>Contras:</strong> la comisión va en el precio y suele haber poco tiempo para inspeccionar. Mira la <a href=\"/resources/wholesaling/\">guía de wholesaling</a>." },
+        { h: "Correo directo", b: "Envías cartas a dueños de una lista, como dueños que no viven allí. <strong>Pros:</strong> eliges a quién llegar. <strong>Contras:</strong> el costo se acumula y las respuestas suelen ser pocas. Las llamadas y mensajes están regulados." },
+        { h: "Sucesiones (probate)", b: "Tras un fallecimiento, a veces los herederos venden mediante {{probate}}. <strong>Pros:</strong> menos competencia. <strong>Contras:</strong> tribunales lentos y varios herederos. Sé respetuoso; nunca presiones a nadie." },
+        { h: "Listados vencidos", b: "Un listado que terminó sin venderse. <strong>Pros:</strong> el dueño ya quería vender. <strong>Contras:</strong> el precio esperado puede ser poco realista, y el acceso suele requerir un agente o un servicio pagado." }
       ],
       steps: [
-        "Elige una o dos fuentes que se ajusten a tu tiempo y presupuesto, y trabájalas cada semana.",
-        "Anota cada prospecto en el registro de abajo con su fuente y estado.",
-        "Da seguimiento con cortesía. La mayoría de los tratos salen del seguimiento, no del primer contacto.",
-        "Haz las cuentas con la <a href=\"/resources/deal-calculator/\">calculadora de tratos</a> antes de hacer una oferta.",
-        "Observa qué fuente realmente produce tratos y deja las que no."
+        "Elige una o dos fuentes que se ajusten a tu tiempo y presupuesto. Trabájalas cada semana.",
+        "Anota cada prospecto en el registro de abajo.",
+        "Da seguimiento con cortesía. La mayoría de los tratos salen del seguimiento.",
+        "Haz las cuentas con la <a href=\"/resources/deal-calculator/\">calculadora de tratos</a> antes de ofertar.",
+        "Quédate con las fuentes que dan tratos. Deja las demás."
       ],
       faq: [
         { q: "¿Qué fuente es mejor para principiantes?", a: "No hay una sola mejor fuente. Muchos principiantes empiezan con un agente y el MLS porque la información es clara, y agregan una fuente de bajo costo como recorrer barrios." },
@@ -426,14 +426,14 @@ var L = {
       lead: "Qué hace y qué no hace una LLC por una propiedad en renta.",
       keyPoints: ["Una LLC puede ayudar a separar una renta de tus finanzas personales.", "No sustituye al seguro.", "Pasar una propiedad hipotecada a una LLC puede activar el vencimiento anticipado.", "Habla primero con un CPA o un abogado."],
       notice: "Información general, no asesoría legal ni fiscal. Las reglas de LLC, impuestos y préstamos varían según el estado y el prestamista. Habla con un CPA o un abogado antes de formar o transferir algo.",
-      intro: "Una {{llc}} es una entidad comercial creada bajo la ley estatal. Algunos arrendadores tienen sus rentas en una LLC para separar la propiedad de sus finanzas personales. Puede ayudar en algunas situaciones y servir de poco en otras, y no reemplaza un buen seguro.",
+      intro: "Una {{llc}} es una entidad comercial creada bajo la ley estatal. Algunos arrendadores la usan para separar una renta de sus finanzas personales. Ayuda en algunos casos y sirve de poco en otros. Nunca reemplaza un buen seguro.",
       sections: [
-        { h: "Cuándo puede ayudar una LLC", b: "Una LLC puede mantener los contratos, la cuenta bancaria y los registros de la propiedad separados de los tuyos, lo que puede ordenar la contabilidad. Si se crea y se maneja correctamente, puede ayudar a limitar tu responsabilidad personal por algunos reclamos relacionados con la propiedad. También puede facilitar tener socios." },
-        { h: "Cuándo una LLC no ayuda mucho", b: "Una LLC no te protege de tu propia negligencia, y no impide que un prestamista pida una garantía personal, algo común en préstamos pequeños. La protección se puede perder si mezclas dinero personal y del negocio o no presentas los informes requeridos. También suma costos: tarifas estatales, informes anuales y, según el estado, impuestos o cargos adicionales." },
-        { h: "El seguro va primero", b: "El seguro de responsabilidad, como una póliza para arrendadores y quizá una póliza paraguas, suele ser la primera protección de una renta. Una LLC es, como mucho, una segunda capa. Habla con un agente de seguros sobre la cobertura adecuada según cómo esté la propiedad." },
-        { h: "La cláusula de vencimiento anticipado", b: "La mayoría de las hipotecas tienen una cláusula {{dueonsale}} que permite al prestamista exigir el pago total si la propiedad se transfiere. Una ley federal permite aplicarla, con algunas excepciones, como ciertas transferencias a un fideicomiso en vida donde el prestatario sigue siendo beneficiario. Pasar una propiedad hipotecada a una LLC no está claramente cubierto por esas excepciones. Algunos prestamistas no actúan, pero otros sí pueden. Pregunta a tu prestamista por escrito y consulta a un abogado antes de transferir." },
-        { h: "Financiamiento e impuestos", b: "Los préstamos a una LLC pueden tener tasas, enganches o requisitos distintos a los préstamos a una persona, y algunos prestamistas no prestan a una LLC nueva. Los impuestos dependen de cómo esté configurada la LLC y de cuántos dueños tenga. Un CPA puede explicarte qué aplica en tu caso." },
-        { h: "Habla con un CPA o un abogado", b: "Antes de formar una LLC o pasar una propiedad a una, pregunta: ¿Cuánto cuesta formarla y mantenerla en mi estado? ¿Cómo pagará impuestos? ¿Mi prestamista o mi aseguradora tendrán problema con la transferencia? ¿Qué seguro debo tener de todos modos?" }
+        { h: "Cuándo puede ayudar una LLC", b: "Mantiene separados los contratos, la cuenta bancaria y los registros de la propiedad. Si se crea y maneja bien, puede limitar la responsabilidad personal por algunos reclamos. Puede facilitar tener socios." },
+        { h: "Cuándo una LLC no ayuda mucho", b: "No te protege de tu propia negligencia. Los prestamistas pueden pedir una garantía personal. Mezclar dinero o no presentar informes puede hacerte perder la protección. Suma tarifas e informes anuales." },
+        { h: "El seguro va primero", b: "El seguro de responsabilidad, como una póliza para arrendadores y quizá una paraguas, suele ser la primera protección. Una LLC es, como mucho, una segunda capa." },
+        { h: "La cláusula de vencimiento anticipado", b: "La mayoría de las hipotecas tienen una cláusula {{dueonsale}}: el prestamista puede exigir el pago total tras una transferencia. Pasar una propiedad hipotecada a una LLC no está claramente exento. Pregunta antes a tu prestamista por escrito." },
+        { h: "Financiamiento e impuestos", b: "Los préstamos a una LLC pueden tener tasas o enganches distintos, y algunos prestamistas no prestan a una LLC nueva. Los impuestos dependen de cómo esté configurada y de cuántos dueños tenga." },
+        { h: "Habla con un CPA o un abogado", b: "Pregunta: ¿Cuánto cuesta en mi estado? ¿Cómo paga impuestos? ¿Mi prestamista o aseguradora se opondrán? ¿Qué seguro debo tener de todos modos?" }
       ],
       faq: [
         { q: "¿Necesito una LLC para tener una renta?", a: "No. Muchos arrendadores tienen rentas a su nombre y se apoyan en el seguro. Si una LLC conviene depende de tu situación, tu estado y tu prestamista." },
@@ -448,13 +448,13 @@ var L = {
       lead: "Cómo funcionan las ventas fiscales, qué puede salir mal y qué revisar primero.",
       keyPoints: ["Las ventas de gravámenes venden la deuda; las de escrituras venden la propiedad.", "Los periodos de rescate pueden retrasar la propiedad o la posesión.", "Los problemas de título y los ocupantes son riesgos comunes.", "Las reglas varían por estado y condado; haz tu debida diligencia."],
       notice: "Información general, no asesoría legal. Las reglas de ventas fiscales, periodos de rescate y plazos varían mucho según el estado y el condado. Revisa las reglas del condado y consulta a un abogado local o a una compañía de títulos antes de ofertar.",
-      intro: "Cuando el dueño de una propiedad no paga los impuestos prediales, el gobierno local puede terminar vendiendo la deuda fiscal o la propiedad para recuperarlos. Son subastas públicas, a menudo en línea. Pueden parecer baratas, pero los riesgos son reales.",
+      intro: "Cuando un dueño no paga los impuestos prediales, el gobierno local puede subastar la deuda fiscal o la propiedad. Pueden parecer baratas, pero los riesgos son reales.",
       sections: [
-        { h: "Gravamen fiscal vs. escritura fiscal", b: "En una venta de {{taxlien}}, compras un certificado por los impuestos no pagados. No eres dueño de la propiedad. Si el dueño paga los impuestos más intereses y costos dentro del plazo permitido, recuperas tu dinero con el interés que marca la ley. Si no, más adelante podrías iniciar un proceso para obtener la escritura, según el estado. En una venta de {{taxdeed}}, se vende la propiedad misma, normalmente después de los avisos y plazos requeridos." },
-        { h: "Cómo funcionan las subastas", b: "Los condados publican una lista de propiedades o gravámenes antes de la venta, con fecha, reglas de depósito y plazos de pago. Las ofertas pueden subir el precio o, en ventas de gravámenes, bajar la tasa de interés. Los ganadores suelen tener que pagar rápido, a menudo con cheque de caja o transferencia, y algunas ventas son finales, sin periodo de inspección." },
-        { h: "Riesgo: periodos de rescate", b: "Los dueños, y a veces otras personas con interés en la propiedad, pueden tener un periodo de {{redemption}} para pagar lo adeudado y conservar o recuperar la propiedad. En algunos lugares solo se puede rescatar antes de la venta; en otros hay un periodo después. Hasta que termine, quizá no puedas tomar posesión, asegurar ni mejorar la propiedad con seguridad." },
-        { h: "Riesgo: problemas de título", b: "Una escritura fiscal no siempre da un título limpio y asegurable. Algunos gravámenes, como ciertos gravámenes del gobierno, pueden sobrevivir, y errores en los avisos pueden hacer que se impugne la venta. Muchos compradores necesitan una acción judicial para sanear el título antes de que una compañía lo asegure o alguien compre la propiedad. Eso toma tiempo y dinero." },
-        { h: "Riesgo: estado y ocupación", b: "Muchas veces no puedes entrar antes de ofertar, así que la propiedad puede necesitar reparaciones grandes. También puede estar ocupada por el dueño o por inquilinos. Sacar a los ocupantes normalmente requiere un proceso legal, que toma tiempo y debe seguir la ley local." },
+        { h: "Gravamen fiscal vs. escritura fiscal", b: "En una venta de {{taxlien}} compras la deuda de impuestos, no la propiedad. Si el dueño paga, recuperas tu dinero más el interés que marca la ley. En una venta de {{taxdeed}} se vende la propiedad misma." },
+        { h: "Cómo funcionan las subastas", b: "Los condados publican una lista, una fecha, reglas de depósito y plazos de pago. Las ofertas pueden subir el precio o, en ventas de gravámenes, bajar el interés. Los ganadores suelen pagar rápido y las ventas a menudo son finales." },
+        { h: "Riesgo: periodos de rescate", b: "Los dueños pueden tener un periodo de {{redemption}} para pagar y conservar la propiedad, antes o después de la venta. Hasta que termine, la posesión puede ser incierta." },
+        { h: "Riesgo: problemas de título", b: "Una escritura fiscal no siempre da un título limpio y asegurable. Algunos gravámenes sobreviven y errores en los avisos pueden causar impugnaciones. Puede hacer falta una acción judicial para sanear el título." },
+        { h: "Riesgo: estado y ocupación", b: "Muchas veces no puedes entrar antes de ofertar, así que las reparaciones pueden ser grandes. Para sacar a los ocupantes normalmente hace falta un proceso legal, que toma tiempo." },
         { h: "Pasos de debida diligencia", b: "Consigue la lista del condado y lee sus reglas de venta. Revisa las reglas de rescate de ese estado. Busca el título o contrata una compañía de títulos para ver otros gravámenes. Busca la propiedad en los mapas del tasador del condado y mírala desde la calle sin entrar. Calcula reparaciones y otros costos, fija una oferta máxima y respétala. Reserva dinero extra para trabajo legal, limpieza y tiempo." }
       ],
       faq: [

@@ -242,11 +242,11 @@ var L = {
       keyPoints: ["BRRRR: buy, rehab, rent, refinance, repeat.", "See how much cash a refinance could give back.", "See cash flow after the refinance.", "Test a lower value to see how sensitive the plan is."],
       intro: "BRRRR stands for buy, rehab, rent, refinance, repeat. You buy a house that needs work, fix it up, rent it out, then {{refinance}} based on the higher value to pull some of your cash back out for the next one. This page is for anyone who has heard the term and wants to see how the numbers actually move.",
       howto: [
-        "Load an example, or press “Try with my numbers.”",
-        "Enter the purchase, the {{rehab}} budget and how long the work will take. If you’re using a {{hardmoney}}, enter what share of the price it covers.",
-        "Enter the {{arv}} and the refinance terms, including the {{ltv}} a lender might offer.",
-        "Add the rent and monthly costs, then read how much cash is left in the deal and the cash flow after the refinance.",
-        "Try a lower ARV or LTV to see how sensitive the plan is."
+        "Load an example or press “Try with my numbers.”",
+        "Enter purchase price, {{rehab}} budget and timeline.",
+        "Enter the {{arv}} and refinance terms, including {{ltv}}.",
+        "Add rent and monthly costs. Read cash left in and cash flow.",
+        "Try a lower ARV or LTV to test the plan."
       ],
       examples: [
         { id: "keisha", name: "Keisha", title: "Keisha, a mail carrier in Tennessee",
@@ -257,10 +257,10 @@ var L = {
           v: { price: 110000, closingPct: 2, shortLoanPct: 0, shortRatePct: 0, rehabMonths: 5, rehab: 45000, holdingMonthly: 400, arv: 190000, ltvPct: 70, refiRatePct: 7, refiTermYears: 30, refiCostPct: 3, rent: 1600, taxesYear: 3400, insuranceYear: 1300, vacancyPct: 5, managementPct: 9, repairsPct: 6, otherMonthly: 0 }, state: "PA" }
       ],
       guide: [
-        { tier: "free", h: "Buy and rehab", b: "BRRRR starts with a property bought below what it will be worth after repairs. Many investors use cash or a short-term {{hardmoney}}, because some regular lenders won’t lend on a house that needs major work." },
-        { tier: "free", h: "Rent", b: "Getting a tenant in place matters because many lenders look at the lease and the rent when they decide how much to lend on a rental." },
-        { tier: "free", h: "Refinance", b: "A {{cashout}} replaces the first loan with a new one based on the appraised {{arv|after-repair value}}. Lenders usually cap the loan at a set {{ltv}}, often around 70% to 75% for investment property, and many require a {{seasoning}} period first. Appraisals can come in lower than you hoped." },
-        { tier: "free", h: "Repeat, carefully", b: "Cash that comes back can go into the next deal, but every refinance also means a bigger loan and a bigger monthly payment. The {{equity}} you leave in the property is a cushion if values or rents dip." }
+        { tier: "free", h: "Buy and rehab", b: "Start with a property bought below its after-repair value. Many use cash or short-term {{hardmoney}}." },
+        { tier: "free", h: "Rent", b: "A tenant in place matters: many lenders look at the lease and rent." },
+        { tier: "free", h: "Refinance", b: "A {{cashout}} refinance is based on the appraised {{arv}}. Lenders often cap {{ltv}} around 70% to 75% and may require {{seasoning}}. Appraisals can come in low." },
+        { tier: "free", h: "Repeat, carefully", b: "Returned cash can fund the next deal, but the new loan and payment are bigger. Left-in {{equity}} is your cushion." }
       ],
       faq: [
         { q: "What does “cash left in the deal” mean?", a: "Everything you spent to buy, fix and hold the property, minus the cash the refinance gives back. If it’s zero or less, the refinance returned all of your cash." },
@@ -279,11 +279,11 @@ var L = {
       intro: "{{wholesaling|Wholesaling}} means putting a property under contract with a seller, then passing that contract to an investor for a fee instead of buying the house yourself. It’s often pitched as a no-money way to start. This guide explains how it actually works, where it goes wrong, and how to check whether a deal leaves room for everyone.",
       notice: "Some states regulate wholesaling or require a real estate license for some or all of it, and the rules change. Check your state’s current rules, for example with your state’s real estate commission, before you market a property you don’t own.",
       howto: [
-        "Load an example, or press “Try with my numbers.”",
+        "Load an example or press “Try with my numbers.”",
         "Enter the {{arv}} and an honest repair estimate.",
-        "Set the rule your investor buyers use. Many use the {{rule70}}, some go higher in competitive markets.",
-        "Enter your target fee and the price you agreed with the seller.",
-        "Check whether your contract price fits under your {{mao}}, and what {{earnest}} you’d have at risk."
+        "Set the buyer’s rule. Many use the {{rule70}}.",
+        "Enter your target fee and contract price.",
+        "Check if your price fits under your {{mao}} and what {{earnest}} is at risk."
       ],
       examples: [
         { id: "jordan", name: "Jordan", title: "Jordan, a part-time rideshare driver in Georgia",
@@ -294,10 +294,10 @@ var L = {
           v: { arv: 380000, repairs: 60000, buyerPct: 75, fee: 12000, contract: 215000, earnest: 2000 }, state: "AZ" }
       ],
       guide: [
-        { tier: "free", h: "How a wholesale deal works", b: "You sign a purchase contract with a seller. Then you either {{assignment|assign}} the contract to an {{endbuyer}} for an {{assignfee}}, or do a {{doubleclose}}. The end buyer brings the money and closes on the house." },
-        { tier: "free", h: "Where the fee comes from", b: "Your fee is the gap between what you agreed to pay the seller and what an investor will pay. Investors work backward from {{arv|ARV}} and repairs, so the {{mao}} sets your ceiling." },
-        { tier: "free", h: "Be upfront with sellers", b: "Tell sellers plainly that you may assign the contract or sell it to another buyer. Make sure the contract allows assignment, and only put down {{earnest}} you can afford to lose." },
-        { tier: "free", h: "Rules vary by state", b: "Some states regulate wholesaling or require a license, especially for marketing a property you don’t own yet. Check your state’s current rules before you start." }
+        { tier: "free", h: "How a wholesale deal works", b: "You sign a contract with a seller, then {{assignment|assign}} it to an {{endbuyer}} for an {{assignfee}}, or do a {{doubleclose}}." },
+        { tier: "free", h: "Where the fee comes from", b: "Your fee is the gap between your contract price and what an investor pays. The {{mao}} sets your ceiling." },
+        { tier: "free", h: "Be upfront with sellers", b: "Tell sellers you may assign the contract. Make sure it allows assignment. Only put down {{earnest}} you can afford to lose." },
+        { tier: "free", h: "Rules vary by state", b: "Some states regulate wholesaling or require a license. Check your state’s rules first." }
       ],
       faq: [
         { q: "Is wholesaling legal?", a: "It depends on the state and on how it’s done. Some states regulate it or require a license. Check your state’s current rules and talk with a local real estate attorney." },
@@ -315,11 +315,11 @@ var L = {
       keyPoints: ["Look up HUD Fair Market Rent by county or ZIP.", "The tenant pays part of the rent; the housing authority pays the rest.", "Units must pass inspection and rent approval.", "You still screen tenants yourself."],
       intro: "The Housing Choice Voucher program, often called Section 8, helps families pay rent in private homes. A local {{pha}} pays part of the rent straight to the landlord. This guide is for owners and future landlords who want to understand how it works and what rent levels look like in their area.",
       howto: [
-        "Load an example, or press “Try with my numbers.”",
-        "Pick your state, then your county or town. Or enter a ZIP code.",
-        "Choose the number of bedrooms.",
-        "Read the {{fmr}} and the typical {{paystd}} range. In metro areas a ZIP code also shows the {{safmr}}.",
-        "Optionally enter your monthly costs to compare. The housing authority decides the actual rent."
+        "Load an example or press “Try with my numbers.”",
+        "Pick your state, then county or town, or enter a ZIP.",
+        "Choose bedrooms.",
+        "Read the {{fmr}} and {{paystd}} range.",
+        "Optionally add monthly costs to compare."
       ],
       examples: [
         { id: "denise", name: "Denise", title: "Denise, a retired teacher in Ohio",
@@ -330,10 +330,10 @@ var L = {
           v: { st: "TX", place: "Harris County", beds: 2, costs: 1300 } }
       ],
       guide: [
-        { tier: "free", h: "How the money works", b: "The tenant usually pays around 30% of their adjusted income toward rent. The {{pha}} pays the rest, up to its {{paystd}}, directly to you under a {{hap}}. Those are the {{tenantshare}} and the housing authority’s share." },
-        { tier: "free", h: "Fair Market Rent", b: "Each year HUD publishes {{fmr}} by area and bedroom count. Housing authorities usually set payment standards between 90% and 110% of it. Some metro areas use {{safmr}} by ZIP code." },
-        { tier: "free", h: "Inspection and rent approval", b: "Before the lease starts, the unit has to pass an {{inspection}}, and the rent has to pass {{rentreason}}: it must be in line with similar units nearby. Repairs flagged at inspection have to be fixed." },
-        { tier: "free", h: "You still screen tenants", b: "You choose your tenant and screen them the same way you screen anyone else. Some states and cities don’t allow landlords to turn people away because they use a {{voucher}}, so check your local rules." }
+        { tier: "free", h: "How the money works", b: "The tenant usually pays about 30% of adjusted income. The {{pha}} pays the rest, up to its {{paystd}}, directly to you." },
+        { tier: "free", h: "Fair Market Rent", b: "HUD publishes {{fmr}} yearly by area and bedrooms. Payment standards are usually 90% to 110% of it." },
+        { tier: "free", h: "Inspection and rent approval", b: "The unit must pass an {{inspection}}, and rent must pass {{rentreason}}. Flagged repairs must be fixed." },
+        { tier: "free", h: "You still screen tenants", b: "You choose and screen tenants as usual. Some places ban refusing {{voucher}} holders, so check local rules." }
       ],
       faq: [
         { q: "Will I get the full Fair Market Rent?", a: "Not necessarily. The housing authority approves a rent based on its payment standard and what similar units rent for. FMR is a reference point." },
@@ -404,21 +404,21 @@ var L = {
       crumb: "Deal Sourcing", h1: "Deal Sourcing",
       lead: "Where investors find properties, and what each way really costs.",
       keyPoints: ["Pick one or two sources and work them every week.", "Each source trades money, time and competition.", "Log every lead and follow up politely.", "Run the numbers before you make an offer."],
-      intro: "A “deal” usually means a property you can buy at a price that leaves room for repairs, costs and profit or cash flow. Good deals are rarely listed at that price, so investors look in several places. Each source trades money, time and competition differently.",
+      intro: "A “deal” is a property priced low enough to leave room for repairs, costs and profit. Good deals are rarely listed that way, so investors look in several places.",
       sections: [
-        { h: "Driving for dollars", b: "You drive or walk neighborhoods and note houses that look vacant or neglected: overgrown yards, boarded windows, piled-up mail. Then you look up the owner and reach out. <strong>Pros:</strong> cheap, and you see the property yourself. <strong>Cons:</strong> slow, many owners aren’t interested, and you must follow local rules on contacting people and on trespassing." },
-        { h: "MLS and agents", b: "The {{mls}} is where agents list homes for sale. An investor-friendly agent can set up alerts and point out price drops. <strong>Pros:</strong> clear information, photos and disclosures, and normal financing and inspections. <strong>Cons:</strong> the most competition, so deep discounts are rare. Look at days on market and price cuts." },
-        { h: "Wholesalers", b: "A wholesaler puts a property under contract and sells that contract to an investor for a fee. <strong>Pros:</strong> deals can come to you, sometimes below retail. <strong>Cons:</strong> the fee is built into the price, photos can hide problems, and you often get little time to inspect. Always run your own numbers and check the contract terms. See the <a href=\"/resources/wholesaling/\">Wholesaling guide</a>." },
-        { h: "Direct mail", b: "You mail letters or postcards to owners on a list, such as absentee owners, owners with long ownership or properties with code issues. <strong>Pros:</strong> you pick the audience and can repeat it. <strong>Cons:</strong> costs add up per letter, response rates are usually low, and marketing calls and texts are regulated, so check the rules before you contact anyone by phone." },
-        { h: "Probate", b: "When someone dies, their property may go through {{probate}}, the court process for settling an estate. Heirs sometimes want to sell quickly. <strong>Pros:</strong> less competition than the open market. <strong>Cons:</strong> slow court timelines, several heirs who must agree, and it involves grieving families, so be respectful and never pressure anyone. Rules differ by state." },
-        { h: "Expired listings", b: "An expired listing is a home that was listed with an agent but didn’t sell before the listing ended. <strong>Pros:</strong> the owner has already shown they want to sell. <strong>Cons:</strong> the owner may have an unrealistic price in mind or be tired of sales pitches, and access to this data often comes through an agent or paid service." }
+        { h: "Driving for dollars", b: "Drive or walk neighborhoods and note houses that look vacant or neglected. <strong>Pros:</strong> cheap, and you see it yourself. <strong>Cons:</strong> slow, and you must follow local rules on contact and trespassing." },
+        { h: "MLS and agents", b: "The {{mls}} is where agents list homes. <strong>Pros:</strong> clear info, photos, normal financing and inspections. <strong>Cons:</strong> the most competition, so deep discounts are rare." },
+        { h: "Wholesalers", b: "A wholesaler sells you a contract for a fee. <strong>Pros:</strong> deals can come to you. <strong>Cons:</strong> the fee is in the price, and inspection time is often short. See the <a href=\"/resources/wholesaling/\">Wholesaling guide</a>." },
+        { h: "Direct mail", b: "Mail letters to owners on a list, like absentee owners. <strong>Pros:</strong> you pick the audience. <strong>Cons:</strong> costs add up and response rates are usually low. Calls and texts are regulated." },
+        { h: "Probate", b: "After a death, heirs sometimes sell through {{probate}}. <strong>Pros:</strong> less competition. <strong>Cons:</strong> slow courts and several heirs. Be respectful; never pressure anyone." },
+        { h: "Expired listings", b: "A listing that ended without a sale. <strong>Pros:</strong> the owner already wanted to sell. <strong>Cons:</strong> price expectations may be unrealistic, and access often needs an agent or paid service." }
       ],
       steps: [
-        "Pick one or two sources that fit your time and budget, and work them every week.",
-        "Log every lead in the tracker below with its source and status.",
-        "Follow up politely. Most deals come from follow-up, not the first contact.",
-        "Run the numbers with the <a href=\"/resources/deal-calculator/\">Deal Calculator</a> before you make an offer.",
-        "Track which source actually produces deals, and drop the ones that don’t."
+        "Pick one or two sources that fit your time and budget. Work them weekly.",
+        "Log every lead in the tracker below.",
+        "Follow up politely. Most deals come from follow-up.",
+        "Run the numbers with the <a href=\"/resources/deal-calculator/\">Deal Calculator</a> before you offer.",
+        "Keep the sources that produce deals. Drop the rest."
       ],
       faq: [
         { q: "Which source is best for beginners?", a: "There isn’t one best source. Many beginners start with an agent and the MLS because the information is clear, and add one low-cost source like driving for dollars." },
@@ -433,14 +433,14 @@ var L = {
       lead: "What an LLC does and doesn’t do for a rental.",
       keyPoints: ["An LLC can help separate a rental from your personal finances.", "It is not a substitute for insurance.", "Moving a mortgaged property into an LLC can raise the due-on-sale clause.", "Talk to a CPA or attorney first."],
       notice: "General information, not legal or tax advice. LLC, tax and lending rules vary by state and by lender. Talk to a CPA or attorney before you form or transfer anything.",
-      intro: "An {{llc}} is a business entity formed under state law. Some landlords hold rentals in an LLC to separate the property from their personal finances. It can help in some situations and do little in others, and it is not a replacement for good insurance.",
+      intro: "An {{llc}} is a business entity formed under state law. Some landlords use one to separate a rental from personal finances. It helps in some cases and does little in others. It never replaces good insurance.",
       sections: [
-        { h: "When an LLC can help", b: "An LLC can keep the property’s contracts, bank account and records separate from your own, which can make bookkeeping cleaner. If it is set up and run properly, it may help limit your personal liability for some claims tied to the property. It can also make it easier to bring in partners." },
-        { h: "When an LLC doesn’t help much", b: "An LLC doesn’t protect you from your own negligence, and it doesn’t stop a lender from requiring a personal guarantee, which many do for small loans. Protection can be lost if you mix personal and business money or skip required filings. It also adds costs: state filing fees, annual reports, and sometimes extra taxes or fees depending on the state." },
-        { h: "Insurance comes first", b: "Liability insurance, such as a landlord policy and possibly an umbrella policy, is usually the first line of protection for a rental. An LLC is a second layer at most. Talk to an insurance agent about coverage that fits how the property is owned." },
-        { h: "The mortgage due-on-sale caveat", b: "Most mortgages have a {{dueonsale}} clause that lets the lender demand full repayment if the property is transferred. A federal law lets lenders enforce it, with some exceptions, such as certain transfers to a living trust where the borrower remains a beneficiary. Moving a mortgaged property into an LLC is not clearly covered by those exceptions. Some lenders don’t act, but some can. Ask your lender in writing and talk to an attorney before transferring." },
-        { h: "Financing and taxes", b: "Loans to an LLC can have different rates, down payments or requirements than loans to a person, and some lenders won’t lend to a new LLC at all. Taxes depend on how the LLC is set up and how many owners it has. A CPA can explain what applies to you." },
-        { h: "Talk to a CPA or attorney", b: "Before forming an LLC or moving a property into one, ask: What does it cost to form and keep up in my state? How will it be taxed? Will my lender or insurer have a problem with the transfer? What insurance should I carry either way?" }
+        { h: "When an LLC can help", b: "Keeps the property’s contracts, bank account and records separate. If set up and run properly, it may limit personal liability for some property claims. It can make partners easier." },
+        { h: "When an LLC doesn’t help much", b: "No protection from your own negligence. Lenders may still require a personal guarantee. Mixing money or skipping filings can lose the protection. It adds fees and annual reports." },
+        { h: "Insurance comes first", b: "Liability insurance, like a landlord policy and maybe an umbrella, is usually the first protection. An LLC is a second layer at most." },
+        { h: "The mortgage due-on-sale caveat", b: "Most mortgages have a {{dueonsale}} clause: the lender can demand full repayment after a transfer. Moving a mortgaged property into an LLC isn’t clearly exempt. Ask your lender in writing first." },
+        { h: "Financing and taxes", b: "LLC loans can have different rates or down payments, and some lenders won’t lend to a new LLC. Taxes depend on setup and number of owners." },
+        { h: "Talk to a CPA or attorney", b: "Ask: What does it cost in my state? How is it taxed? Will my lender or insurer object? What insurance should I carry either way?" }
       ],
       faq: [
         { q: "Do I need an LLC to own a rental?", a: "No. Many landlords own rentals in their own name and rely on insurance. Whether an LLC makes sense depends on your situation, state and lender." },
@@ -455,13 +455,13 @@ var L = {
       lead: "How tax sales work, what can go wrong, and what to check first.",
       keyPoints: ["Tax lien sales sell the debt; tax deed sales sell the property.", "Redemption periods can delay ownership or possession.", "Title problems and occupants are common risks.", "Rules vary by state and county; do your due diligence."],
       notice: "General information, not legal advice. Tax sale rules, redemption periods and deadlines vary widely by state and county. Check the county’s rules and talk to a local attorney or title company before bidding.",
-      intro: "When a property owner doesn’t pay property taxes, the local government can eventually sell the tax debt or the property to recover it. These sales are public auctions, often online. They can look cheap, but the risks are real.",
+      intro: "When an owner doesn’t pay property taxes, the local government may auction the tax debt or the property. They can look cheap, but the risks are real.",
       sections: [
-        { h: "Tax lien vs. tax deed", b: "In a {{taxlien}} sale, you buy a certificate for the unpaid taxes. You don’t own the property. If the owner pays the taxes plus interest and costs within the allowed time, you get your money back with interest set by law. If not, you may later be able to start a process to get the deed, depending on the state. In a {{taxdeed}} sale, the property itself is sold, usually after required notices and waiting periods." },
-        { h: "How auctions work", b: "Counties publish a list of properties or liens before the sale, with a date, deposit rules and payment deadlines. Bidding may raise the price, or in lien sales it may lower the interest rate. Winners usually must pay quickly, often by cashier’s check or wire, and some sales are final with no inspection period." },
-        { h: "Risk: redemption periods", b: "Owners, and sometimes others with an interest, may have a {{redemption}} period to pay what’s owed and keep or recover the property. In some places redemption is only possible before the sale; in others there is a period after it. Until it ends, you may not be able to take possession, insure or improve the property safely." },
-        { h: "Risk: title issues", b: "A tax deed doesn’t always give clean, insurable title. Some liens, like certain government liens, can survive, and mistakes in notice can lead to the sale being challenged. Many buyers need a quiet title action, a court process, before a title company will insure the property or a buyer will purchase it. That takes time and money." },
-        { h: "Risk: condition and occupancy", b: "You often can’t go inside before bidding, so the property may need major repairs. It may also be occupied by the owner or tenants. Removing occupants usually requires a legal process, which takes time and must follow local law." },
+        { h: "Tax lien vs. tax deed", b: "In a {{taxlien}} sale you buy the unpaid tax debt, not the property. If the owner pays, you get your money back plus interest set by law. In a {{taxdeed}} sale, the property itself is sold." },
+        { h: "How auctions work", b: "Counties post a list, a date, deposit rules and payment deadlines. Bidding can raise the price, or in lien sales lower the interest rate. Winners usually pay fast, and sales are often final." },
+        { h: "Risk: redemption periods", b: "Owners may have a {{redemption}} period to pay and keep the property, before or after the sale. Until it ends, possession can be uncertain." },
+        { h: "Risk: title issues", b: "A tax deed doesn’t always give clean, insurable title. Some liens survive, and notice mistakes can lead to challenges. A quiet title court action may be needed." },
+        { h: "Risk: condition and occupancy", b: "You often can’t go inside before bidding, so repairs may be major. Occupants usually need a legal process to remove, which takes time." },
         { h: "Due-diligence steps", b: "Get the county’s list and read its sale rules. Check the redemption rules for that state. Search the title or hire a title company to see other liens. Look up the property on the county assessor and GIS maps, and view it from the street without trespassing. Estimate repairs and other costs, then set a maximum bid and stick to it. Budget extra for legal work, cleanup and time." }
       ],
       faq: [

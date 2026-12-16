@@ -66,7 +66,7 @@ function html(key) {
     "</head>\n" + '<body data-page="' + key + '">\n' +
     '<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>\n' +
     '<div id="app">\n' + body + "\n</div>\n" +
-    '<script src="/resources/i18n/en.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/calc.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/render.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/app.js?v=' + BUILD + '"><\/script>\n' +
+    '<script src="/resources/i18n/en.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/calc.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/render.js?v=' + BUILD + '"><\/script>\n<script src="/resources/assets/app.js?v=' + BUILD + '"><\/script>\n<script src=\"/resources/assets/mobile.js?v=' + BUILD + '\" defer><\/script>\n' +
     (["sourcing", "llc", "taxdeeds", "packs"].indexOf(key) >= 0 ? '<script src="/resources/assets/extras.js?v=' + BUILD + '" defer><\/script>\n' : "") + (key === "hub" ? '<script src="/resources/assets/chart.js?v=' + BUILD + '" defer><\/script>\n<script src="/resources/assets/request.js?v=' + BUILD + '" defer><\/script>\n' : "") +
     "</body>\n</html>\n";
 }
