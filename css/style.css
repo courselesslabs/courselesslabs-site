@@ -270,3 +270,51 @@ h2{font-weight:800;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.12;margin-
 [data-size="mini"] .rates-name{font-size:.74rem}
 @media(max-width:520px){.rates-legend{gap:8px}.rates-name{font-size:.74rem;align-items:flex-start}.rates-name i{margin-top:7px}}
 .rates-mini{background:var(--glass);border:1px solid var(--line)}
+
+/* ---------- polish-v3 ---------- */
+.res-tile{position:relative;min-height:150px}
+.res-tile::after{content:"\2192";position:absolute;right:18px;bottom:16px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,90,31,.35);background:rgba(255,90,31,.08);color:var(--amber);font-size:.9rem;transition:background .2s,transform .2s}
+.res-tile:hover{transform:translateY(-4px);border-color:rgba(255,177,92,.5)}
+.res-tile:hover::after{background:var(--accent);color:var(--ink);transform:translateX(2px)}
+.res-tile span{padding-right:36px}
+.home-video{margin-top:28px}
+.home-video:not([hidden]){aspect-ratio:16/9;border-radius:var(--r);overflow:hidden}
+
+/* interactive chart */
+.rates-top{display:flex;justify-content:flex-end;margin-bottom:14px}
+.rates-ranges{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line-2);border-radius:999px;background:rgba(11,11,11,.35)}
+.rates-range{font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);background:none;border:0;border-radius:999px;padding:6px 12px;min-width:44px;min-height:34px;cursor:pointer}
+.rates-range:hover{color:var(--text)}
+.rates-range[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
+button.rates-chip{font:inherit;text-align:left;color:var(--text);background:none;border:1px solid transparent;border-radius:12px;padding:6px 8px;margin:-6px -8px;cursor:pointer;transition:opacity .15s,border-color .15s}
+button.rates-chip:hover{border-color:var(--line-2)}
+button.rates-chip[aria-pressed="false"]{opacity:.38}
+button.rates-chip[aria-pressed="false"] i{border-top-style:dotted}
+.rates-range:focus-visible,button.rates-chip:focus-visible,.rates-plot:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.rates-plot{position:relative;border-radius:12px;touch-action:pan-y;cursor:crosshair}
+.rates-cross{stroke:rgba(255,255,255,.45);stroke-width:1;stroke-dasharray:3 3}
+.rates-cdot{fill:var(--ink);stroke-width:2.5}
+.rates-cdot.s-mortgage30{stroke:var(--accent)}
+.rates-cdot.s-fedfunds{stroke:var(--amber)}
+.rates-cdot.s-cpi{stroke:var(--peach)}
+.rates-tip{position:absolute;z-index:5;pointer-events:none;min-width:190px;padding:10px 12px;border-radius:12px;background:rgba(16,16,16,.96);border:1px solid var(--line-2);box-shadow:0 12px 30px -12px rgba(0,0,0,.9);font-size:.82rem}
+.rates-tip[hidden]{display:none}
+.rates-tip-date{display:block;margin-bottom:6px;font-size:.8rem;color:var(--text)}
+.rates-tip-row{display:flex;align-items:center;gap:7px;color:var(--muted);line-height:1.6}
+.rates-tip-row i{width:14px;height:0;border-top:3px solid var(--accent);border-radius:2px;flex:none}
+.rates-tip-row.s-fedfunds i{border-top-color:var(--amber);border-top-style:dashed}
+.rates-tip-row.s-cpi i{border-top-color:var(--peach);border-top-style:dotted}
+.rates-tip-row span{flex:1}
+.rates-tip-row b{color:var(--text);font-variant-numeric:tabular-nums}
+.rates-hint{margin:6px 0 0;font-size:.76rem;color:var(--muted-2)}
+.rates.is-hover .rates-item strong{color:var(--amber)}
+
+/* polish-v3: home tiles 2x2 at mid widths, equal columns, no overflow */
+.res-row > li{display:flex;min-width:0}
+.res-tile{width:100%;min-width:0}
+.res-tile span{padding-right:0;padding-bottom:4px}
+@media(min-width:760px) and (max-width:1099px){.res-row{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.res-row{grid-template-columns:repeat(4,1fr)}}
+/* polish-v3: pin tile arrow top-right */
+.res-tile::after{top:22px;bottom:auto;right:20px}
+.res-tile span{padding-bottom:0}

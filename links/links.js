@@ -12,7 +12,7 @@
 */
 var LINKS = [
   { title: "Curb Appeal", sub: "In development — follow the build", href: "../curb-appeal/", icon: "house", thumb: "../images/curb-appeal-thumb-640.jpg", thumbAlt: "Concept art for Curb Appeal" },
-  { title: "Free resources", sub: "Real estate calculators and guides", href: "../resources/", icon: "calc" },
+  { title: "Resources", sub: "Calculators and guides by topic", href: "../resources/", icon: "calc" },
   { title: "Our website", sub: "courselesslabs.com", href: "../", icon: "globe" },
   { title: "Instagram", sub: "@courselesslabs", href: "https://www.instagram.com/courselesslabs/", icon: "instagram", external: true },
   // Un-hide X and YouTube once the accounts exist (set the real URL, then hidden: false).

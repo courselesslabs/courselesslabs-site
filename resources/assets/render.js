@@ -237,7 +237,7 @@ function toolPage(key, L, EN, ctx, langs, state) {
   var P = L.pages[key], PE = EN.pages[key], u = L.ui, c = { n: 0, used: {} };
   var h = "";
   h += pagebar(L, key, langs, P.crumb);
-  h += '<header class="res-hero"><p class="eyebrow">' + esc(u.free) + " · " + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + terms(P.lead || P.intro, L, c, EN) + "</p></header>";
+  h += '<header class="res-hero"><p class="eyebrow">' + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + terms(P.lead || P.intro, L, c, EN) + "</p></header>";
   if (P.notice) h += '<aside class="notice" role="note"><p>' + terms(P.notice, L, c, EN) + "</p></aside>";
   h += '<section class="sec calc-sec" id="calc" aria-labelledby="calc-h"><h2 id="calc-h" class="sr-only">' + esc(u.calcTitle) + '</h2>' +
     '<div class="tool-actions"><div class="ex-chips" role="group" aria-label="' + esc(u.examplesTitle) + '">' + P.examples.map(function (e, i) {
@@ -270,7 +270,7 @@ function hubCard(L, key, img) {
 }
 function soonCard(L, key) {
   var cd = L.hub.cards[key];
-  return '<li><div class="glass hub-card is-soon"><div><h4>' + esc(cd.t) + '</h4><span class="sr-only"> · ' + esc(L.ui.comingSoon) + "</span></div></div></li>";
+  return '<li><div class="glass hub-card is-soon"><div><h4>' + esc(cd.t) + '</h4><span class="soon-tag" aria-hidden="true">' + esc(L.ui.soonTag) + '</span><span class="sr-only"> · ' + esc(L.ui.comingSoon) + "</span></div></div></li>";
 }
 var NICHES = [
   { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8"], soon: ["sourcing", "llc", "taxdeeds"] },
@@ -282,7 +282,7 @@ var NICHES = [
 function hubPage(L, EN, ctx, langs) {
   var H = L.hub, u = L.ui;
   var h = pagebar(L, "hub", langs, null);
-  h += '<header class="res-hero"><p class="eyebrow">' + esc(u.free) + "</p><h1>" + esc(H.h1) + '</h1><p class="lead">' + esc(H.intro) + "</p></header>";
+  h += '<header class="res-hero"><p class="eyebrow">' + esc(u.eyebrowHub) + "</p><h1>" + esc(H.h1) + '</h1><p class="lead">' + esc(H.intro) + "</p></header>";
   h += '<div class="chips" role="group" aria-label="' + esc(H.filterLabel) + '"><button type="button" class="chip" data-niche="all" aria-pressed="true">' + esc(H.all) + "</button>" +
     NICHES.map(function (n) { return '<button type="button" class="chip" data-niche="' + n.id + '" aria-pressed="false">' + esc(H.niches[n.id]) + "</button>"; }).join("") + "</div>";
   NICHES.forEach(function (n) {

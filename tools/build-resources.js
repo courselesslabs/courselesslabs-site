@@ -10,11 +10,11 @@ const EN = require("../resources/i18n/en.js");
 const states = JSON.parse(fs.readFileSync(path.join(ROOT, "resources/data/states.json"), "utf8"));
 const LANGS = [{ code: "en", name: "English" }, { code: "es", name: "Español" }];
 const SITE = "https://courselesslabs.com";
-const BUILD = "20261216d";
+const BUILD = "20261216e";
 
 const ORG = { "@context": "https://schema.org", "@type": "Organization", name: "Courseless Labs", url: SITE + "/", logo: SITE + "/assets/icon-512.png",
   description: "An indie studio building simulators and apps that let you practice real-world investing before you risk real money.", slogan: "Be your own guru", sameAs: ["https://www.instagram.com/courselesslabs/"] };
-const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", name: "Courseless Labs", alternateName: "Courseless Labs — Be your own guru", url: SITE + "/",
+const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", name: "Courseless Labs", alternateName: "Courseless", url: SITE + "/",
   publisher: { "@type": "Organization", name: "Courseless Labs", url: SITE + "/" } };
 
 function ld(obj) { return '<script type="application/ld+json">\n' + JSON.stringify(obj, null, 2).replace(/</g, "\\u003c") + "\n<\/script>\n"; }
@@ -34,6 +34,7 @@ function extraLd(key) {
       step: P.howto.map((s, i) => ({ "@type": "HowToStep", position: i + 1, text: R.strip(s) })) });
     out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: P.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   }
+  if (R.PAGES[key] && R.PAGES[key].kind === "legal") crumbs.push({ "@type": "ListItem", position: 2, name: EN.pages[key].crumb || EN.pages[key].h1, item: SITE + R.PAGES[key].path });
   if (crumbs.length > 1) out.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs });
   return out;
 }
@@ -55,7 +56,7 @@ function html(key) {
     '<meta property="og:title" content="' + esc(m.title) + '">\n<meta property="og:description" content="' + esc(m.desc) + '">\n<meta property="og:url" content="' + url + '">\n' +
     '<meta property="og:image" content="' + SITE + '/assets/og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Courseless Labs — Be your own guru">\n' +
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(m.title) + '">\n<meta name="twitter:description" content="' + esc(m.desc) + '">\n<meta name="twitter:image" content="' + SITE + '/assets/og-image.png">\n<meta name="twitter:image:alt" content="Courseless Labs — Be your own guru">\n' +
-    '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="theme-color" content="#0B0B0B">\n' +
+    '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="theme-color" content="#0B0B0B">\n' +
     '<link rel="preload" href="/fonts/unbounded-var-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>\n' +
     '<link rel="stylesheet" href="/css/style.css?v=' + BUILD + '">\n<link rel="stylesheet" href="/resources/assets/resources.css?v=' + BUILD + '">\n' +
     "<script>try{var l=localStorage.getItem('cl-lang');if(l&&l!=='en'){document.documentElement.lang=l;document.documentElement.className+=' i18n-pending'}}catch(e){}<\/script>\n" +

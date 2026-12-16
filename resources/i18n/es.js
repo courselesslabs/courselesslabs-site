@@ -9,7 +9,7 @@ var L = {
     crumbResources: "Recursos",
     footerTag: "Sé tu propio gurú.",
     footerLinks: "Enlaces", footerDisclaimer: "Aviso legal", footerTerms: "Términos", footerPrivacy: "Privacidad",
-    free: "Gratis", comingSoon: "Próximamente", open: "Abrir",
+    free: "Gratis", eyebrowHub: "Recursos", comingSoon: "Próximamente", soonTag: "Pronto", open: "Abrir",
     tagCalculator: "Calculadora", tagGuide: "Guía", tagData: "Datos de HUD",
     howToTitle: "Cómo usarla",
     examplesTitle: "Ejemplos de la vida real",
@@ -137,10 +137,10 @@ var L = {
     tenantshare: { t: "parte del inquilino", d: "La parte de la renta que paga el inquilino, por lo general cerca del 30% de su ingreso ajustado. La autoridad de vivienda paga el resto." }
   },
   hub: {
-    title: "Calculadoras y guías gratis de inversión en bienes raíces",
-    desc: "Recursos gratis: calculadora de rentas, calculadora BRRRR, guía de wholesaling y calculadora de renta de Sección 8, en inglés y español.",
-    h1: "Recursos gratis",
-    intro: "Calculadoras y guías gratis. Elige un tema.",
+    title: "Calculadoras de bienes raíces: haz tú mismo las cuentas",
+    desc: "Calculadoras de rentas, flips, BRRRR, wholesaling y Sección 8 con resultados claros, y tasas hipotecarias en vivo. Sin registro ni llamadas de venta.",
+    h1: "Haz tú mismo las cuentas.",
+    intro: "Calculadoras y guías, por tema.",
     all: "Todo", filterLabel: "Filtrar por tema",
     niches: { realestate: "Bienes raíces", financing: "Financiamiento", dropshipping: "Dropshipping", sidebusiness: "Negocios extra", basics: "Conceptos básicos de inversión" },
     groupRE: "Bienes raíces",
@@ -167,8 +167,8 @@ var L = {
   },
   pages: {
     deal: {
-      title: "Calculadora de propiedades en renta (gratis, con flip)",
-      desc: "Calculadora gratis de propiedades en renta: flujo de efectivo, tasa de capitalización, rendimiento sobre efectivo, regla del 70% e impuestos de tu estado.",
+      title: "Calculadora de tratos: renta y flip en 60 segundos",
+      desc: "Ingresa precio y renta para ver flujo de efectivo, tasa de capitalización y retorno, con revisión de flip y veredicto claro. Sin registro.",
       crumb: "Calculadora de tratos",
       h1: "Calculadora de tratos",
       lead: "Revisa si una casa funciona para rentar o para un flip.",
@@ -205,8 +205,8 @@ var L = {
       terms: null
     },
     brrrr: {
-      title: "Calculadora BRRRR y guía de la estrategia (gratis)",
-      desc: "Calculadora BRRRR gratis: comprar, remodelar, rentar, refinanciar y repetir. Mira el efectivo que queda en el trato y el flujo después de refinanciar.",
+      title: "Calculadora BRRRR: cuánto efectivo recuperas al refinanciar",
+      desc: "Calcula comprar, remodelar, rentar, refinanciar y repetir: efectivo que queda, lo que recuperas al refinanciar y flujo después, con veredicto claro.",
       crumb: "Estrategia BRRRR",
       h1: "Estrategia BRRRR",
       lead: "Mira cuánto efectivo podría devolverte un refinanciamiento.",
@@ -240,8 +240,8 @@ var L = {
       terms: null
     },
     wholesaling: {
-      title: "Cómo funciona el wholesaling inmobiliario, con calculadora",
-      desc: "Cómo funciona el wholesaling en bienes raíces, en palabras sencillas: contratos, cuotas de cesión, depósitos y MAO, con calculadora de oferta máxima.",
+      title: "Calculadora de wholesaling: tu oferta máxima y comisión",
+      desc: "Entiende cómo funciona el wholesaling y calcula tu oferta máxima y tu comisión de cesión en palabras sencillas. Sin registro ni llamadas de venta.",
       crumb: "Guía de wholesaling",
       h1: "Guía de wholesaling",
       lead: "Mira tu oferta máxima y la cuota que deja un trato.",
@@ -276,8 +276,8 @@ var L = {
       terms: null
     },
     section8: {
-      title: "Renta de Sección 8 por condado o código postal (HUD)",
-      desc: "Consulta la Renta Justa de Mercado de HUD por condado o código postal y número de recámaras, con una guía sencilla de Sección 8 para arrendadores.",
+      title: "Calculadora de renta Sección 8: renta HUD por zona",
+      desc: "Consulta la Renta Justa de Mercado de HUD por condado o código postal y recámaras, con una guía sencilla de Sección 8 para arrendadores. Sin registro.",
       crumb: "Guía de Sección 8",
       h1: "Guía de Sección 8",
       lead: "Consulta la renta justa de mercado de HUD por condado o código postal.",
@@ -311,8 +311,8 @@ var L = {
       terms: null
     },
     disclaimer: {
-      title: "Aviso legal | Courseless Labs",
-      desc: "Los recursos y simuladores de Courseless Labs son solo educativos y no son asesoría financiera, legal, fiscal ni de inversión.",
+      title: "Aviso legal: solo educativo, no es asesoría financiera",
+      desc: "Las calculadoras, guías y simuladores de Courseless Labs son solo educativos y no son asesoría financiera, legal, fiscal ni de inversión.",
       h1: "Aviso legal",
       sections: [
         { h: "Educación, no asesoría", b: "Todo lo que hay en este sitio, incluidos nuestros simuladores, calculadoras, guías y ejemplos, es solo educativo. No es asesoría financiera, legal, fiscal ni de inversión, ni una recomendación para comprar, vender o conservar ninguna propiedad o inversión." },
@@ -324,10 +324,10 @@ var L = {
     },
     terms: {
       title: "Términos de uso | Courseless Labs",
-      desc: "Los términos, en lenguaje sencillo, para usar el sitio, los recursos gratis y las calculadoras de Courseless Labs.",
+      desc: "Los términos, en lenguaje sencillo, para usar el sitio, las calculadoras y las guías de Courseless Labs.",
       h1: "Términos de uso",
       sections: [
-        { h: "Uso del sitio", b: "Puedes usar nuestros recursos gratis para tu propio aprendizaje. Por favor, no copies el sitio ni revendas su contenido." },
+        { h: "Uso del sitio", b: "Puedes usar nuestros recursos para tu propio aprendizaje. Por favor, no copies el sitio ni revendas su contenido." },
         { h: "Sin asesoría", b: "El sitio es solo educativo y no es asesoría financiera, legal, fiscal ni de inversión. Lee nuestro <a href=\"/disclaimer/\">aviso legal</a>." },
         { h: "Sin garantía", b: "El sitio y sus calculadoras se ofrecen “tal cual”. Intentamos que sean precisos, pero no garantizamos que estén completos, al día o libres de errores." },
         { h: "Límite de responsabilidad", b: "En la medida en que la ley lo permita, Courseless Labs no se hace responsable de pérdidas ni de decisiones tomadas con base en este sitio." },
@@ -336,7 +336,7 @@ var L = {
       ]
     },
     privacy: {
-      title: "Privacidad | Courseless Labs",
+      title: "Privacidad: tus números se quedan en tu navegador",
       desc: "Cómo maneja Courseless Labs la privacidad: las calculadoras funcionan en tu navegador y nada de lo que escribes se guarda ni se nos envía.",
       h1: "Privacidad",
       sections: [

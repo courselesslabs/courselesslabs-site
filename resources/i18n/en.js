@@ -15,7 +15,7 @@ var L = {
     crumbResources: "Resources",
     footerTag: "Be your own guru.",
     footerLinks: "Links", footerDisclaimer: "Disclaimer", footerTerms: "Terms", footerPrivacy: "Privacy",
-    free: "Free", comingSoon: "Coming soon", open: "Open",
+    free: "Free", eyebrowHub: "Resources", comingSoon: "Coming soon", soonTag: "Soon", open: "Open",
     tagCalculator: "Calculator", tagGuide: "Guide", tagData: "HUD data",
     howToTitle: "How to use this",
     examplesTitle: "Real-world examples",
@@ -143,10 +143,10 @@ var L = {
     tenantshare: { t: "tenant share", d: "The part of the rent the tenant pays, usually around 30% of their adjusted income, with the housing authority paying the rest." }
   },
   hub: {
-    title: "Free Real Estate Investing Calculators and Guides",
-    desc: "Free real estate tools: a rental deal calculator, BRRRR calculator, wholesaling guide and Section 8 rent calculator, in English and Spanish.",
-    h1: "Free resources",
-    intro: "Free calculators and guides. Pick a topic.",
+    title: "Real Estate Calculators: Run the Numbers Yourself",
+    desc: "Rental, flip, BRRRR, wholesaling and Section 8 calculators with plain-English results, plus live mortgage rates. No signup, no sales call.",
+    h1: "Run the numbers yourself.",
+    intro: "Calculators and guides, by topic.",
     all: "All", filterLabel: "Filter by topic",
     niches: { realestate: "Real Estate", financing: "Financing", dropshipping: "Dropshipping", sidebusiness: "Side Business", basics: "Investing Basics" },
     groupRE: "Real Estate",
@@ -173,8 +173,8 @@ var L = {
   },
   pages: {
     deal: {
-      title: "Rental Property Deal Calculator (Free, with Flip Check)",
-      desc: "Free rental property calculator: cash flow, cap rate, cash-on-cash return and the 70% rule max offer, plus a flip check and your state’s tax rate.",
+      title: "Deal Calculator: Rental and Flip Numbers in 60 Seconds",
+      desc: "Enter a price and rent to see cash flow, cap rate and cash-on-cash, plus a flip check and a plain-English verdict. No signup, no sales call.",
       crumb: "Deal Calculator",
       h1: "Deal Calculator",
       lead: "Check if a house works as a rental or a flip.",
@@ -211,8 +211,8 @@ var L = {
       terms: ["arv", "rehab", "cashflow", "noi", "caprate", "coc", "rule70", "mao", "closing", "vacancy", "househack", "equity"]
     },
     brrrr: {
-      title: "BRRRR Calculator and Strategy Guide (Free)",
-      desc: "Free BRRRR calculator: buy, rehab, rent, refinance, repeat. See cash left in the deal, refinance cash-out and cash flow after the refi.",
+      title: "BRRRR Calculator: See Your Cash Back After the Refi",
+      desc: "Run buy, rehab, rent, refinance, repeat: cash left in the deal, refinance cash-out and cash flow after the refi, with a plain-English verdict.",
       crumb: "BRRRR Strategy",
       h1: "BRRRR strategy",
       lead: "See how much cash a refinance could give back.",
@@ -246,8 +246,8 @@ var L = {
       terms: ["arv", "ltv", "rehab", "hardmoney", "refinance", "cashout", "seasoning", "equity", "cashflow", "coc", "closing", "vacancy"]
     },
     wholesaling: {
-      title: "How Wholesaling Real Estate Works, Plus MAO Calculator",
-      desc: "How wholesaling real estate works in plain English: contracts, assignment fees, earnest money and MAO, plus a free calculator for your max offer and fee.",
+      title: "Wholesaling Calculator: Your Max Offer and Fee",
+      desc: "See how wholesaling works and find your highest offer and assignment fee in plain English. No signup, no sales call. Know your numbers before you bid.",
       crumb: "Wholesaling Guide",
       h1: "Wholesaling guide",
       lead: "See your highest offer and the fee a deal leaves.",
@@ -282,8 +282,8 @@ var L = {
       terms: ["wholesaling", "assignment", "assignfee", "endbuyer", "doubleclose", "earnest", "mao", "arv", "rule70"]
     },
     section8: {
-      title: "Section 8 Rent Calculator by County or ZIP (HUD FMR)",
-      desc: "See HUD Fair Market Rent by county or ZIP and bedroom count, plus a plain-English Section 8 guide for landlords: vouchers, inspections and HAP.",
+      title: "Section 8 Rent Calculator: HUD Rent by County or ZIP",
+      desc: "Look up HUD Fair Market Rent by county or ZIP and bedroom count, with a plain-English Section 8 guide for landlords. No signup, no sales call.",
       crumb: "Section 8 Guide",
       h1: "Section 8 guide",
       lead: "Look up HUD Fair Market Rent by county or ZIP.",
@@ -317,8 +317,8 @@ var L = {
       terms: ["voucher", "pha", "hap", "fmr", "safmr", "paystd", "rentreason", "inspection", "tenantshare"]
     },
     disclaimer: {
-      title: "Disclaimer | Courseless Labs",
-      desc: "Courseless Labs resources and simulators are educational only and are not financial, legal, tax or investment advice.",
+      title: "Disclaimer: Educational Only, Not Financial Advice",
+      desc: "Courseless Labs calculators, guides and simulators are educational only and are not financial, legal, tax or investment advice.",
       h1: "Disclaimer",
       sections: [
         { h: "Education, not advice", b: "Everything on this site, including our simulators, calculators, guides and examples, is for education only. It is not financial, legal, tax or investment advice, and it isn’t a recommendation to buy, sell or hold any property or investment." },
@@ -330,10 +330,10 @@ var L = {
     },
     terms: {
       title: "Terms of Use | Courseless Labs",
-      desc: "The plain-language terms for using the Courseless Labs website, free resources and calculators.",
+      desc: "The plain-language terms for using the Courseless Labs website, calculators and guides.",
       h1: "Terms of use",
       sections: [
-        { h: "Using this site", b: "You can use our free resources for your own learning. Please don’t copy the site or resell its content." },
+        { h: "Using this site", b: "You can use our resources for your own learning. Please don’t copy the site or resell its content." },
         { h: "No advice", b: "The site is educational only and is not financial, legal, tax or investment advice. See our <a href=\"/disclaimer/\">disclaimer</a>." },
         { h: "No warranty", b: "The site and its calculators are provided “as is.” We try to keep them accurate, but we don’t guarantee that they are complete, current or error-free." },
         { h: "Limit of liability", b: "To the extent the law allows, Courseless Labs isn’t responsible for losses or decisions made based on this site." },
@@ -342,8 +342,8 @@ var L = {
       ]
     },
     privacy: {
-      title: "Privacy Policy | Courseless Labs",
-      desc: "How Courseless Labs handles privacy: calculators run in your browser, and nothing you enter is stored or sent to us.",
+      title: "Privacy Policy: Your Numbers Stay in Your Browser",
+      desc: "How Courseless Labs handles privacy: calculators run in your browser, and nothing you enter is stored or sent to us. No signup needed.",
       h1: "Privacy",
       sections: [
         { h: "Calculators run in your browser", b: "Everything you type into our calculators stays in your browser. We don’t store it and don’t send it anywhere." },

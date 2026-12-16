@@ -5,12 +5,12 @@
      - Federal funds effective rate: Federal Reserve via FRED series FEDFUNDS (monthly average)
      - CPI inflation, year over year: BLS CPI-U, all urban consumers, seasonally adjusted, via FRED series CPIAUCSL (monthly)
    Run from the repo root: node tools/update-rates.js
-   Used by .github/workflows/update-rates.yml once a day. Keeps the last 5 years. */
+   Used by .github/workflows/update-rates.yml once a day. Keeps the full history so the chart can show 1Y, 5Y, 10Y and Max. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const OUT = path.join(__dirname, "..", "resources", "data", "rates.json");
-const YEARS = 5;
+const YEARS = 0; // 0 = full history (the chart offers 1Y, 5Y, 10Y and Max)
 
 async function series(id) {
   const url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + id;
@@ -42,8 +42,7 @@ function since(rows, start) { return rows.filter((r) => r[0] >= start); }
     if (prev) yoy.push([d, r2((v / prev - 1) * 100)]);
   }
   const last = [mort, ff, yoy].map((s) => s[s.length - 1][0]).sort()[0];
-  const startY = Number(last.slice(0, 4)) - YEARS;
-  const start = startY + last.slice(4);
+  const start = YEARS ? (Number(last.slice(0, 4)) - YEARS) + last.slice(4) : "0000";
   const pack = (rows, freq) => {
     const pts = since(rows, start);
     const l = rows[rows.length - 1];
