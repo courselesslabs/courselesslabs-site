@@ -471,3 +471,4 @@ a.hub-card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .src-list{margin:0;padding-left:18px;display:grid;gap:6px}
 .src-list a,.src-line a{color:var(--amber)}
 .chart{max-width:760px}
+@media(max-width:767px){.mpanel>.sec,.mpanel>.tracker{padding-top:0;margin-top:0}.mpanel>.sec>h2{margin-top:0}.mpanel>.learn{padding-top:0}.mpanel>details.learn>summary{padding-top:4px}}

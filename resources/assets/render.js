@@ -145,6 +145,7 @@ function results(key, L, v, extra) {
     out += '<div class="r-group"><h3>' + esc(R.rental) + "</h3>" + big(esc(R.cashFlow), F.money(d.cashFlowMonthly) + '<small>' + U.perMonth + "</small>", sign(d.cashFlowMonthly)) +
       "<dl>" + row(esc(R.capRate), F.pct(d.capRate)) + row(esc(R.coc), F.pct(d.cashOnCash)) + row(esc(R.noi), F.money(d.noiYear) + U.perYear) +
       row(esc(R.payment), F.money(d.payment) + U.perMonth) + row(esc(R.opex), F.money(d.opexMonthly) + U.perMonth) + row(esc(R.cashIn), F.money(d.cashIn)) + "</dl></div>";
+    out += '<figure class="viz chart" data-cfchart></figure>';
     out += '<div class="r-group"><h3>' + esc(R.flipT) + "</h3><dl>" + row(esc(R.mao), F.money(d.mao)) + row(esc(R.flipProfit), '<span class="' + sign(d.flip.profit) + '">' + F.money(d.flip.profit) + "</span>") +
       row(esc(R.flipRoi), F.pct(d.flip.roi)) + row(esc(R.flipCosts), F.money(d.flip.holding + d.flip.selling)) + "</dl></div>";
     var cf = d.cashFlowMonthly;
@@ -193,6 +194,8 @@ function s8results(L, v, x) {
   if (costs > 0) { var m = Calc.section8Margin(main, costs); out += row(esc(R.margin), '<span class="' + sign(m) + '">' + F.money(m) + "</span>"); }
   out += "</dl>" + (x.multi ? '<p class="r-note">' + esc(fill(R.s8MultiArea, { area: a.name })) + "</p>" : "") + "</div>";
   if (costs > 0) { var mm = main - costs; out += '<div class="verdict"><h3>' + esc(R.verdict) + "</h3><p>" + fill(V.s8Margin, { m: F.abs(mm), dir: mm >= 0 ? V.above : V.below }) + "</p></div>"; }
+  var series = x.zip && x.safmr ? x.safmr : a.fmr;
+  if (series && series.length) out += '<figure class="viz chart" data-fmrchart data-vals="' + esc(series.slice(0, 5).join(",")) + '" data-area="' + esc(a.name) + '" data-zip="' + (x.zip && x.safmr ? "1" : "") + '" data-bed="' + b + '"></figure>';
   out += '<p class="r-source">' + esc(fill(R.s8Source, { fy: x.fy || 2027, start: (x.fy || 2027) - 1 })) + ' <a href="https://www.huduser.gov/portal/datasets/fmr.html" target="_blank" rel="noopener">huduser.gov</a></p>';
   return out + '<p class="disc-small">' + esc(U.disclaimerSmall) + "</p>";
 }
@@ -478,7 +481,10 @@ function viz(key, L) {
     var labs = es ? [["Impuestos sin pagar", ""], ["Subasta", "gravamen o escritura"], ["Rescate", "varía por estado"], ["Escritura", "revisa el título"]] : [["Unpaid taxes", ""], ["Auction", "lien or deed"], ["Redemption", "varies by state"], ["Deed", "check title"]];
     body = arrow + labs.map(function (l, i) { return box(8 + i * 172, 14, 140, l[0], l[1]); }).join("") +
       [0, 1, 2].map(function (i) { var x = 148 + i * 172; return '<line x1="' + x + '" y1="40" x2="' + (x + 28) + '" y2="40" stroke="#FF5A1F" stroke-width="2" marker-end="url(#ah)"/>'; }).join("");
-    return fig(t, '<svg viewBox="0 0 684 80" role="img" aria-label="' + esc(t) + '">' + body + "</svg>");
+    var tl = fig(t, '<svg viewBox="0 0 684 80" role="img" aria-label="' + esc(t) + '">' + body + "</svg>");
+    var lh = es ? ["", "Venta de gravamen", "Venta de escritura"] : ["", "Lien sale", "Deed sale"];
+    var lr = es ? [["Qué compras", "La deuda de impuestos", "La propiedad"], ["Si el dueño paga", "Recuperas tu dinero más interés", "No aplica igual; revisa el rescate"], ["Riesgo principal", "Esperar el pago o el proceso", "Título, ocupación y estado"]] : [["What you buy", "The tax debt", "The property"], ["If the owner pays", "You get your money back plus interest", "Not the same; check redemption"], ["Main risk", "Waiting for payment or the process", "Title, occupancy and condition"]];
+    return tl + fig(es ? "Gravamen vs. escritura" : "Lien vs. deed", '<div class="cmp"><table><thead><tr>' + lh.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" + lr.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>");
   }
   if (key === "llc") {
     t = es ? "¿Ayuda una LLC?" : "Does an LLC help?";
@@ -518,9 +524,14 @@ function fig(t, inner) { return '<figure class="viz" data-viz><figcaption>' + es
 /* sources accordion + data chart */
 var SRCL = {
   hud: ["HUD User: Fair Market Rents", "HUD User: Rentas Justas de Mercado", "https://www.huduser.gov/portal/datasets/fmr.html"],
-  acs: ["U.S. Census Bureau: American Community Survey", "Oficina del Censo de EE. UU.: Encuesta sobre la Comunidad Estadounidense", "https://www.census.gov/programs-surveys/acs"]
+  acs: ["U.S. Census Bureau: American Community Survey", "Oficina del Censo de EE. UU.: Encuesta sobre la Comunidad Estadounidense", "https://www.census.gov/programs-surveys/acs"],
+  irsllc: ["IRS: Limited liability company (LLC)", "IRS: Compañía de responsabilidad limitada (LLC)", "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc"],
+  irsbs: ["IRS: Business structures", "IRS: Estructuras de negocio", "https://www.irs.gov/businesses/small-businesses-self-employed/business-structures"],
+  sba: ["SBA: Choose a business structure", "SBA: Elegir una estructura de negocio", "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure"],
+  tx: ["Texas Comptroller: Property tax (example state tax-sale rules)", "Contraloría de Texas: Impuesto predial (ejemplo de reglas estatales de ventas fiscales)", "https://comptroller.texas.gov/taxes/property-tax/"],
+  mi: ["Michigan tax-sale info (example state)", "Información de ventas fiscales de Michigan (ejemplo estatal)", "https://tax-sale.info/"]
 };
-var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: [], taxdeeds: [] };
+var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: ["irsllc", "irsbs", "sba"], taxdeeds: ["tx", "mi"] };
 function sourcesBox(key, L) {
   var list = SRCMAP[key]; if (!list || !list.length) return "";
   var es = L.code === "es";

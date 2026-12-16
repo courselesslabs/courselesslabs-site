@@ -104,6 +104,7 @@ function build() {
   select(want || (active && panels[active] ? active : tabs[0]), false);
 }
 function tabForHash(h, root) {
+  root = root || app.querySelector(".wrap.res.mtabs-on"); if (!root) return null;
   h = (h || "").replace(/^#/, ""); if (!h) return null;
   if (ORDER.indexOf(h) >= 0 && root.querySelector('.mpanel[data-panel="' + h + '"]')) return h;
   var el = document.getElementById(h); if (!el) return null;
@@ -340,4 +341,53 @@ function draw() {
 }
 new MutationObserver(function () { setTimeout(draw, 0); }).observe(app, { childList: true });
 document.addEventListener("DOMContentLoaded", draw); window.addEventListener("load", draw); draw();
+})();
+
+/* ---------- charts: HUD FMR by bedroom (Section 8), cash-flow breakdown (Deal calc) ---------- */
+(function () {
+"use strict";
+var app = document.getElementById("app"); if (!app) return;
+function es() { return document.documentElement.lang === "es"; }
+function money(n) { return (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US"); }
+function fmr() {
+  app.querySelectorAll("[data-fmrchart]").forEach(function (f) {
+    if (f.__done) return; f.__done = true;
+    var vals = f.getAttribute("data-vals").split(",").map(Number), bed = Number(f.getAttribute("data-bed")) || 0;
+    var labs = es() ? ["Estudio", "1 rec.", "2 rec.", "3 rec.", "4 rec."] : ["Studio", "1 BR", "2 BR", "3 BR", "4 BR"];
+    var W = 600, H = 260, B = 40, T = 26, max = Math.max.apply(null, vals) || 1, bw = 80, gap = (W - 40 - bw * 5) / 4;
+    var zip = f.getAttribute("data-zip") === "1";
+    var title = (es() ? (zip ? "Renta Justa de Mercado por código postal, por recámaras" : "Renta Justa de Mercado por recámaras") : (zip ? "Small Area Fair Market Rent by bedrooms" : "Fair Market Rent by bedrooms")) + ": " + f.getAttribute("data-area");
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + title.replace(/"/g, "") + '. ' + vals.map(function (v, i) { return labs[i] + " " + money(v); }).join(", ") + '">';
+    vals.forEach(function (v, i) {
+      var h = v / max * (H - B - T), x = 20 + i * (bw + gap), y = H - B - h;
+      s += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="8" fill="' + (i === bed ? "#FF5A1F" : "#5a3a2c") + '"/>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (y - 7) + '" text-anchor="middle" fill="#F5F3EE" font-size="15" font-weight="700">' + money(v) + "</text>";
+      s += '<text x="' + (x + bw / 2) + '" y="' + (H - B + 24) + '" text-anchor="middle" fill="#BDBAB3" font-size="14">' + labs[i] + "</text>";
+    });
+    f.innerHTML = '<figcaption>' + title.replace(/</g, "") + "</figcaption>" + s + '</svg><p class="muted small src-line">' + (es() ? "Fuente: HUD, Rentas Justas de Mercado. La barra naranja es el número de recámaras elegido." : "Source: HUD Fair Market Rents. The orange bar is the selected bedroom count.") + ' <a href="https://www.huduser.gov/portal/datasets/fmr.html" target="_blank" rel="noopener">huduser.gov</a></p>';
+  });
+}
+function cf() {
+  var f = app.querySelector("[data-cfchart]"), C = window.CLCalc;
+  if (!f || !C) return;
+  var v = {};
+  app.querySelectorAll(".calc-form [name]").forEach(function (el) { v[el.name] = el.value; });
+  var d = C.deal(v), rent = Number(v.rent) || 0;
+  var rows = [[es() ? "Renta" : "Rent", rent, "#FF5A1F"], [es() ? "Gastos operativos" : "Operating costs", d.opexMonthly, "#FFB15C"], [es() ? "Pago del préstamo" : "Loan payment", d.payment, "#FFD2B0"], [es() ? "Flujo de efectivo" : "Cash flow", d.cashFlowMonthly, d.cashFlowMonthly < 0 ? "#8a8a8a" : "#4CC38A"]];
+  var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r[1]); })) || 1;
+  var W = 600, rh = 46, L = 170, s = '<svg viewBox="0 0 ' + W + " " + (rh * rows.length + 8) + '" role="img" aria-label="' + (es() ? "Desglose mensual: " : "Monthly breakdown: ") + rows.map(function (r) { return r[0] + " " + money(r[1]); }).join(", ") + '">';
+  rows.forEach(function (r, i) {
+    var y = 8 + i * rh, w = Math.abs(r[1]) / max * (W - L - 110);
+    s += '<text x="' + (L - 10) + '" y="' + (y + 24) + '" text-anchor="end" fill="#F5F3EE" font-size="15">' + r[0] + "</text>";
+    s += '<rect x="' + L + '" y="' + (y + 6) + '" width="' + Math.max(2, w) + '" height="26" rx="6" fill="' + r[2] + '"/>';
+    s += '<text x="' + (L + Math.max(2, w) + 8) + '" y="' + (y + 25) + '" fill="#F5F3EE" font-size="15" font-weight="700">' + money(r[1]) + "</text>";
+  });
+  f.innerHTML = '<figcaption>' + (es() ? "A dónde va tu renta (mensual) · Según tus datos" : "Where your rent goes (monthly) · Based on your inputs") + "</figcaption>" + s + "</svg>";
+}
+function run() { fmr(); cf(); }
+var pend = false;
+new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; run(); }, 0); }).observe(app, { childList: true, subtree: true });
+app.addEventListener("input", function () { setTimeout(cf, 0); });
+app.addEventListener("click", function () { setTimeout(cf, 0); });
+document.addEventListener("DOMContentLoaded", run); window.addEventListener("load", run); run();
 })();

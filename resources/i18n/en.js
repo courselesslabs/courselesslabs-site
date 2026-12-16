@@ -201,35 +201,35 @@ var L = {
       h1: "Deal Calculator",
       lead: "Check if a house works as a rental or a flip.",
       keyPoints: ["Enter price, rehab, value and rent to see the numbers.", "See cash flow, cap rate and cash-on-cash for a rental.", "Check a flip with the 70% rule.", "Load an example, then try your own numbers."],
-      intro: "Run the numbers on a house before you make an offer. Enter the price, rent and costs, and see whether it works as a rental or a flip. It’s for anyone looking at their first or fifth property who wants to understand the math, not just trust someone else’s spreadsheet.",
+      intro: "Enter price, rent and costs to see if a house works as a rental or a flip.",
       howto: [
-        "Start with one of the examples below, or press “Try with my numbers.”",
-        "Enter the price, {{rehab}} budget, {{arv}} and the rent you expect.",
-        "Fill in taxes, insurance and the other costs. Pick your state below to see a typical property tax rate there.",
-        "Set the financing: down payment, rate and term. Use 100% down for an all-cash purchase.",
-        "Read the results and the plain-English summary, then change one number at a time to see what matters most."
+        "Load an example or press “Try with my numbers.”",
+        "Enter price, {{rehab}}, {{arv}} and expected rent.",
+        "Add taxes, insurance and other costs. Pick your state for a typical tax rate.",
+        "Set down payment, rate and term. Use 100% down for all cash.",
+        "Read the results, then change one number at a time."
       ],
       examples: [
         { id: "maya", name: "Maya", title: "Maya, an ER nurse in Ohio with $15k saved",
-          story: "Maya works nights at a hospital near Dayton and has about $15,000 saved. She’s looking at a small two-bedroom house listed at $78,000 that needs some paint and a new water heater. A local bank will lend with 15% down. She wants to know if the rent would cover everything, including a cushion for {{vacancy}} and repairs.",
+          story: "Maya has about $15,000 saved and is eyeing a $78,000 two-bedroom that needs paint and a water heater. A bank offers 15% down. Will rent cover everything, including {{vacancy}} and repairs?",
           v: { price: 78000, closingPct: 2.5, rehab: 1500, arv: 92000, rent: 1150, taxesYear: 1000, insuranceYear: 1000, vacancyPct: 8, managementPct: 8, repairsPct: 8, otherMonthly: 0, downPct: 15, ratePct: 7.5, termYears: 30, holdMonths: 4, sellingPct: 8 }, state: "OH" },
         { id: "luisana", name: "Luis and Ana", title: "Luis and Ana, house hacking a duplex in Texas",
-          story: "Luis drives for a delivery company and Ana is a dental assistant in San Antonio. They want to {{househack|house hack}}: buy a $300,000 duplex with a low-down-payment loan, live in one side and rent the other for $1,400. A negative cash flow here isn’t a loss in the usual sense. It’s roughly what living there would cost them, so they compare it with the $1,650 they pay in rent today.",
+          story: "Luis and Ana want to {{househack|house hack}}: buy a $300,000 duplex, live in one side and rent the other for $1,400. They compare any shortfall with the $1,650 rent they pay now.",
           v: { price: 300000, closingPct: 3, rehab: 0, arv: 300000, rent: 1400, taxesYear: 5400, insuranceYear: 2400, vacancyPct: 5, managementPct: 0, repairsPct: 5, otherMonthly: 190, downPct: 3.5, ratePct: 6.75, termYears: 30, holdMonths: 6, sellingPct: 8 }, state: "TX" },
         { id: "derek", name: "Derek", title: "Derek, a contractor in Indiana weighing a flip",
-          story: "Derek does remodeling work outside Indianapolis. He found a dated three-bedroom for $120,000 and thinks $35,000 of work would make it worth about $205,000. He’s deciding whether to flip it or keep it as a rental, so he checks both and the {{rule70}}.",
+          story: "Derek found a dated three-bedroom for $120,000. About $35,000 of work could make it worth $205,000. Flip or rent? He checks both and the {{rule70}}.",
           v: { price: 120000, closingPct: 3, rehab: 35000, arv: 205000, rent: 1650, taxesYear: 1500, insuranceYear: 1400, vacancyPct: 5, managementPct: 8, repairsPct: 5, otherMonthly: 0, downPct: 20, ratePct: 9.5, termYears: 30, holdMonths: 5, sellingPct: 8 }, state: "IN" }
       ],
       guide: [
-        { tier: "free", h: "Cash flow comes first", b: "{{cashflow|Cash flow}} is the rent left after every cost and the loan payment. Leaving room for {{vacancy}}, repairs and management, even if you plan to do them yourself, keeps the estimate honest." },
-        { tier: "free", h: "Cap rate vs. cash-on-cash", b: "The {{caprate}} compares {{noi}} with what the property costs, as if you paid cash. The {{coc}} looks at your actual cash and your loan. A deal can have a fine cap rate and a weak cash-on-cash return if the loan is expensive." },
-        { tier: "free", h: "The 70% rule for flips", b: "The {{rule70}} is a quick filter: {{arv|ARV}} × 70% minus repairs. It leaves about 30% for {{closing}}, holding costs, selling costs and profit. It’s a starting point, not a law of nature." },
-        { tier: "free", h: "Where estimates go wrong", b: "The most common misses are rehab budgets, rent that’s too optimistic, and property taxes that jump after a sale. Check recent rentals and sales nearby, and get quotes before you rely on a number." }
+        { tier: "free", h: "Cash flow comes first", b: "{{cashflow|Cash flow}} is rent left after every cost and the loan payment. Leave room for {{vacancy}}, repairs and management." },
+        { tier: "free", h: "Cap rate vs. cash-on-cash", b: "The {{caprate}} compares {{noi}} with cost, as if you paid cash. {{coc}} looks at your cash and loan. A good cap rate can hide a weak cash-on-cash return." },
+        { tier: "free", h: "The 70% rule for flips", b: "The {{rule70}}: {{arv|ARV}} × 70% minus repairs. It leaves about 30% for {{closing}}, holding, selling costs and profit." },
+        { tier: "free", h: "Where estimates go wrong", b: "Common misses: rehab budgets, optimistic rent, and taxes that jump after a sale. Check local comps and get quotes." }
       ],
       faq: [
-        { q: "What is a good cash-on-cash return?", a: "There’s no single right number. It depends on your goals, the area and the risk. The calculator shows the number so you can compare deals with each other." },
-        { q: "How is cap rate calculated here?", a: "Net operating income for a year divided by the purchase price plus rehab. The loan payment is left out on purpose." },
-        { q: "Does this include appreciation or tax benefits?", a: "No. It only looks at cash coming in and going out, so it’s easier to compare deals without guessing about the future." }
+        { q: "What is a good cash-on-cash return?", a: "There’s no single right number. Use it to compare deals." },
+        { q: "How is cap rate calculated here?", a: "Yearly net operating income divided by price plus rehab, excluding the loan." },
+        { q: "Does this include appreciation or tax benefits?", a: "No. It only tracks cash in and out." }
       ],
       terms: ["arv", "rehab", "cashflow", "noi", "caprate", "coc", "rule70", "mao", "closing", "vacancy", "househack", "equity"]
     },
@@ -240,7 +240,7 @@ var L = {
       h1: "BRRRR strategy",
       lead: "See how much cash a refinance could give back.",
       keyPoints: ["BRRRR: buy, rehab, rent, refinance, repeat.", "See how much cash a refinance could give back.", "See cash flow after the refinance.", "Test a lower value to see how sensitive the plan is."],
-      intro: "BRRRR stands for buy, rehab, rent, refinance, repeat. You buy a house that needs work, fix it up, rent it out, then {{refinance}} based on the higher value to pull some of your cash back out for the next one. This page is for anyone who has heard the term and wants to see how the numbers actually move.",
+      intro: "BRRRR: buy, rehab, rent, refinance, repeat. Fix up a house, rent it, then {{refinance}} on the higher value to pull cash out.",
       howto: [
         "Load an example or press “Try with my numbers.”",
         "Enter purchase price, {{rehab}} budget and timeline.",
@@ -250,10 +250,10 @@ var L = {
       ],
       examples: [
         { id: "keisha", name: "Keisha", title: "Keisha, a mail carrier in Tennessee",
-          story: "Keisha has been delivering mail in Memphis for twelve years and saved about $50,000. She found a worn-out three-bedroom for $85,000. A short-term lender will cover 90% of the price at 11% interest while she spends about $30,000 on a new roof, flooring and a kitchen. She expects it to be worth around $150,000 afterward and to rent for $1,450.",
+          story: "Keisha saved about $50,000 and found a worn three-bedroom for $85,000. A short-term lender covers 90% while she spends $30,000 on repairs. She expects about $150,000 afterward and $1,450 rent.",
           v: { price: 85000, closingPct: 2, shortLoanPct: 90, shortRatePct: 11, rehabMonths: 4, rehab: 30000, holdingMonthly: 250, arv: 150000, ltvPct: 75, refiRatePct: 7.25, refiTermYears: 30, refiCostPct: 3, rent: 1450, taxesYear: 1700, insuranceYear: 1500, vacancyPct: 6, managementPct: 9, repairsPct: 6, otherMonthly: 0 }, state: "TN" },
         { id: "tompriya", name: "Tom and Priya", title: "Tom and Priya, paying cash in Pennsylvania",
-          story: "Tom is a high school teacher and Priya is a pharmacist outside Pittsburgh. They’re buying a $110,000 house with cash and putting $45,000 into it over five months. A lender has said it could refinance at 70% of the new value. They want to know how much cash they’d get back and what the rental would earn after that.",
+          story: "Tom and Priya buy a $110,000 house with cash and put in $45,000. A lender may refinance at 70% of the new value. How much cash comes back?",
           v: { price: 110000, closingPct: 2, shortLoanPct: 0, shortRatePct: 0, rehabMonths: 5, rehab: 45000, holdingMonthly: 400, arv: 190000, ltvPct: 70, refiRatePct: 7, refiTermYears: 30, refiCostPct: 3, rent: 1600, taxesYear: 3400, insuranceYear: 1300, vacancyPct: 5, managementPct: 9, repairsPct: 6, otherMonthly: 0 }, state: "PA" }
       ],
       guide: [
@@ -263,9 +263,9 @@ var L = {
         { tier: "free", h: "Repeat, carefully", b: "Returned cash can fund the next deal, but the new loan and payment are bigger. Left-in {{equity}} is your cushion." }
       ],
       faq: [
-        { q: "What does “cash left in the deal” mean?", a: "Everything you spent to buy, fix and hold the property, minus the cash the refinance gives back. If it’s zero or less, the refinance returned all of your cash." },
-        { q: "What loan-to-value should I use?", a: "Use what a lender has actually quoted you. If you don’t have a quote, try a few values and see how much the result changes." },
-        { q: "Is BRRRR risky?", a: "It can be. The plan depends on the appraisal, the rehab staying on budget, and rates when you refinance. Run the numbers with cautious assumptions." }
+        { q: "What does “cash left in the deal” mean?", a: "Everything spent to buy, fix and hold it, minus cash returned by the refinance." },
+        { q: "What loan-to-value should I use?", a: "Use a lender’s quote. If you don’t have one, try a few values." },
+        { q: "Is BRRRR risky?", a: "It can be. It depends on the appraisal, rehab budget and rates." }
       ],
       terms: ["arv", "ltv", "rehab", "hardmoney", "refinance", "cashout", "seasoning", "equity", "cashflow", "coc", "closing", "vacancy"]
     },
@@ -276,8 +276,8 @@ var L = {
       h1: "Wholesaling guide",
       lead: "See your highest offer and the fee a deal leaves.",
       keyPoints: ["A wholesaler contracts a property, then assigns the contract for a fee.", "Find your highest offer and the fee a deal leaves.", "Be upfront with sellers about assigning.", "Rules vary by state."],
-      intro: "{{wholesaling|Wholesaling}} means putting a property under contract with a seller, then passing that contract to an investor for a fee instead of buying the house yourself. It’s often pitched as a no-money way to start. This guide explains how it actually works, where it goes wrong, and how to check whether a deal leaves room for everyone.",
-      notice: "Some states regulate wholesaling or require a real estate license for some or all of it, and the rules change. Check your state’s current rules, for example with your state’s real estate commission, before you market a property you don’t own.",
+      intro: "{{wholesaling|Wholesaling}}: put a property under contract, then pass the contract to an investor for a fee.",
+      notice: "Some states regulate wholesaling or require a license, and rules change. Check your state’s current rules before marketing a property you don’t own.",
       howto: [
         "Load an example or press “Try with my numbers.”",
         "Enter the {{arv}} and an honest repair estimate.",
@@ -287,10 +287,10 @@ var L = {
       ],
       examples: [
         { id: "jordan", name: "Jordan", title: "Jordan, a part-time rideshare driver in Georgia",
-          story: "Jordan drives rideshare in Atlanta and is learning wholesaling on the side. A retired owner wants to sell a house that needs about $45,000 of work. Similar fixed-up homes sell for about $240,000. Jordan has the house under contract for $108,000 with $1,000 of {{earnest}}, and investors he knows buy at 70% of ARV minus repairs.",
+          story: "Jordan has a fixer under contract for $108,000. Fixed-up homes sell near $240,000.",
           v: { arv: 240000, repairs: 45000, buyerPct: 70, fee: 10000, contract: 108000, earnest: 1000 }, state: "GA" },
         { id: "rosa", name: "Rosa", title: "Rosa, checking a deal in Arizona",
-          story: "Rosa works in a call center in Phoenix. She agreed to $215,000 with a seller whose house needs $60,000 of work and could be worth $380,000. Buyers in her area pay up to 75% of ARV minus repairs. She wants a $12,000 fee and finds out whether the math leaves room for it.",
+          story: "Rosa agreed to $215,000 on a house worth about $380,000 fixed up. Does her $12,000 fee fit?",
           v: { arv: 380000, repairs: 60000, buyerPct: 75, fee: 12000, contract: 215000, earnest: 2000 }, state: "AZ" }
       ],
       guide: [
@@ -300,9 +300,9 @@ var L = {
         { tier: "free", h: "Rules vary by state", b: "Some states regulate wholesaling or require a license. Check your state’s rules first." }
       ],
       faq: [
-        { q: "Is wholesaling legal?", a: "It depends on the state and on how it’s done. Some states regulate it or require a license. Check your state’s current rules and talk with a local real estate attorney." },
-        { q: "What is MAO in wholesaling?", a: "Maximum allowable offer: the highest price you can agree with a seller and still leave room for the investor’s costs and profit, plus your fee." },
-        { q: "What happens to my earnest money?", a: "That depends on the contract. If you can’t close or assign and the contract doesn’t protect you, you may lose it." }
+        { q: "Is wholesaling legal?", a: "It depends on the state. Some regulate it or require a license. Check current rules." },
+        { q: "What is MAO in wholesaling?", a: "Maximum allowable offer: the most you can pay the seller and still leave room for the buyer and your fee." },
+        { q: "What happens to my earnest money?", a: "It depends on the contract. You may lose it if you can’t close or assign." }
       ],
       terms: ["wholesaling", "assignment", "assignfee", "endbuyer", "doubleclose", "earnest", "mao", "arv", "rule70"]
     },
@@ -313,7 +313,7 @@ var L = {
       h1: "Section 8 guide",
       lead: "Look up HUD Fair Market Rent by county or ZIP.",
       keyPoints: ["Look up HUD Fair Market Rent by county or ZIP.", "The tenant pays part of the rent; the housing authority pays the rest.", "Units must pass inspection and rent approval.", "You still screen tenants yourself."],
-      intro: "The Housing Choice Voucher program, often called Section 8, helps families pay rent in private homes. A local {{pha}} pays part of the rent straight to the landlord. This guide is for owners and future landlords who want to understand how it works and what rent levels look like in their area.",
+      intro: "Section 8 helps families pay rent in private housing. A local {{pha}} pays part of the rent directly to the landlord.",
       howto: [
         "Load an example or press “Try with my numbers.”",
         "Pick your state, then county or town, or enter a ZIP.",
@@ -323,10 +323,10 @@ var L = {
       ],
       examples: [
         { id: "denise", name: "Denise", title: "Denise, a retired teacher in Ohio",
-          story: "Denise inherited her late aunt’s three-bedroom house in Cuyahoga County. Between taxes, insurance and upkeep it costs her about $1,150 a month to own. A neighbor rents to voucher holders, and Denise wants to see what rent level HUD uses for a three-bedroom there.",
+          story: "Denise inherited a three-bedroom in Cuyahoga County. Owning it costs about $1,150 a month. What rent level does HUD use there?",
           v: { st: "OH", place: "Cuyahoga County", beds: 3, costs: 1150 } },
         { id: "andre", name: "Andre", title: "Andre, a warehouse supervisor in Texas",
-          story: "Andre owns a two-bedroom condo in Harris County that he’s moving out of. His mortgage, HOA and insurance come to about $1,300 a month. He’s deciding whether to rent it out and wants to understand the Section 8 numbers first.",
+          story: "Andre is moving out of his two-bedroom condo in Harris County, which costs about $1,300 a month. Should he rent it out?",
           v: { st: "TX", place: "Harris County", beds: 2, costs: 1300 } }
       ],
       guide: [
@@ -336,9 +336,9 @@ var L = {
         { tier: "free", h: "You still screen tenants", b: "You choose and screen tenants as usual. Some places ban refusing {{voucher}} holders, so check local rules." }
       ],
       faq: [
-        { q: "Will I get the full Fair Market Rent?", a: "Not necessarily. The housing authority approves a rent based on its payment standard and what similar units rent for. FMR is a reference point." },
-        { q: "Who pays what?", a: "The tenant pays their share, often around 30% of adjusted income, and the housing authority pays the rest to you each month under the HAP contract." },
-        { q: "Where does this data come from?", a: "HUD’s published Fair Market Rents. The fiscal year is shown under the result, along with a link to HUD’s dataset." }
+        { q: "Will I get the full Fair Market Rent?", a: "Not necessarily. The housing authority approves rent using its payment standard and similar units." },
+        { q: "Who pays what?", a: "The tenant pays a share, often about 30% of adjusted income. The housing authority pays you the rest." },
+        { q: "Where does this data come from?", a: "HUD’s published Fair Market Rents, linked under the result." }
       ],
       terms: ["voucher", "pha", "hap", "fmr", "safmr", "paystd", "rentreason", "inspection", "tenantshare"]
     },
@@ -404,7 +404,7 @@ var L = {
       crumb: "Deal Sourcing", h1: "Deal Sourcing",
       lead: "Where investors find properties, and what each way really costs.",
       keyPoints: ["Pick one or two sources and work them every week.", "Each source trades money, time and competition.", "Log every lead and follow up politely.", "Run the numbers before you make an offer."],
-      intro: "A “deal” is a property priced low enough to leave room for repairs, costs and profit. Good deals are rarely listed that way, so investors look in several places.",
+      intro: "A “deal” is priced low enough to leave room for repairs, costs and profit.",
       sections: [
         { h: "Driving for dollars", b: "Drive or walk neighborhoods and note houses that look vacant or neglected. <strong>Pros:</strong> cheap, and you see it yourself. <strong>Cons:</strong> slow, and you must follow local rules on contact and trespassing." },
         { h: "MLS and agents", b: "The {{mls}} is where agents list homes. <strong>Pros:</strong> clear info, photos, normal financing and inspections. <strong>Cons:</strong> the most competition, so deep discounts are rare." },
@@ -421,9 +421,9 @@ var L = {
         "Keep the sources that produce deals. Drop the rest."
       ],
       faq: [
-        { q: "Which source is best for beginners?", a: "There isn’t one best source. Many beginners start with an agent and the MLS because the information is clear, and add one low-cost source like driving for dollars." },
-        { q: "Is it legal to contact owners directly?", a: "Usually yes, but rules on calls, texts, mail and door-knocking vary by place. Check local rules, respect do-not-call requests, and never mislead anyone about who you are." },
-        { q: "Does the tracker send my leads anywhere?", a: "No. The tracker saves only in your own browser. Clearing browser data removes it." }
+        { q: "Which source is best for beginners?", a: "No single best source. Many start with the MLS and add a low-cost source like driving for dollars." },
+        { q: "Is it legal to contact owners directly?", a: "Usually yes, but rules on calls, texts, mail and door-knocking vary. Check local rules and respect do-not-call requests." },
+        { q: "Does the tracker send my leads anywhere?", a: "No. It saves only in your browser." }
       ]
     },
     llc: {
@@ -432,8 +432,8 @@ var L = {
       crumb: "LLC Basics", h1: "LLC Basics",
       lead: "What an LLC does and doesn’t do for a rental.",
       keyPoints: ["An LLC can help separate a rental from your personal finances.", "It is not a substitute for insurance.", "Moving a mortgaged property into an LLC can raise the due-on-sale clause.", "Talk to a CPA or attorney first."],
-      notice: "General information, not legal or tax advice. LLC, tax and lending rules vary by state and by lender. Talk to a CPA or attorney before you form or transfer anything.",
-      intro: "An {{llc}} is a business entity formed under state law. Some landlords use one to separate a rental from personal finances. It helps in some cases and does little in others. It never replaces good insurance.",
+      notice: "General information, not legal or tax advice. Rules vary by state and lender. Talk to a CPA or attorney first.",
+      intro: "An {{llc}} is a state business entity some landlords use to separate a rental from personal finances. It never replaces insurance.",
       sections: [
         { h: "When an LLC can help", b: "Keeps the property’s contracts, bank account and records separate. If set up and run properly, it may limit personal liability for some property claims. It can make partners easier." },
         { h: "When an LLC doesn’t help much", b: "No protection from your own negligence. Lenders may still require a personal guarantee. Mixing money or skipping filings can lose the protection. It adds fees and annual reports." },
@@ -443,9 +443,9 @@ var L = {
         { h: "Talk to a CPA or attorney", b: "Ask: What does it cost in my state? How is it taxed? Will my lender or insurer object? What insurance should I carry either way?" }
       ],
       faq: [
-        { q: "Do I need an LLC to own a rental?", a: "No. Many landlords own rentals in their own name and rely on insurance. Whether an LLC makes sense depends on your situation, state and lender." },
-        { q: "Can I move my mortgaged rental into an LLC?", a: "You can try, but the due-on-sale clause may allow the lender to call the loan. Ask the lender and an attorney first." },
-        { q: "Does an LLC replace insurance?", a: "No. Insurance is usually the first protection. An LLC is not a substitute for it." }
+        { q: "Do I need an LLC to own a rental?", a: "No. Many own rentals in their own name and rely on insurance." },
+        { q: "Can I move my mortgaged rental into an LLC?", a: "Maybe. The due-on-sale clause may let the lender call the loan. Ask the lender and an attorney first." },
+        { q: "Does an LLC replace insurance?", a: "No. Insurance comes first." }
       ]
     },
     taxdeeds: {
@@ -453,21 +453,21 @@ var L = {
       desc: "How tax deed and lien auctions work, risks like title problems, redemption periods and occupied homes, and due-diligence steps. Rules vary by state.",
       crumb: "Tax Deeds & Liens", h1: "Tax Deeds & Liens",
       lead: "How tax sales work, what can go wrong, and what to check first.",
-      keyPoints: ["Tax lien sales sell the debt; tax deed sales sell the property.", "Redemption periods can delay ownership or possession.", "Title problems and occupants are common risks.", "Rules vary by state and county; do your due diligence."],
-      notice: "General information, not legal advice. Tax sale rules, redemption periods and deadlines vary widely by state and county. Check the county’s rules and talk to a local attorney or title company before bidding.",
-      intro: "When an owner doesn’t pay property taxes, the local government may auction the tax debt or the property. They can look cheap, but the risks are real.",
+      keyPoints: ["Lien sales sell the debt; deed sales sell the property.", "Redemption periods can delay ownership or possession.", "Title problems and occupants are common risks.", "Rules vary by state and county."],
+      notice: "General information, not legal advice. Rules vary by state and county. Check county rules and talk to an attorney or title company before bidding.",
+      intro: "When an owner doesn’t pay property taxes, the government may auction the tax debt or the property. The risks are real.",
       sections: [
         { h: "Tax lien vs. tax deed", b: "In a {{taxlien}} sale you buy the unpaid tax debt, not the property. If the owner pays, you get your money back plus interest set by law. In a {{taxdeed}} sale, the property itself is sold." },
         { h: "How auctions work", b: "Counties post a list, a date, deposit rules and payment deadlines. Bidding can raise the price, or in lien sales lower the interest rate. Winners usually pay fast, and sales are often final." },
         { h: "Risk: redemption periods", b: "Owners may have a {{redemption}} period to pay and keep the property, before or after the sale. Until it ends, possession can be uncertain." },
         { h: "Risk: title issues", b: "A tax deed doesn’t always give clean, insurable title. Some liens survive, and notice mistakes can lead to challenges. A quiet title court action may be needed." },
         { h: "Risk: condition and occupancy", b: "You often can’t go inside before bidding, so repairs may be major. Occupants usually need a legal process to remove, which takes time." },
-        { h: "Due-diligence steps", b: "Get the county’s list and read its sale rules. Check the redemption rules for that state. Search the title or hire a title company to see other liens. Look up the property on the county assessor and GIS maps, and view it from the street without trespassing. Estimate repairs and other costs, then set a maximum bid and stick to it. Budget extra for legal work, cleanup and time." }
+        { h: "Due-diligence steps", b: "Follow the steps below." }
       ],
       faq: [
-        { q: "Are tax sale properties always cheap?", a: "No. Bidding can push prices up, and repairs, legal costs, liens and time can erase the discount." },
-        { q: "Do I own the property right after winning?", a: "Not always. Redemption rights, paperwork and title issues can delay ownership or possession. Rules vary by state." },
-        { q: "Should I get professional help?", a: "For title and legal questions, yes. A local real estate attorney or title company can review a property before or after a sale." }
+        { q: "Are tax sale properties always cheap?", a: "No. Bidding, repairs, legal costs and liens can erase the discount." },
+        { q: "Do I own the property right after winning?", a: "Not always. Redemption, paperwork and title issues can delay it." },
+        { q: "Should I get professional help?", a: "For title and legal questions, yes. Ask a local attorney or title company." }
       ]
     }
   },
