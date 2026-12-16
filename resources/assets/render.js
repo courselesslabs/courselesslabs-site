@@ -340,7 +340,7 @@ function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
   if (!c) return "";
   return '<aside class="glass pack-card" aria-label="' + esc(K.cardLink) + '"><div><p class="pack-card-t">' + esc(c.t) + '</p><p class="pack-card-p">' + esc(c.p) + '</p><p class="muted small">' + esc(K.cardNote) + '</p></div>' +
-    '<a class="btn btn-outline btn-sm" href="/packs/">' + esc(K.cardLink) + ' <span aria-hidden="true">→</span></a></aside>';
+    '<a class="btn btn-outline btn-sm" href="/packs/#' + esc(c.tier || "") + '">' + esc(K.cardLink) + ' <span aria-hidden="true">→</span></a></aside>';
 }
 function tracker(L) {
   var u = L.ui2;
@@ -374,7 +374,7 @@ function guidePage(key, L, EN, langs) {
 function packsPage(L, langs) {
   var K = L.packs;
   var h = pagebar(L, "packs", langs, null);
-  h += '<header class="res-hero"><p class="eyebrow">' + esc(K.priceNote) + "</p><h1>" + esc(K.h1) + '</h1><p class="lead">' + esc(K.lead) + '</p><p class="muted">' + esc(K.intro) + "</p></header>";
+  h += '<header class="res-hero"><p class="eyebrow">' + esc(K.priceNote) + "</p><h1>" + esc(K.h1) + '</h1><p class="lead">' + esc(K.lead) + '</p><p class="muted">' + esc(K.intro) + "</p>" + (K.compare ? '<p class="pack-compare">' + esc(K.compare) + "</p>" : "") + "</header>";
   h += '<ul class="pack-grid">' + K.items.map(function (p) {
     var id = "pk-" + p.id;
     return '<li class="glass pack" id="' + esc(p.id) + '"><p class="pack-tag">' + esc(p.tag) + '</p><h2>' + esc(p.name) + '</h2><p class="pack-price">' + esc(p.price) + '</p><p class="muted">' + esc(p.d) + "</p>" +
