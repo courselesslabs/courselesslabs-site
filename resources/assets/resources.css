@@ -518,3 +518,8 @@ a.hub-card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:767px){.fin-cmp{display:none}.fin-type-cards{display:flex}.fin-type-cards>li{flex:0 0 86%}.fin-type-cards .fin-dl>div{flex-direction:column;gap:2px}.fin-type-cards .fin-dl dd{white-space:normal;font-weight:500;text-align:left}.fin-type-cards .fin-dl dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}}
 @media(max-width:374px){.hub-grid.is-live .hub-card h3{font-size:.8rem}}
 @media(max-width:767px){.hub-grid.is-live .hub-card .hub-d{padding-right:0}}
+
+/* hero illustrations */
+.hero-art{margin:18px 0 6px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0B0B0B;max-width:860px}
+.hero-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center}
+@media (max-width:767px){.hero-art{margin:14px 0 4px;border-radius:14px}.hero-art img{height:200px;aspect-ratio:auto}}
