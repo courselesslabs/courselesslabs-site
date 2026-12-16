@@ -263,6 +263,23 @@ function glossaryList(L, ctx, EN, keys) {
     list.map(function (x) { return '<div id="g-' + x[0] + '"><dt>' + esc(x[1].t) + "</dt><dd>" + esc(x[1].d) + "</dd></div>"; }).join("") + "</dl></div>";
 }
 
+
+/* Hero illustrations (decorative banner under the page title). */
+var HEROES = {
+  hub: { img: "hub", en: "Illustration: a magnifying glass and a calculator over a blueprint-style house and a cardboard shipping box.", es: "Ilustración: una lupa y una calculadora sobre una casa dibujada como plano y una caja de cartón." },
+  re: { img: "realestate", en: "Illustration: a house drawn as an orange blueprint, with a floor-plan sheet and a calculator.", es: "Ilustración: una casa dibujada como plano naranja, con una hoja de plano y una calculadora." },
+  ds: { img: "dropshipping", en: "Illustration: an open shipping box beside stacked coins and receipt strips.", es: "Ilustración: una caja de envío abierta junto a pilas de monedas y tiras de recibos." },
+  fin: { img: "financing", en: "Illustration: a house and a stack of coins balanced on a seesaw.", es: "Ilustración: una casa y una pila de monedas en equilibrio sobre un balancín." },
+  packs: { img: "packs", en: "Illustration: open boxes arranged from small to large, like nested tiers.", es: "Ilustración: cajas abiertas ordenadas de menor a mayor, como niveles anidados." },
+  flags: { img: "redflags", en: "Illustration: a megaphone with a small warning flag.", es: "Ilustración: un megáfono con una pequeña bandera de advertencia." }
+};
+var HERO_FOR = { hub: "hub", deal: "re", brrrr: "re", wholesaling: "re", section8: "re", sourcing: "re", llc: "re", taxdeeds: "re", dscalc: "ds", fincalc: "fin", packs: "packs", dsflags: "flags", finflags: "flags" };
+function heroArt(key, L) {
+  var id = HERO_FOR[key]; if (!id) return "";
+  var H = HEROES[id], alt = (L && L.code === "es") ? H.es : H.en;
+  return '<figure class="hero-art"><img src="/assets/img/heroes/' + H.img + '.webp" srcset="/assets/img/heroes/' + H.img + '-800.webp 800w, /assets/img/heroes/' + H.img + '.webp 1280w" sizes="(min-width: 900px) 860px, calc(100vw - 32px)" width="1280" height="720" alt="' + esc(alt) + '" decoding="async" fetchpriority="high"></figure>';
+}
+
 /* ---------- pages ---------- */
 function learn(id, title, body) {
   return '<details class="learn" id="' + id + '"><summary><span>' + title + '</span></summary><div class="learn-body">' + body + "</div></details>";
@@ -272,6 +289,7 @@ function toolPage(key, L, EN, ctx, langs, state) {
   var h = "";
   h += pagebar(L, key, langs, P.crumb);
   h += '<header class="res-hero"><p class="eyebrow">' + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + terms(P.lead || P.intro, L, c, EN) + "</p></header>";
+  h += heroArt(key, L);
   h += keyPoints(P, L);
   if (P.notice) h += callout(terms(P.notice, L, c, EN));
   h += '<section class="sec calc-sec" id="calc" aria-labelledby="calc-h"><h2 id="calc-h" class="sr-only">' + esc(u.calcTitle) + '</h2>' +
@@ -346,6 +364,7 @@ function hubPage(L, EN, ctx, langs) {
   var H = L.hub, u = L.ui;
   var h = pagebar(L, "hub", langs, null);
   h += '<header class="res-hero"><p class="eyebrow">' + esc(u.eyebrowHub) + "</p><h1>" + esc(H.h1) + '</h1><p class="lead">' + esc(H.intro) + "</p></header>";
+  h += heroArt("hub", L);
   h += '<div class="chips" role="group" aria-label="' + esc(H.filterLabel) + '"><button type="button" class="chip" data-niche="all" aria-pressed="true">' + esc(H.all) + "</button>" +
     NICHES.map(function (n) { return '<button type="button" class="chip" data-niche="' + n.id + '" aria-pressed="false">' + esc(H.niches[n.id]) + "</button>"; }).join("") + "</div>";
   NICHES.forEach(function (n) {
@@ -942,6 +961,7 @@ function guidePage(key, L, EN, langs) {
   var P = L.guides[key], u = L.ui, c = { n: 0, used: {} };
   var h = pagebar(L, key, langs, P.crumb);
   h += '<header class="res-hero"><p class="eyebrow">' + PAGES[key].tags.map(function (t) { return esc(u[t]); }).join(" · ") + "</p><h1>" + esc(P.h1) + '</h1><p class="lead">' + esc(P.lead) + "</p></header>";
+  h += heroArt(key, L);
   h += keyPoints(P, L);
   if (P.notice) h += callout(esc(P.notice));
   h += '<div class="guide g-read"><p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" + "</div>";
@@ -972,6 +992,7 @@ function packsPage(L, langs) {
   var K = L.packs;
   var h = pagebar(L, "packs", langs, null);
   h += '<header class="res-hero"><p class="eyebrow">' + esc(K.priceNote) + "</p><h1>" + esc(K.h1) + '</h1><p class="lead">' + esc(K.lead) + '</p><p class="muted">' + esc(K.intro) + "</p></header>";
+  h += heroArt("packs", L);
   if (K.compare) h += '<div class="guru-band"><p>' + esc(K.compare).replace(/(\$97\+|\$2\.47)/g, '<span class="guru-hl">$1</span>') + "</p></div>";
   h += '<ul class="pack-grid">' + K.items.map(function (p) {
     var id = "pk-" + p.id;
