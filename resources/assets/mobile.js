@@ -5,7 +5,7 @@ var app = document.getElementById("app");
 if (!app) return;
 var KEY = document.body.getAttribute("data-page");
 var mq = window.matchMedia("(max-width: 767px)");
-var TABPAGES = ["sourcing", "llc", "taxdeeds", "dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags", "fincalc", "finbasics", "fintypes", "finopm", "finflags", "deal", "brrrr", "wholesaling", "section8"];
+var TABPAGES = ["sourcing", "llc", "taxdeeds", "dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags", "fincalc", "finbasics", "fintypes", "finopm", "finflags", "sbcalc", "sbbasics", "sbtaxes", "sbvalidate", "sbflags", "ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags", "deal", "brrrr", "wholesaling", "section8"];
 var ORDER = ["overview", "tool", "steps", "risks", "faq"];
 var LBL = { en: { overview: "Overview", tool: "Tool", steps: "Steps", risks: "Risks", faq: "FAQ", tabs: "Page sections" },
             es: { overview: "Resumen", tool: "Herramienta", steps: "Pasos", risks: "Riesgos", faq: "Preguntas", tabs: "Secciones" } };
@@ -32,7 +32,7 @@ function plan(root) {
           add(s, t);
         });
         n.setAttribute("data-mholder", "");
-      } else if (n.matches("#tracker, [data-ds-calc], [data-ds-score], [data-ds-pitch], [data-fin-calc], [data-fin-lev], [data-fin-pitch]")) add(n, "tool");
+      } else if (n.matches("#tracker, [data-ds-calc], [data-ds-score], [data-ds-pitch], [data-fin-calc], [data-fin-lev], [data-fin-pitch], [data-tp-calc], [data-tp-check]")) add(n, "tool");
       else if (n.matches(".flag-cards")) add(n, "risks");
       else if (n.matches("section[aria-labelledby='steps-h']")) add(n, "steps");
       else if (n.matches("#faq, #glossary")) add(n, "faq");
@@ -594,4 +594,86 @@ var pend = false;
 new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; restore(); }, 0); }).observe(app, { childList: true, subtree: true });
 var fmq = window.matchMedia("(max-width: 767px)"); if (fmq.addEventListener) fmq.addEventListener("change", function () { if (app.querySelector("[data-fin-calc]")) calc(); });
 document.addEventListener("DOMContentLoaded", restore); window.addEventListener("load", restore); restore();
+})();
+
+/* ---------- side business + investing basics: calculators, checklists ---------- */
+(function () {
+"use strict";
+var app = document.getElementById("app"); if (!app) return;
+function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function money(n, d) { d = d == null ? 2 : d; return (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function vals(box) { var v = {}; box.querySelectorAll("input[name]").forEach(function (el) { v[el.name] = el.value; }); return v; }
+function put(el, html) { if (el && el.__h !== html) { el.innerHTML = html; el.__h = html; } }
+function row(a, b) { return '<div class="r-row"><dt>' + a + "</dt><dd>" + b + "</dd></div>"; }
+function sb(box, t, C, mob) {
+  var d = C.sideHustle(vals(box));
+  put(box.querySelector("[data-tp-out]"), '<dl class="ds-results"><div class="r-big ' + (d.diff != null && d.diff >= 0 ? "pos" : "") + '"><span class="r-label">' + t.hourly + '</span><span class="r-value">' + (d.hourly == null ? "—" : money(d.hourly)) + "</span></div>" +
+    row(t.adv, d.advertised == null ? "—" : money(d.advertised)) + row(t.base, money(d.baseline)) + row(t.diff, d.diff == null ? '<span class="muted small">' + t.na + "</span>" : money(d.diff)) + row(t.keep, money(d.keep)) + row(t.tot, String(d.totalHours)) + "</dl>");
+  var rows = [[t.fees, d.fees, "#C98A5A"], [t.mat, d.materials, "#FFB15C"], [t.mil, d.mileage, "#FFD2B0"], [t.oth, d.other, "#8a6a55"], [t.se, d.seTax, "#FF5A1F"], [t.it, d.otherTax, "#b0593a"], [t.kp, d.keep, d.keep < 0 ? "#8a8a8a" : "#4CC38A"]];
+  var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r[1]); }).concat([d.gross])) || 1;
+  var W = mob ? 320 : 600, rh = mob ? 58 : 42, L = mob ? 0 : 190, s = '<svg viewBox="0 0 ' + W + " " + (rh * rows.length + 6) + '" role="img" aria-label="' + t.chart + ": " + rows.map(function (r) { return r[0] + " " + money(r[1]); }).join(", ") + '">';
+  rows.forEach(function (r, i) {
+    var y = 4 + i * rh;
+    if (mob) { var wm = Math.abs(r[1]) / max * (W - 96); s += '<text x="0" y="' + (y + 20) + '" fill="#F5F3EE" font-size="17">' + r[0] + '</text><rect x="0" y="' + (y + 28) + '" width="' + Math.max(2, wm) + '" height="22" rx="6" fill="' + r[2] + '"/><text x="' + (Math.max(2, wm) + 8) + '" y="' + (y + 45) + '" fill="#F5F3EE" font-size="17" font-weight="700">' + money(r[1], 0) + "</text>"; return; }
+    var w = Math.abs(r[1]) / max * (W - L - 100);
+    s += '<text x="' + (L - 10) + '" y="' + (y + 23) + '" text-anchor="end" fill="#F5F3EE" font-size="14">' + r[0] + '</text><rect x="' + L + '" y="' + (y + 6) + '" width="' + Math.max(2, w) + '" height="24" rx="6" fill="' + r[2] + '"/><text x="' + (L + Math.max(2, w) + 8) + '" y="' + (y + 24) + '" fill="#F5F3EE" font-size="14" font-weight="700">' + money(r[1], 0) + "</text>";
+  });
+  put(box.querySelector("[data-tp-chart]"), "<figcaption>" + t.chart + "</figcaption>" + s + "</svg>");
+}
+function iv(box, t, C, mob) {
+  var d = C.compound(vals(box));
+  put(box.querySelector("[data-tp-out]"), '<dl class="ds-results"><div class="r-big"><span class="r-label">' + t.cost + '</span><span class="r-value">' + money(d.feeCost, 0) + "</span></div>" +
+    row(t.end, money(d.end, 0)) + row(t.endNo, money(d.endNoFee, 0)) + row(t.contrib, money(d.contributed, 0)) + "</dl>");
+  var S = d.series, n = S.length - 1, W = mob ? 340 : 640, H = mob ? 230 : 260, l = mob ? 8 : 12, r = mob ? 8 : 12, top = 34, bot = 28;
+  var max = Math.max.apply(null, S.map(function (p) { return p[0]; }).concat([1]));
+  function X(i) { return l + (n ? i / n : 0) * (W - l - r); } function Y(v) { return top + (1 - Math.max(0, v) / max) * (H - top - bot); }
+  var a = S.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p[0]).toFixed(1); }), b = S.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p[1]).toFixed(1); });
+  var fs = mob ? 13 : 13;
+  var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + t.lineT + ": " + t.noFee + " " + money(d.endNoFee, 0) + ", " + t.withFee + " " + money(d.end, 0) + '">' +
+    '<polygon points="' + a.join(" ") + " " + b.slice().reverse().join(" ") + '" fill="#FF5A1F" fill-opacity=".22"/>' +
+    '<polyline points="' + a.join(" ") + '" fill="none" stroke="#FFD2B0" stroke-width="2.5" stroke-dasharray="6 4"/><polyline points="' + b.join(" ") + '" fill="none" stroke="#FF5A1F" stroke-width="3"/>' +
+    '<line x1="' + l + '" y1="' + (H - bot) + '" x2="' + (W - r) + '" y2="' + (H - bot) + '" stroke="#5a544d"/>' +
+    '<rect x="' + l + '" y="6" width="14" height="4" fill="#FFD2B0"/><text x="' + (l + 20) + '" y="12" fill="#F5F3EE" font-size="' + fs + '">' + t.noFee + '</text><rect x="' + (l + (mob ? 130 : 160)) + '" y="6" width="14" height="4" fill="#FF5A1F"/><text x="' + (l + (mob ? 150 : 180)) + '" y="12" fill="#F5F3EE" font-size="' + fs + '">' + t.withFee + "</text>" +
+    '<text x="' + l + '" y="' + (H - 8) + '" fill="#BDB6AC" font-size="' + fs + '">' + t.yr + ' 0</text><text x="' + (W - r) + '" y="' + (H - 8) + '" fill="#BDB6AC" font-size="' + fs + '" text-anchor="end">' + t.yr + " " + n + "</text>" +
+    '<text x="' + (W - r) + '" y="' + (top - 6) + '" fill="#F5F3EE" font-size="' + fs + '" font-weight="700" text-anchor="end">' + money(d.endNoFee, 0) + "</text></svg>";
+  put(box.querySelector("[data-tp-chart]"), "<figcaption>" + t.lineT + "</figcaption>" + s);
+}
+function calc(box) {
+  var C = window.CLCalc; if (!C) return;
+  var t = JSON.parse(box.getAttribute("data-t") || "{}"), mob = window.innerWidth < 768;
+  if (box.getAttribute("data-kind") === "sb") sb(box, t, C, mob); else iv(box, t, C, mob);
+  var fo = box.querySelector("[data-tp-feeout]"), fi = box.querySelector("input[name=feePct]"), fr = box.querySelector("[data-tp-fee]");
+  if (fo && fi) { var tx = (+fi.value || 0) + "%"; if (fo.textContent !== tx) fo.textContent = tx; if (fr && fr.value !== fi.value) fr.value = fi.value; }
+}
+function check(box) {
+  var key = box.getAttribute("data-store"), mode = box.getAttribute("data-mode"), m = JSON.parse(box.getAttribute("data-m") || "[]");
+  var saved = get(key) || [], n = 0, items = box.querySelectorAll("input[data-tp-i]");
+  items.forEach(function (b, i) { b.checked = !!saved[i]; if (b.checked) n++; });
+  var any = saved.some(Boolean), msg = "", cls = "ix-out";
+  if (mode === "score") { var bar = box.querySelector("[data-tp-bar]"); if (bar) bar.style.width = n / items.length * 100 + "%"; if (any) { msg = n >= 4 ? m[1] : n >= 2 ? m[2] : m[3]; cls += n >= 4 ? " is-ok" : " is-warn"; } }
+  else if (any) { msg = (n >= 3 ? m[3] : n >= 1 ? m[2] : m[1]).replace("{n}", n); cls += n >= 1 ? " is-warn" : " is-ok"; }
+  var o = box.querySelector("[data-tp-out-msg]"); if (o.textContent !== msg) o.textContent = msg; if (o.className !== cls) o.className = cls;
+}
+function all() {
+  app.querySelectorAll("[data-tp-calc]").forEach(function (box) {
+    if (!box.__r) { box.__r = true; var v = get(box.getAttribute("data-store")); if (v) box.querySelectorAll("input[name]").forEach(function (el) { if (v[el.name] != null) el.value = v[el.name]; }); }
+    if (!box.querySelector("[data-tp-chart] svg")) calc(box);
+  });
+  app.querySelectorAll("[data-tp-check]").forEach(check);
+}
+app.addEventListener("input", function (e) {
+  var box = e.target.closest && e.target.closest("[data-tp-calc]"); if (!box) return;
+  if (e.target.matches("[data-tp-fee]")) { var fi = box.querySelector("input[name=feePct]"); if (fi) fi.value = e.target.value; }
+  set(box.getAttribute("data-store"), vals(box)); calc(box);
+});
+app.addEventListener("change", function (e) {
+  var box = e.target.closest && e.target.closest("[data-tp-check]"); if (!box) return;
+  var a = []; box.querySelectorAll("input[data-tp-i]").forEach(function (x) { a.push(x.checked); }); set(box.getAttribute("data-store"), a); check(box);
+});
+app.addEventListener("click", function (e) { var r = e.target.closest && e.target.closest("[data-tp-reset]"); if (!r) return; var box = r.closest("[data-tp-check]"); set(box.getAttribute("data-store"), null); check(box); });
+var pend = false;
+new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; all(); }, 0); }).observe(app, { childList: true, subtree: true });
+var tmq = window.matchMedia("(max-width: 767px)"); if (tmq.addEventListener) tmq.addEventListener("change", function () { app.querySelectorAll("[data-tp-calc]").forEach(calc); });
+window.addEventListener("load", all); all();
 })();
