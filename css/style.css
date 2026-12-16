@@ -318,3 +318,8 @@ button.rates-chip[aria-pressed="false"] i{border-top-style:dotted}
 /* polish-v3: pin tile arrow top-right */
 .res-tile::after{top:22px;bottom:auto;right:20px}
 .res-tile span{padding-bottom:0}
+
+/* Home: one-line link to the suggestion form on Resources */
+.home-suggest{margin:22px 0 0;text-align:center;color:var(--muted);font-size:.95rem}
+.home-suggest a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.home-suggest a:hover{color:var(--amber)}

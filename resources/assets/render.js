@@ -279,6 +279,29 @@ var NICHES = [
   { id: "sidebusiness", live: [], soon: ["sideideas", "sidecosts"] },
   { id: "basics", live: [], soon: ["budget", "compound", "risk"] }
 ];
+var REQUEST_TOPICS = ["realestate", "financing", "dropshipping", "other"];
+function requestForm(L) {
+  var Q = L.hub.request;
+  if (!Q) return "";
+  return '<section class="glass guru-req" id="guru-request" aria-labelledby="guru-req-h">' +
+    '<h2 id="guru-req-h">' + esc(Q.h) + '</h2><p class="guru-sub">' + esc(Q.sub) + "</p>" +
+    '<form class="guru-form" data-request method="POST" action="https://formsubmit.co/hello@courselesslabs.com" novalidate>' +
+    '<input type="hidden" name="_subject" value="Courseless resource request"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">' +
+    '<div class="field"><label for="gr-claim">' + esc(Q.claim) + '</label><textarea id="gr-claim" name="suggestion" rows="4" maxlength="2000" required aria-describedby="gr-claim-err"></textarea>' +
+      '<p class="guru-err" id="gr-claim-err" hidden>' + esc(Q.errClaim) + "</p></div>" +
+    '<div class="guru-row">' +
+    '<div class="field"><label for="gr-topic">' + esc(Q.topic) + '</label><select id="gr-topic" name="topic"><option value="">' + esc(Q.topicAny) + "</option>" +
+      REQUEST_TOPICS.map(function (t) { return '<option value="' + esc(Q.topics[t]) + '">' + esc(Q.topics[t]) + "</option>"; }).join("") + "</select></div>" +
+    '<div class="field"><label for="gr-email">' + esc(Q.email) + ' <span class="guru-opt">' + esc(Q.emailOpt) + '</span></label><input id="gr-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" aria-describedby="gr-email-err">' +
+      '<p class="guru-err" id="gr-email-err" hidden>' + esc(Q.errEmail) + "</p></div>" +
+    "</div>" +
+    '<div class="guru-hp" aria-hidden="true"><label for="gr-hp">Leave this empty</label><input id="gr-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>' +
+    '<div class="guru-actions"><button type="submit" class="btn btn-accent">' + esc(Q.send) + '</button>' +
+      '<p class="guru-msg" id="gr-msg" role="status" aria-live="polite"></p></div>' +
+    '<noscript><p class="guru-err">' + esc(Q.noscript) + "</p></noscript>" +
+    "</form></section>";
+}
+
 function hubPage(L, EN, ctx, langs) {
   var H = L.hub, u = L.ui;
   var h = pagebar(L, "hub", langs, null);
@@ -292,6 +315,7 @@ function hubPage(L, EN, ctx, langs) {
     if (n.soon.length) h += '<h3 class="soon-h">' + esc(u.comingSoon) + "</h3>" + '<ul class="hub-grid is-soon">' + n.soon.map(function (k) { return soonCard(L, k); }).join("") + "</ul>";
     h += "</section>";
   });
+  h += requestForm(L);
   h += disclaimerBox(L);
   return h;
 }

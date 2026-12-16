@@ -270,3 +270,26 @@ a.hub-card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:639px){
   .hub-grid.is-live .hub-card h3 .hub-go{top:50%;transform:translateY(-50%)}
 }
+/* "What's your guru selling?" suggestion form */
+.guru-req{margin-top:44px;padding:26px 22px;scroll-margin-top:96px}
+.guru-req h2{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.25;margin:0 0 8px}
+.guru-sub{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.guru-form{display:grid;gap:16px}
+.guru-form textarea,.guru-form input[type="email"]{width:100%;font:inherit;font-size:1rem;color:var(--text);background:rgba(11,11,11,.55);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px}
+.guru-form textarea{min-height:120px;resize:vertical;line-height:1.5}
+.guru-form input[type="email"]{min-height:48px}
+.guru-form textarea:focus,.guru-form input[type="email"]:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+.guru-form [aria-invalid="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.guru-form .field select{min-height:48px}
+.guru-opt{color:var(--muted-2);font-weight:400}
+.guru-row{display:grid;gap:16px}
+.guru-err{margin:2px 0 0;font-size:.88rem;color:var(--amber)}
+.guru-err::before{content:"! ";font-weight:700;color:var(--accent)}
+.guru-hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.guru-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.guru-actions .btn[disabled]{opacity:.6;cursor:progress;transform:none}
+.guru-msg{margin:0;font-size:.95rem;color:var(--muted)}
+.guru-msg.is-ok{color:var(--peach)}
+.guru-msg.is-ok::before{content:"✓ ";color:var(--accent);font-weight:700}
+.guru-msg.is-err,.guru-msg.is-off{color:var(--amber)}
+@media (min-width:720px){.guru-req{padding:32px 34px}.guru-row{grid-template-columns:1fr 1.4fr}}

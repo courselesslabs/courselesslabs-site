@@ -169,6 +169,21 @@ var L = {
       budget: { t: "Budgeting" },
       compound: { t: "Compound Growth" },
       risk: { t: "Risk and Diversification" }
+    },
+    request: {
+      h: "What’s your guru selling?",
+      sub: "Tell us the course or “secret” they’re pushing. We’ll build the tool so you can run the numbers yourself.",
+      claim: "What are they selling or claiming?",
+      topic: "Topic", topicAny: "Choose a topic (optional)",
+      topics: { realestate: "Real Estate", financing: "Financing", dropshipping: "Dropshipping", other: "Other" },
+      email: "Email", emailOpt: "(optional, if you want to know when it’s live)",
+      send: "Send", sending: "Sending…",
+      ok: "Thanks! We got your suggestion.",
+      errClaim: "Tell us what they’re selling first.",
+      errEmail: "That email doesn’t look right. Fix it, or leave it blank.",
+      errSend: "Something went wrong. Please try again later.",
+      off: "Suggestions aren’t open yet. Please check back soon.",
+      noscript: "Sending needs JavaScript turned on."
     }
   },
   pages: {

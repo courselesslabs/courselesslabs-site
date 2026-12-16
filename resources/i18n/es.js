@@ -163,6 +163,21 @@ var L = {
       budget: { t: "Presupuesto" },
       compound: { t: "Crecimiento compuesto" },
       risk: { t: "Riesgo y diversificación" }
+    },
+    request: {
+      h: "¿Qué está vendiendo tu gurú?",
+      sub: "Cuéntanos qué curso o “secreto” está promocionando. Crearemos la herramienta para que hagas tú mismo las cuentas.",
+      claim: "¿Qué vende o qué promete?",
+      topic: "Tema", topicAny: "Elige un tema (opcional)",
+      topics: { realestate: "Bienes raíces", financing: "Financiamiento", dropshipping: "Dropshipping", other: "Otro" },
+      email: "Correo electrónico", emailOpt: "(opcional, si quieres saber cuándo esté listo)",
+      send: "Enviar", sending: "Enviando…",
+      ok: "¡Gracias! Recibimos tu sugerencia.",
+      errClaim: "Primero cuéntanos qué está vendiendo.",
+      errEmail: "Ese correo no parece correcto. Corrígelo o déjalo en blanco.",
+      errSend: "Algo salió mal. Inténtalo más tarde.",
+      off: "Las sugerencias aún no están abiertas. Vuelve pronto.",
+      noscript: "Para enviar necesitas tener JavaScript activado."
     }
   },
   pages: {
