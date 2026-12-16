@@ -178,7 +178,25 @@
     return { cash: cash, loan: p - cash, change: d, newValue: p + d, cashReturnPct: cash > 0 ? d / cash * 100 : null, allCashReturnPct: num(changePct), equityLeft: cash + d };
   }
 
-  var api = { monthlyPayment: monthlyPayment, maxOffer: maxOffer, deal: deal, brrrr: brrrr, wholesale: wholesale, fmrRange: fmrRange, section8Margin: section8Margin, dropship: dropship, financing: financing, leverage: leverage };
+
+  /* Side hustle real pay. SE tax set-aside: example estimate, rate applied to 92.35% of net earnings (IRS self-employment tax page). */
+  function sideHustle(i) {
+    var g = num(i.gross), fees = g * pct(i.platformPct), mat = num(i.materials), mil = num(i.miles) * num(i.mileRate), oth = num(i.other);
+    var net = g - fees - mat - mil - oth, base = Math.max(0, net);
+    var se = base * 0.9235 * pct(i.seTaxPct), it = base * pct(i.otherTaxPct), keep = net - se - it;
+    var hrs = num(i.hours), tot = hrs + num(i.adminHours), bl = num(i.baseline);
+    return { gross: g, fees: fees, materials: mat, mileage: mil, other: oth, net: net, seTax: se, otherTax: it, keep: keep, totalHours: tot,
+      hourly: tot > 0 ? keep / tot : null, advertised: hrs > 0 ? g / hrs : null, baseline: bl, diff: tot > 0 ? keep / tot - bl : null };
+  }
+  /* Compound growth with an annual fee. Monthly: grow by assumed return/12, add contribution, then take fee/12 of the balance. */
+  function compound(i) {
+    var start = num(i.start), mo = num(i.monthly), r = pct(i.ratePct) / 12, f = pct(i.feePct) / 12;
+    var years = Math.max(0, Math.min(60, Math.round(num(i.years)))), n = years * 12, a = start, b = start, series = [[start, start]];
+    for (var m = 1; m <= n; m++) { a = a * (1 + r) + mo; b = (b * (1 + r) + mo) * (1 - f); if (m % 12 === 0) series.push([a, b]); }
+    return { end: b, endNoFee: a, feeCost: a - b, contributed: start + mo * n, series: series, years: years };
+  }
+
+  var api = { monthlyPayment: monthlyPayment, maxOffer: maxOffer, deal: deal, brrrr: brrrr, wholesale: wholesale, fmrRange: fmrRange, section8Margin: section8Margin, dropship: dropship, financing: financing, leverage: leverage, sideHustle: sideHustle, compound: compound };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.CLCalc = api;
 })(typeof window !== "undefined" ? window : this);

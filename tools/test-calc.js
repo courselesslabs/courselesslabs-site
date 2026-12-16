@@ -56,6 +56,14 @@ t("fmrRange: 90%-110% of $1,628 = $1,465-$1,791", () => { const r = C.fmrRange(1
 t("section8Margin: rent minus costs", () => near(C.section8Margin(1628, 1200), 428, 1e-9));
 t("bad input is treated as 0, never NaN", () => { const x = C.deal({ price: "abc", rent: "" }); assert.ok(!Number.isNaN(x.cashFlowMonthly)); assert.strictEqual(x.capRate, null); });
 
+
+// side business + investing basics
+t("side hustle: $1,200 gross, 20% fee, $150 materials, 200 mi x $0.70, $30 other = $640 net", () => { const s = C.sideHustle({ gross: 1200, platformPct: 20, materials: 150, miles: 200, mileRate: 0.7, other: 30, seTaxPct: 15.3, otherTaxPct: 0, hours: 40, adminHours: 10, baseline: 15 }); near(s.net, 640, 1e-9, "net"); near(s.seTax, 640 * 0.9235 * 0.153, 1e-9, "se"); near(s.seTax, 90.43, 0.01, "se $"); near(s.keep, 549.57, 0.01, "keep"); near(s.hourly, 10.99, 0.01, "hourly"); near(s.advertised, 30, 1e-9, "adv"); near(s.diff, -4.01, 0.01, "diff"); });
+t("side hustle: a loss sets aside no tax and hours 0 gives null hourly", () => { const s = C.sideHustle({ gross: 100, materials: 200, seTaxPct: 15.3, hours: 0 }); near(s.seTax, 0, 1e-9, "no tax"); assert.strictEqual(s.hourly, null); });
+t("compound: $10,000, 6%, 1 yr, no fee = $10,616.78", () => near(C.compound({ start: 10000, monthly: 0, ratePct: 6, feePct: 0, years: 1 }).endNoFee, 10000 * Math.pow(1.005, 12), 1e-6, "fv"));
+t("compound: 1% fee over 1 yr = $10,511.10; fee cost = gap", () => { const c = C.compound({ start: 10000, monthly: 0, ratePct: 6, feePct: 1, years: 1 }); near(c.end, 10000 * Math.pow(1.005 * (1 - 0.01 / 12), 12), 1e-6, "fee"); near(c.end, 10511.10, 0.01, "fee $"); near(c.feeCost, c.endNoFee - c.end, 1e-9, "gap"); });
+t("compound: contributions only at 0% return add up exactly", () => { const c = C.compound({ start: 1000, monthly: 200, ratePct: 0, feePct: 0, years: 30 }); near(c.end, 1000 + 200 * 360, 1e-6, "sum"); assert.strictEqual(c.series.length, 31); });
+
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
 

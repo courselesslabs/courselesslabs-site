@@ -1795,6 +1795,549 @@ var L = {
  }
 };
 
+Object.assign(L.hub.cards, {
+ "sbcalc": {
+  "t": "Calculadora de pago real de un trabajo extra",
+  "d": "Pago real por hora tras comisiones, costos, impuestos apartados y tiempo administrativo no pagado."
+ },
+ "sbbasics": {
+  "t": "Elegir un negocio extra",
+  "d": "Relaciona ideas con tu tiempo, habilidades y costo inicial."
+ },
+ "sbtaxes": {
+  "t": "Impuestos y registros",
+  "d": "Formularios 1099, impuestos estimados, deducciones y qué guardar."
+ },
+ "sbvalidate": {
+  "t": "Valida antes de gastar",
+  "d": "Lista barata y puntuación antes de comprar nada."
+ },
+ "sbflags": {
+  "t": "Señales de alerta de gurús",
+  "d": "Promesas de ingreso pasivo, mentorías pagadas y reclutamiento."
+ },
+ "ivcalc": {
+  "t": "Calculadora de crecimiento compuesto y comisiones",
+  "d": "Mira cómo aportes, un rendimiento supuesto y comisiones cambian un saldo."
+ },
+ "ivbasics": {
+  "t": "Fundamentos de inversión",
+  "d": "Acciones, bonos y fondos, riesgo vs rendimiento, diversificación."
+ },
+ "ivtrade": {
+  "t": "Trading vs invertir",
+  "d": "Lo que dicen los reguladores sobre day trading, costos e impuestos."
+ },
+ "ivfees": {
+  "t": "Comisiones y costos",
+  "d": "Gastos anuales, costos de operación, honorarios y su efecto."
+ },
+ "ivflags": {
+  "t": "Señales de alerta de gurús de trading",
+  "d": "Grupos de señales, rendimientos garantizados, inflado de precios y ganancias falsas."
+ }
+});
+Object.assign(L.guides, {
+ "sbcalc": {
+  "title": "Calculadora de pago real de un trabajo extra",
+  "desc": "Calcula cuánto paga de verdad un trabajo extra por hora tras comisiones, materiales, millaje, impuesto de trabajo por cuenta propia y horas administrativas.",
+  "crumb": "Pago real",
+  "h1": "Calculadora de pago real",
+  "lead": "Lo que te queda por hora, no lo que muestra la app.",
+  "keyPoints": [
+   "Cuenta comisiones, materiales, millaje y otros costos.",
+   "Aparta un impuesto de trabajo por cuenta propia de ejemplo.",
+   "Incluye horas administrativas no pagadas.",
+   "Compara tu pago real por hora con un salario base que eliges."
+  ],
+  "notice": "Solo estimación educativa. La tasa de impuesto es un ejemplo. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "Ingresa un mes (o una semana) de números. Los resultados se actualizan al escribir y se guardan solo en este navegador.",
+  "sections": [
+   {
+    "h": "Por qué el número de la app no es tu pago",
+    "b": "Los ingresos brutos ignoran la parte de la plataforma, la gasolina, los insumos y las horas de mensajes, facturas y traslados. Esas horas son trabajo real."
+   },
+   {
+    "h": "Sobre el impuesto de trabajo por cuenta propia",
+    "b": "Quienes trabajan por cuenta propia generalmente pagan este impuesto (Seguro Social y Medicare) sobre sus ganancias netas. El IRS indica una tasa de 15.3% sobre el 92.35% de las ganancias netas. Aquí se usa como estimación de ejemplo. El impuesto sobre la renta es aparte."
+   },
+   {
+    "h": "Límites",
+    "b": "No incluye vacaciones, seguro médico, desgaste de equipo ni ahorro para el retiro, salvo que los agregues como otros costos.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Ingresa lo que te pagaron antes de comisiones.",
+   "Agrega comisiones, materiales, millaje y otros costos.",
+   "Mantén o cambia el impuesto de ejemplo.",
+   "Ingresa horas pagadas y horas administrativas.",
+   "Compara tu pago real por hora con tu salario base."
+  ],
+  "faq": [
+   {
+    "q": "¿La tasa de 15.3% es exacta para mí?",
+    "a": "Es una estimación de ejemplo según la página del IRS. Tu impuesto real depende de tu situación."
+   },
+   {
+    "q": "¿Qué cuenta como horas administrativas?",
+    "a": "Tiempo no pagado que exige el trabajo: mensajes, facturas, compras de insumos, traslados y contabilidad."
+   }
+  ]
+ },
+ "sbbasics": {
+  "title": "Elegir un negocio extra: tiempo, habilidad y costo inicial",
+  "desc": "Una forma simple de comparar ideas de negocio extra según el tiempo, las habilidades y el costo inicial.",
+  "crumb": "Elegir un negocio extra",
+  "h1": "Elegir un negocio extra",
+  "lead": "Empieza por tu tiempo, habilidades y presupuesto, no por una moda.",
+  "keyPoints": [
+   "Horas por semana que de verdad tienes.",
+   "Habilidades que ya tienes.",
+   "Dinero que puedes permitirte perder.",
+   "Qué tan rápido puedes probarlo."
+  ],
+  "notice": "Información general. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "Casi todo negocio extra cae en dos escalas: cuánto tiempo toma y cuánto dinero necesita al inicio. Empieza donde ambos son bajos.",
+  "sections": [
+   {
+    "h": "Tiempo",
+    "b": "Sé honesto con las horas después del trabajo, la familia y el descanso. Un plan de 25 horas semanales no cabe en 6."
+   },
+   {
+    "h": "Habilidad",
+    "b": "Vender una habilidad que ya tienes (redacción, diseño, reparaciones, clases) suele ser más rápido de probar que aprender una nueva."
+   },
+   {
+    "h": "Costo inicial",
+    "b": "Inventario, equipo, anuncios y software suman. <strong>Pros:</strong> Las ideas baratas permiten probar con poco. <strong>Contras:</strong> Suelen tener más competencia."
+   },
+   {
+    "h": "Trampas comunes",
+    "b": "Comprar un curso o kit antes de tener un cliente que pague. Firmar contratos largos de software. Guardar inventario que nadie pidió.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Anota habilidades que ya te piden.",
+   "Escribe cuántas horas por semana tienes.",
+   "Fija un presupuesto que podrías perder.",
+   "Elige ideas de poco tiempo y bajo costo.",
+   "Prueba una antes de comprar nada."
+  ],
+  "faq": [
+   {
+    "q": "¿Qué negocio extra paga mejor?",
+    "a": "No hay una sola respuesta. Depende de tus habilidades, mercado y costos. Usa la calculadora con tus números."
+   },
+   {
+    "q": "¿Necesito registrar un negocio?",
+    "a": "Depende de dónde vives y qué haces. Revisa las reglas estatales y locales y las guías de la SBA."
+   }
+  ]
+ },
+ "sbtaxes": {
+  "title": "Impuestos y registros de un negocio extra, en simple",
+  "desc": "Lo que suelen registrar quienes tienen un negocio extra: formularios 1099, impuestos estimados, deducciones y registros, con enlaces al IRS.",
+  "crumb": "Impuestos y registros",
+  "h1": "Impuestos y registros",
+  "lead": "Qué registrar, explicado en simple. No es asesoría.",
+  "keyPoints": [
+   "El ingreso extra generalmente tributa, con o sin 1099.",
+   "Pueden aplicar pagos de impuestos estimados.",
+   "Guarda recibos y registros de millaje.",
+   "Importa si es negocio o pasatiempo."
+  ],
+  "notice": "Información general de páginas del IRS, explicada en simple. No es asesoría financiera, legal, fiscal ni de inversión. Consulta al IRS o a un profesional para tu caso.",
+  "intro": "Los impuestos son donde el ingreso extra se encoge en silencio. Saber qué registrar evita sorpresas.",
+  "sections": [
+   {
+    "h": "Formularios 1099",
+    "b": "Plataformas y clientes pueden enviar formularios como 1099-NEC o 1099-K. El IRS dice que debes declarar el ingreso aunque no recibas un formulario."
+   },
+   {
+    "h": "Impuestos estimados",
+    "b": "Si no te retienen impuestos del ingreso extra, el IRS dice que quizá debas hacer pagos estimados durante el año. Suelen ser trimestrales; revisa las fechas actuales en el IRS."
+   },
+   {
+    "h": "Deducciones",
+    "b": "Los gastos ordinarios y necesarios del negocio pueden ser deducibles. El millaje puede usar costos reales o la tarifa estándar del IRS, que cambia; revisa la tarifa actual."
+   },
+   {
+    "h": "Registros",
+    "b": "El IRS recomienda guardar registros que respalden ingresos y gastos: recibos, facturas, estados de cuenta y registros de millaje."
+   },
+   {
+    "h": "¿Pasatiempo o negocio?",
+    "b": "El IRS considera factores como si lo manejas como negocio y dependes del ingreso. La respuesta cambia cómo se tratan ingresos y gastos.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Abre una cuenta separada para el ingreso extra.",
+   "Guarda cada recibo el mismo día.",
+   "Registra las millas al manejar.",
+   "Aparta una parte de cada pago para impuestos.",
+   "Revisa la página de impuestos estimados del IRS cada trimestre."
+  ],
+  "faq": [
+   {
+    "q": "Gané poco. ¿Igual lo declaro?",
+    "a": "El IRS dice que el ingreso por trabajo extra generalmente se declara aunque no recibas un formulario. Revisa la página de economía de plataformas del IRS."
+   },
+   {
+    "q": "¿Cuánto debo apartar?",
+    "a": "Depende de tu situación. La calculadora usa un ejemplo; un profesional puede darte un número real."
+   }
+  ]
+ },
+ "sbvalidate": {
+  "title": "Valida un negocio extra antes de gastar",
+  "desc": "Lista barata de validación y puntuación interactiva para probar una idea antes de comprar cursos, inventario o anuncios.",
+  "crumb": "Valida antes de gastar",
+  "h1": "Valida antes de gastar",
+  "lead": "Primero consigue un sí real de un cliente real.",
+  "keyPoints": [
+   "Habla con posibles clientes.",
+   "Consigue un pedido o depósito pagado.",
+   "Prueba con un presupuesto mínimo.",
+   "Fija una fecha límite."
+  ],
+  "notice": "Información general. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "Validar significa tener pruebas de que la gente pagará, no que tus amigos digan que es buena idea.",
+  "sections": [
+   {
+    "h": "Pruebas baratas",
+    "b": "Una descripción de una página, un mensaje a diez posibles clientes o un anuncio local pequeño. Gasta horas, no cientos."
+   },
+   {
+    "h": "Qué cuenta como prueba",
+    "b": "Dinero o un compromiso firme: un depósito, un piloto pagado, un trabajo agendado. Los likes no cuentan."
+   },
+   {
+    "h": "Haz las cuentas primero",
+    "b": "Usa la calculadora de pago real con costos y horas honestos antes de comprometerte."
+   },
+   {
+    "h": "Señales de alerta",
+    "b": "Solo tus amigos dicen que sí. Nadie paga antes de que esté listo. Necesitas comprar un curso para empezar.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Escribe la oferta en dos frases.",
+   "Pregunta a diez posibles compradores.",
+   "Pide un depósito o piloto pagado.",
+   "Haz las cuentas.",
+   "Decide en tu fecha límite."
+  ],
+  "faq": [
+   {
+    "q": "¿A cuántas personas debo preguntar?",
+    "a": "Las suficientes para ver un patrón. Diez conversaciones reales valen más que cien likes."
+   },
+   {
+    "q": "¿Debo hacer una web primero?",
+    "a": "Normalmente no. Una página o mensaje simple basta para medir interés."
+   }
+  ]
+ },
+ "sbflags": {
+  "title": "Señales de alerta de gurús de trabajos extra",
+  "desc": "Señales de alerta en ofertas de trabajos extra: ingreso pasivo, seis cifras desde tu celular, mentorías pagadas y reclutamiento tipo MLM.",
+  "crumb": "Señales de alerta",
+  "h1": "Señales de alerta de gurús",
+  "lead": "Detecta la venta antes de que te cueste.",
+  "keyPoints": [
+   "“Pasivo” suele significar que alguien te está vendiendo.",
+   "Las capturas de ingresos no prueban nada.",
+   "Pagar por reclutar es una alerta.",
+   "La presión por comprar ya es una señal."
+  ],
+  "notice": "Información general, no asesoría. Revisa cualquier oferta con cuidado antes de pagar.",
+  "intro": "Algunos ganan más vendiendo sueños de trabajos extra que haciéndolos. Estas señales indican una venta.",
+  "sections": [
+   {
+    "h": "“Ingreso pasivo”",
+    "b": "Un negocio real exige trabajo: clientes, soporte, impuestos. Las promesas de dinero mientras duermes se saltan lo difícil.",
+    "tab": "risks"
+   },
+   {
+    "h": "“Seis cifras desde tu celular”",
+    "b": "Grandes promesas de ingreso sin resultados típicos ni costos. Ingresos no son ganancias, y el resultado de uno no es el tuyo.",
+    "tab": "risks"
+   },
+   {
+    "h": "Mentorías pagadas",
+    "b": "Un curso barato lleva a un “círculo interno” o coaching caro. Pide por escrito qué recibes y las condiciones de reembolso.",
+    "tab": "risks"
+   },
+   {
+    "h": "Reclutamiento tipo MLM",
+    "b": "Si el pago depende más de reclutar o comprar inventario que de vender a clientes reales, la FTC aconseja cuidado.",
+    "tab": "risks"
+   },
+   {
+    "h": "Urgencia y secreto",
+    "b": "“Solo quedan 3 lugares”, “no se lo digas a nadie”. Una oportunidad real resiste una noche de sueño y una segunda opinión.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Pregunta qué recibes exactamente.",
+   "Pide resultados típicos, no los mejores casos.",
+   "Lee las condiciones de reembolso.",
+   "Busca el nombre de la oferta con “queja”.",
+   "Espera 48 horas antes de pagar."
+  ],
+  "faq": [
+   {
+    "q": "¿Todos los cursos son malos?",
+    "a": "No. Júzgalos por contenido claro, reembolsos justos y sin promesas de ingresos."
+   },
+   {
+    "q": "¿El MLM es ilegal?",
+    "a": "No siempre, pero las pirámides sí. La FTC explica cómo distinguirlos."
+   }
+  ]
+ },
+ "ivcalc": {
+  "title": "Calculadora de crecimiento compuesto y comisiones",
+  "desc": "Mira cómo un monto inicial, aportes mensuales, un rendimiento supuesto y comisiones anuales cambian un saldo con el tiempo. Solo educación.",
+  "crumb": "Crecimiento y comisiones",
+  "h1": "Calculadora de crecimiento compuesto y comisiones",
+  "lead": "Comisiones pequeñas, plazos largos, gran diferencia.",
+  "keyPoints": [
+   "Crecimiento con y sin comisiones, lado a lado.",
+   "El rendimiento es un supuesto que eliges, no una predicción.",
+   "Muestra cuánto cuestan las comisiones.",
+   "Se guarda solo en este navegador."
+  ],
+  "notice": "Solo educación. No es asesoría financiera, legal, fiscal ni de inversión. El rendimiento supuesto no es una predicción; los rendimientos reales varían y pueden ser negativos.",
+  "intro": "Cambia los números y mira las dos líneas. La diferencia es lo que cuestan las comisiones.",
+  "sections": [
+   {
+    "h": "Crecimiento compuesto",
+    "b": "El crecimiento genera crecimiento sobre sí mismo con el tiempo. Investor.gov de la SEC explica el interés compuesto y tiene su propia calculadora."
+   },
+   {
+    "h": "Por qué importan las comisiones",
+    "b": "Una comisión anual sale de todo el saldo cada año, así que su costo también se compone. Investor.gov explica el índice de gastos."
+   },
+   {
+    "h": "Límites",
+    "b": "Los rendimientos reales no son constantes. No se modelan impuestos, inflación ni momento. Es una herramienta de hipótesis, no un pronóstico.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Ingresa un monto inicial.",
+   "Agrega un aporte mensual.",
+   "Elige un rendimiento anual supuesto.",
+   "Ingresa la comisión anual en %.",
+   "Compara las dos líneas y el costo de comisiones."
+  ],
+  "faq": [
+   {
+    "q": "¿Qué rendimiento debo usar?",
+    "a": "No recomendamos ninguno. Prueba varios, incluidos bajos y cero. Es un supuesto, no una predicción."
+   },
+   {
+    "q": "¿Cómo se modelan las comisiones?",
+    "a": "La comisión anual se descuenta del saldo cada mes (una doceava parte), después del crecimiento y los aportes."
+   }
+  ]
+ },
+ "ivbasics": {
+  "title": "Fundamentos de inversión: acciones, bonos, fondos y diversificación",
+  "desc": "Explicaciones simples de acciones, bonos y fondos, la relación riesgo-rendimiento y la diversificación, con fuentes de la SEC y FINRA. Solo educación.",
+  "crumb": "Fundamentos de inversión",
+  "h1": "Fundamentos de inversión",
+  "lead": "Las piezas básicas, sin exageraciones.",
+  "keyPoints": [
+   "Acciones son propiedad; bonos son préstamos.",
+   "Los fondos reúnen muchas inversiones.",
+   "Más rendimiento potencial implica más riesgo.",
+   "Diversificar reparte el riesgo; no lo elimina."
+  ],
+  "notice": "Solo educación. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "Antes de que alguien te venda un sistema, conoce las piezas básicas.",
+  "sections": [
+   {
+    "h": "Acciones",
+    "b": "Una parte de una empresa. Su valor puede subir o bajar, a veces mucho. Investor.gov y FINRA explican cómo funcionan."
+   },
+   {
+    "h": "Bonos",
+    "b": "Un préstamo a un gobierno o empresa que paga interés. Tienen sus propios riesgos, como el de tasa de interés y el de crédito."
+   },
+   {
+    "h": "Fondos",
+    "b": "Los fondos mutuos y cotizados reúnen dinero para tener muchas inversiones. Cobran comisiones, indicadas como índice de gastos."
+   },
+   {
+    "h": "Riesgo vs rendimiento",
+    "b": "Las inversiones con más rendimiento potencial generalmente tienen más riesgo de pérdida. Ninguna inversión está libre de riesgo."
+   },
+   {
+    "h": "Diversificación",
+    "b": "Repartir el dinero entre inversiones distintas puede reducir el impacto de una pérdida. No garantiza ganancias ni protege de todas las pérdidas.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Cuál debo comprar?",
+    "a": "No hacemos recomendaciones. Esta página solo explica conceptos. Considera a un profesional con licencia."
+   },
+   {
+    "q": "¿Diversificar es una garantía?",
+    "a": "No. Investor.gov señala que ayuda a manejar el riesgo pero no asegura ganancias ni evita pérdidas."
+   }
+  ]
+ },
+ "ivtrade": {
+  "title": "Trading vs invertir: lo que dicen los reguladores",
+  "desc": "Por qué el day trading es riesgoso y por qué importan costos e impuestos, solo con declaraciones de la SEC, FINRA y el IRS. Solo educación.",
+  "crumb": "Trading vs invertir",
+  "h1": "Trading vs invertir",
+  "lead": "Lo que de verdad dicen los reguladores.",
+  "keyPoints": [
+   "La SEC califica el day trading como muy riesgoso.",
+   "Los costos suman en cada operación.",
+   "Las ganancias de corto plazo tributan distinto.",
+   "El margen puede ampliar pérdidas."
+  ],
+  "notice": "Solo educación. Cada afirmación enlaza a una fuente oficial. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "Invertir suele significar mantener por años. Hacer trading es comprar y vender con frecuencia. Sus costos y riesgos son muy distintos.",
+  "sections": [
+   {
+    "h": "La SEC sobre el day trading",
+    "b": "La SEC escribe que la mayoría de los inversionistas individuales no tienen la riqueza, el tiempo ni el temperamento para ganar dinero y soportar las pérdidas devastadoras que el day trading puede traer."
+   },
+   {
+    "h": "Costos",
+    "b": "La SEC señala que los day traders tienen gastos altos, como comisiones, capacitación y computadoras, y deben saber cuánto necesitan ganar solo para no perder."
+   },
+   {
+    "h": "Margen",
+    "b": "FINRA advierte que el trading intradía frecuente tiene riesgos, sobre todo con margen, incluida la pérdida de parte o toda tu inversión."
+   },
+   {
+    "h": "Impuestos",
+    "b": "El IRS dice que los activos mantenidos un año o menos generan ganancias o pérdidas de corto plazo, que generalmente tributan distinto de las de largo plazo.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Todos pierden con el day trading?",
+    "a": "Solo repetimos lo que dicen los reguladores: la SEC lo califica como muy riesgoso."
+   },
+   {
+    "q": "¿El trading es ilegal?",
+    "a": "No. La SEC dice que no es ilegal ni poco ético, pero puede ser muy riesgoso."
+   }
+  ]
+ },
+ "ivfees": {
+  "title": "Comisiones y costos de inversión: índice de gastos y su efecto",
+  "desc": "Cómo el índice de gastos, los costos de operación y los honorarios reducen un saldo con el tiempo, con un gráfico interactivo. Solo educación.",
+  "crumb": "Comisiones y costos",
+  "h1": "Comisiones y costos",
+  "lead": "El número que sí puedes controlar.",
+  "keyPoints": [
+   "El índice de gastos se cobra cada año.",
+   "Los costos de operación crecen con la frecuencia.",
+   "Los honorarios suelen ser un % del saldo.",
+   "Las comisiones se componen como el crecimiento, al revés."
+  ],
+  "notice": "Solo educación. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "Los rendimientos son inciertos. Las comisiones son seguras. Mueve la comisión y mira crecer la diferencia.",
+  "sections": [
+   {
+    "h": "Índice de gastos",
+    "b": "El costo operativo anual de un fondo como porcentaje de tu inversión. Investor.gov explica cómo reduce el rendimiento."
+   },
+   {
+    "h": "Costos de operación",
+    "b": "Comisiones, diferenciales y otros costos cada vez que compras o vendes. Más operaciones, más costos."
+   },
+   {
+    "h": "Honorarios de asesoría",
+    "b": "Los asesores suelen cobrar un porcentaje del saldo cada año, una tarifa fija o por hora. Pide todas las comisiones por escrito."
+   },
+   {
+    "h": "A plena vista",
+    "b": "Una comisión que suena pequeña se cobra sobre todo el saldo, cada año, mientras inviertas.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Qué comisión es buena?",
+    "a": "No recomendamos productos. Compara los costos totales por escrito y usa el gráfico para ver su efecto."
+   },
+   {
+    "q": "¿Dónde veo las comisiones de un fondo?",
+    "a": "En su prospecto y tabla de comisiones. Investor.gov explica qué buscar."
+   }
+  ]
+ },
+ "ivflags": {
+  "title": "Señales de alerta de gurús de trading",
+  "desc": "Señales de alerta en cursos de trading y grupos de señales: rendimientos garantizados, grupos de inflado, desafíos de fondeo y capturas falsas.",
+  "crumb": "Señales de alerta",
+  "h1": "Señales de alerta de gurús de trading",
+  "lead": "Si suena garantizado, no lo es.",
+  "keyPoints": [
+   "Los rendimientos garantizados son una señal clásica de fraude.",
+   "Las compras en grupo pueden ser inflado y venta.",
+   "Las capturas de ganancias son fáciles de falsificar.",
+   "Los desafíos pagados ganan con las tarifas."
+  ],
+  "notice": "Información general, no asesoría. Revisa cualquier oferta con cuidado y usa fuentes oficiales.",
+  "intro": "Los reguladores advierten sobre muchas de estas ofertas. Esto es lo que debes vigilar.",
+  "sections": [
+   {
+    "h": "“Rendimientos garantizados”",
+    "b": "Toda inversión tiene riesgo. Prometer rendimientos altos garantizados es una señal clásica de alerta. Investor.gov explica cómo evitar el fraude.",
+    "tab": "risks"
+   },
+   {
+    "h": "Grupos de señales e inflado",
+    "b": "Los grupos que dicen a todos qué comprar al mismo tiempo pueden ser esquemas de inflar y vender (pump and dump). Investor.gov explica cómo funcionan.",
+    "tab": "risks"
+   },
+   {
+    "h": "Capturas falsas de ganancias",
+    "b": "Las capturas de grandes ganancias se editan, se eligen a conveniencia o vienen de cuentas demo. La SEC advierte sobre fraudes en redes sociales.",
+    "tab": "risks"
+   },
+   {
+    "h": "Desafíos de cuentas fondeadas",
+    "b": "Pagas por intentar obtener una “cuenta fondeada” y los reinicios cuestan más. Lee las reglas y reembolsos; pregunta cuántos usuarios cobran de verdad.",
+    "tab": "risks"
+   },
+   {
+    "h": "Presión y secreto",
+    "b": "“Última oportunidad”, “solo VIP”, “no se lo digas a nadie”. La presión es una herramienta de venta, no una estrategia.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Todos los cursos de trading son estafas?",
+    "a": "No. Pero ningún curso puede garantizar rendimientos, y las promesas de ganancias son una alerta."
+   },
+   {
+    "q": "¿Dónde verifico a una persona o firma?",
+    "a": "Investor.gov y FINRA tienen herramientas para verificar registros. La CFTC tiene recursos para futuros y otros mercados."
+   }
+  ]
+ }
+});
+
 if (typeof module === "object" && module.exports) module.exports = L;
 else { root.CL_I18N = root.CL_I18N || {}; root.CL_I18N.es = L; }
 })(typeof window !== "undefined" ? window : this);

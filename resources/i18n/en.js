@@ -1962,6 +1962,549 @@ var L = {
  }
 };
 
+Object.assign(L.hub.cards, {
+ "sbcalc": {
+  "t": "Side Hustle Real Pay Calculator",
+  "d": "True hourly pay after fees, costs, tax set-aside and unpaid admin time."
+ },
+ "sbbasics": {
+  "t": "Picking a Side Business",
+  "d": "Match ideas to your time, skills and startup cost."
+ },
+ "sbtaxes": {
+  "t": "Taxes and Records",
+  "d": "1099s, estimated taxes, deductions and what to keep."
+ },
+ "sbvalidate": {
+  "t": "Validate Before You Spend",
+  "d": "A cheap checklist and scorecard before you buy anything."
+ },
+ "sbflags": {
+  "t": "Side Hustle Guru Red Flags",
+  "d": "Passive income pitches, paid mentorships and recruiting schemes."
+ },
+ "ivcalc": {
+  "t": "Compound Growth & Fees Calculator",
+  "d": "See how contributions, an assumed return and fees change a balance."
+ },
+ "ivbasics": {
+  "t": "Investing Basics",
+  "d": "Stocks, bonds and funds, risk vs return, diversification."
+ },
+ "ivtrade": {
+  "t": "Trading vs Investing",
+  "d": "What regulators say about day trading, costs and taxes."
+ },
+ "ivfees": {
+  "t": "Fees and Costs",
+  "d": "Expense ratios, trading costs, advisory fees and fee drag."
+ },
+ "ivflags": {
+  "t": "Trading Guru Red Flags",
+  "d": "Signal groups, guaranteed returns, pump groups and fake gains."
+ }
+});
+Object.assign(L.guides, {
+ "sbcalc": {
+  "title": "Side Hustle Real Pay Calculator: True Hourly Pay",
+  "desc": "Work out what a side hustle really pays per hour after platform fees, materials, mileage, self-employment tax set-aside and unpaid admin hours.",
+  "crumb": "Side Hustle Real Pay",
+  "h1": "Side Hustle Real Pay Calculator",
+  "lead": "What you keep per hour, not what the app shows.",
+  "keyPoints": [
+   "Counts fees, materials, mileage and other costs.",
+   "Sets aside an example self-employment tax estimate.",
+   "Includes unpaid admin hours.",
+   "Compares your true hourly pay with a baseline wage you choose."
+  ],
+  "notice": "Educational estimate only. The tax rate is an example estimate. Not financial, legal, tax, or investment advice.",
+  "intro": "Enter one month (or one week) of numbers. Results update as you type and are saved only in this browser.",
+  "sections": [
+   {
+    "h": "Why the app's number is not your pay",
+    "b": "Gross earnings ignore platform cuts, gas, supplies and the hours you spend messaging, invoicing and driving between jobs. Those hours are real work."
+   },
+   {
+    "h": "About the self-employment tax figure",
+    "b": "Self-employed people generally owe self-employment tax (Social Security and Medicare) on net earnings. The IRS lists the rate as 15.3%, figured on 92.35% of net earnings. This calculator uses that as an example estimate. Income tax is separate; add your own set-aside if you want."
+   },
+   {
+    "h": "Limits",
+    "b": "No vacation, health insurance, equipment wear or retirement savings are included unless you add them as other costs.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Enter what you were paid before any fees.",
+   "Add platform fees, materials, mileage and other costs.",
+   "Keep or change the example tax set-aside.",
+   "Enter paid hours and unpaid admin hours.",
+   "Compare your true hourly pay with your baseline wage."
+  ],
+  "faq": [
+   {
+    "q": "Is the 15.3% rate exact for me?",
+    "a": "It is an example estimate based on the IRS self-employment tax page. Your actual tax depends on your situation. Check the IRS page or a tax professional."
+   },
+   {
+    "q": "What counts as admin hours?",
+    "a": "Unpaid time the work needs: messaging customers, invoicing, shopping for supplies, driving between jobs and bookkeeping."
+   }
+  ]
+ },
+ "sbbasics": {
+  "title": "Picking a Side Business: Time, Skill and Startup Cost",
+  "desc": "A simple way to compare side business ideas by the time they take, the skills they need and what they cost to start.",
+  "crumb": "Picking a Side Business",
+  "h1": "Picking a Side Business",
+  "lead": "Start from your time, skills and budget, not a trend.",
+  "keyPoints": [
+   "Hours per week you can actually give.",
+   "Skills you already have.",
+   "Cash you can afford to lose.",
+   "How fast you can test it."
+  ],
+  "notice": "General information. Not financial, legal, tax, or investment advice.",
+  "intro": "Most side businesses fall somewhere on two scales: how much time they take and how much money they need up front. Start where both are low.",
+  "sections": [
+   {
+    "h": "Time",
+    "b": "Be honest about hours after work, family and rest. A plan that needs 25 hours a week will not fit into 6."
+   },
+   {
+    "h": "Skill",
+    "b": "Selling a skill you already have (writing, design, repairs, tutoring) is usually faster to test than learning a new one first."
+   },
+   {
+    "h": "Startup cost",
+    "b": "Inventory, equipment, ads and software add up. <strong>Pros:</strong> Low-cost ideas let you test cheaply. <strong>Cons:</strong> Low-cost ideas often have more competition."
+   },
+   {
+    "h": "Common traps",
+    "b": "Buying a course or kit before you have one paying customer. Signing long software contracts. Holding inventory nobody asked for.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "List skills people already ask you for.",
+   "Write down hours per week you can give.",
+   "Set a startup budget you could lose.",
+   "Pick ideas in the low-time, low-cost corner.",
+   "Test one before buying anything."
+  ],
+  "faq": [
+   {
+    "q": "Which side business pays best?",
+    "a": "There is no single answer. Pay depends on your skills, market and costs. Use the Real Pay calculator with your own numbers."
+   },
+   {
+    "q": "Do I need to register a business?",
+    "a": "It depends on where you live and what you do. Check your state and local rules and the SBA's guides."
+   }
+  ]
+ },
+ "sbtaxes": {
+  "title": "Side Business Taxes and Records, Explained Plainly",
+  "desc": "What side business owners commonly track: 1099 forms, estimated taxes, deductions and records, with links to the IRS.",
+  "crumb": "Taxes and Records",
+  "h1": "Taxes and Records",
+  "lead": "What to track, explained plainly. Not advice.",
+  "keyPoints": [
+   "Side income is generally taxable, with or without a 1099.",
+   "Estimated tax payments may apply.",
+   "Keep receipts and mileage logs.",
+   "Business vs hobby matters."
+  ],
+  "notice": "General information from IRS pages, explained plainly. Not financial, legal, tax, or investment advice. Check the IRS or a tax professional for your situation.",
+  "intro": "Taxes are where side income quietly shrinks. Knowing what to track keeps surprises small.",
+  "sections": [
+   {
+    "h": "1099 forms",
+    "b": "Platforms and clients may send forms like 1099-NEC or 1099-K. The IRS says you must report income even if you do not get a form."
+   },
+   {
+    "h": "Estimated taxes",
+    "b": "If no tax is withheld from your side income, the IRS says you may need to make estimated tax payments during the year. Payments are generally made quarterly; check the IRS page for current due dates."
+   },
+   {
+    "h": "Deductions",
+    "b": "Ordinary and necessary business expenses may be deductible. Mileage can use actual costs or the IRS standard mileage rate, which changes; check the current rate."
+   },
+   {
+    "h": "Records",
+    "b": "The IRS recommends keeping records that support income and expenses: receipts, invoices, bank statements and mileage logs."
+   },
+   {
+    "h": "Hobby or business?",
+    "b": "The IRS looks at factors like whether you run it like a business and depend on the income. The answer changes how income and expenses are treated.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Open a separate account for side income.",
+   "Save every receipt the same day.",
+   "Log miles as you drive.",
+   "Set aside part of each payment for taxes.",
+   "Check the IRS estimated tax page each quarter."
+  ],
+  "faq": [
+   {
+    "q": "I earned a little. Do I still report it?",
+    "a": "The IRS says income from side work is generally reportable even if you do not receive a form. Check the IRS gig economy page."
+   },
+   {
+    "q": "How much should I set aside?",
+    "a": "It depends on your situation. The Real Pay calculator uses an example estimate; a tax professional can give you a real number."
+   }
+  ]
+ },
+ "sbvalidate": {
+  "title": "Validate a Side Business Before You Spend",
+  "desc": "A cheap validation checklist and interactive scorecard to test a side business idea before buying courses, inventory or ads.",
+  "crumb": "Validate Before You Spend",
+  "h1": "Validate Before You Spend",
+  "lead": "Get a real yes from a real customer first.",
+  "keyPoints": [
+   "Talk to likely customers.",
+   "Get a paid pre-order or deposit.",
+   "Test with a tiny budget.",
+   "Set a stop date."
+  ],
+  "notice": "General information. Not financial, legal, tax, or investment advice.",
+  "intro": "Validation means proof that people will pay, not that friends say it is a good idea.",
+  "sections": [
+   {
+    "h": "Cheap tests",
+    "b": "A one-page description, a message to ten likely customers or a small local listing. Spend hours, not hundreds."
+   },
+   {
+    "h": "What counts as proof",
+    "b": "Money or a firm commitment: a deposit, a paid pilot, a booked job. Likes and compliments do not count."
+   },
+   {
+    "h": "Do the math first",
+    "b": "Run the Real Pay calculator with honest costs and hours before you commit."
+   },
+   {
+    "h": "Warning signs",
+    "b": "Only friends say yes. Nobody will pay before it is finished. You need to buy a course to get started.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Write the offer in two sentences.",
+   "Ask ten likely buyers.",
+   "Ask for a deposit or paid pilot.",
+   "Run the numbers.",
+   "Decide by your stop date."
+  ],
+  "faq": [
+   {
+    "q": "How many people should I ask?",
+    "a": "Enough to see a pattern. Ten real conversations beat a hundred likes."
+   },
+   {
+    "q": "Should I build a website first?",
+    "a": "Usually not. A simple page or message is enough to test interest."
+   }
+  ]
+ },
+ "sbflags": {
+  "title": "Side Hustle Guru Red Flags: Passive Income Pitches",
+  "desc": "Red flags in side hustle pitches: passive income promises, six figures from your phone, paid mentorships and MLM-style recruiting.",
+  "crumb": "Guru Red Flags",
+  "h1": "Side Hustle Guru Red Flags",
+  "lead": "Spot the pitch before it costs you.",
+  "keyPoints": [
+   "“Passive” usually means someone else is selling to you.",
+   "Income screenshots prove nothing.",
+   "Recruiting pay is a warning sign.",
+   "Pressure to buy now is a tell."
+  ],
+  "notice": "General information, not advice. Check any offer carefully before paying.",
+  "intro": "Some people earn more selling side hustle dreams than doing side hustles. These signs suggest a pitch.",
+  "sections": [
+   {
+    "h": "“Passive income”",
+    "b": "Real businesses need work: customers, support, taxes. Pitches that promise money while you sleep skip the hard parts.",
+    "tab": "risks"
+   },
+   {
+    "h": "“Six figures from your phone”",
+    "b": "Big income claims with no typical results or costs shown. Revenue is not profit, and one person's result is not yours.",
+    "tab": "risks"
+   },
+   {
+    "h": "Paid mentorship upsells",
+    "b": "A cheap course leads to a costly “inner circle” or coaching call. Ask what you get, in writing, and the refund terms.",
+    "tab": "risks"
+   },
+   {
+    "h": "MLM-style recruiting",
+    "b": "If pay depends more on recruiting people or buying inventory than on selling to real customers, the FTC says to be careful.",
+    "tab": "risks"
+   },
+   {
+    "h": "Urgency and secrecy",
+    "b": "“Only 3 spots left”, “don't tell anyone”. Real opportunities survive a night's sleep and a second opinion.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Ask what exactly you get.",
+   "Ask for typical results, not best cases.",
+   "Read the refund terms.",
+   "Search the offer name with “complaint”.",
+   "Wait 48 hours before paying."
+  ],
+  "faq": [
+   {
+    "q": "Are all side hustle courses bad?",
+    "a": "No. Judge them on clear content, fair refunds and no income promises."
+   },
+   {
+    "q": "Is MLM illegal?",
+    "a": "Not always, but pyramid schemes are. The FTC explains how to tell the difference."
+   }
+  ]
+ },
+ "ivcalc": {
+  "title": "Compound Growth & Fees Calculator: See What Fees Cost",
+  "desc": "See how a starting amount, monthly contributions, an assumed return and annual fees change an ending balance over time. Education only.",
+  "crumb": "Compound Growth & Fees",
+  "h1": "Compound Growth & Fees Calculator",
+  "lead": "Small fees, long timelines, big difference.",
+  "keyPoints": [
+   "Growth with and without fees, side by side.",
+   "The return is an assumption you choose, not a prediction.",
+   "Shows total fees cost over time.",
+   "Saved only in this browser."
+  ],
+  "notice": "Education only. Not financial, legal, tax, or investment advice. The assumed return is not a prediction; real returns vary and can be negative.",
+  "intro": "Change the numbers and watch the two lines. The gap between them is what fees cost.",
+  "sections": [
+   {
+    "h": "Compound growth",
+    "b": "Growth earns growth on itself over time. The SEC's Investor.gov explains compound interest and offers its own calculator."
+   },
+   {
+    "h": "Why fees matter",
+    "b": "A yearly fee comes out of the whole balance every year, so the cost compounds too. Investor.gov explains how an expense ratio works."
+   },
+   {
+    "h": "Limits",
+    "b": "Real returns are not steady. Taxes, inflation and timing are not modeled. This is a what-if tool, not a forecast.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Enter a starting amount.",
+   "Add a monthly contribution.",
+   "Choose an assumed yearly return.",
+   "Enter an annual fee percentage.",
+   "Compare the two lines and the fee cost."
+  ],
+  "faq": [
+   {
+    "q": "What return should I use?",
+    "a": "We do not recommend one. Try several, including low and zero, to see the range. It is an assumption, not a prediction."
+   },
+   {
+    "q": "How are fees modeled?",
+    "a": "The annual fee percentage is taken from the balance monthly (one twelfth each month), after growth and contributions."
+   }
+  ]
+ },
+ "ivbasics": {
+  "title": "Investing Basics: Stocks, Bonds, Funds and Diversification",
+  "desc": "Plain explanations of stocks, bonds and funds, the risk and return trade-off, and diversification, with SEC and FINRA sources. Education only.",
+  "crumb": "Investing Basics",
+  "h1": "Investing Basics",
+  "lead": "The building blocks, minus the hype.",
+  "keyPoints": [
+   "Stocks are ownership; bonds are loans.",
+   "Funds pool many investments.",
+   "Higher potential return comes with higher risk.",
+   "Diversification spreads risk; it does not remove it."
+  ],
+  "notice": "Education only. Not financial, legal, tax, or investment advice.",
+  "intro": "Before anyone sells you a system, know the basic pieces.",
+  "sections": [
+   {
+    "h": "Stocks",
+    "b": "A share of a company. Value can rise or fall, sometimes sharply. Investor.gov and FINRA explain how stocks work."
+   },
+   {
+    "h": "Bonds",
+    "b": "A loan to a government or company that pays interest. Bonds carry their own risks, such as interest rate and credit risk."
+   },
+   {
+    "h": "Funds",
+    "b": "Mutual funds and exchange-traded funds pool money to hold many investments. They charge fees, shown as an expense ratio."
+   },
+   {
+    "h": "Risk vs return",
+    "b": "Investments with higher potential returns generally carry more risk of loss. No investment is free of risk."
+   },
+   {
+    "h": "Diversification",
+    "b": "Spreading money across different investments can reduce the impact of any one loss. It does not guarantee a profit or protect against all losses.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Which should I buy?",
+    "a": "We do not make recommendations. This page explains concepts only. Consider a licensed professional for advice."
+   },
+   {
+    "q": "Is diversification a guarantee?",
+    "a": "No. Investor.gov notes it can help manage risk but does not ensure a profit or guarantee against loss."
+   }
+  ]
+ },
+ "ivtrade": {
+  "title": "Trading vs Investing: What Regulators Say About Day Trading",
+  "desc": "Why day trading is risky, why costs and taxes matter, using only statements from the SEC, FINRA and the IRS. Education only.",
+  "crumb": "Trading vs Investing",
+  "h1": "Trading vs Investing",
+  "lead": "What the regulators actually say.",
+  "keyPoints": [
+   "The SEC calls day trading highly risky.",
+   "Costs add up with every trade.",
+   "Short-term gains are taxed differently.",
+   "Margin can magnify losses."
+  ],
+  "notice": "Education only. Every claim here links to an official source. Not financial, legal, tax, or investment advice.",
+  "intro": "Investing usually means holding for years. Trading means frequent buying and selling. They carry very different costs and risks.",
+  "sections": [
+   {
+    "h": "The SEC on day trading",
+    "b": "The SEC writes that most individual investors do not have the wealth, the time or the temperament to make money and to sustain the devastating losses that day trading can bring."
+   },
+   {
+    "h": "Costs",
+    "b": "The SEC notes day traders have high expenses, including commissions, training and computers, and should know how much they need to make just to break even."
+   },
+   {
+    "h": "Margin",
+    "b": "FINRA warns that frequent intraday trading comes with risks, particularly on margin, including losing some or all of your investment."
+   },
+   {
+    "h": "Taxes",
+    "b": "The IRS says assets held one year or less produce short-term gains or losses, generally taxed differently from long-term gains. Frequent trading means mostly short-term results.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does everyone lose at day trading?",
+    "a": "We only repeat what regulators say: the SEC calls it highly risky and says most individual investors are not positioned to sustain its losses."
+   },
+   {
+    "q": "Is trading illegal?",
+    "a": "No. The SEC says day trading is neither illegal nor unethical, but it can be highly risky."
+   }
+  ]
+ },
+ "ivfees": {
+  "title": "Investment Fees and Costs: Expense Ratios and Fee Drag",
+  "desc": "How expense ratios, trading costs and advisory fees reduce a balance over time, with an interactive fee drag chart. Education only.",
+  "crumb": "Fees and Costs",
+  "h1": "Fees and Costs",
+  "lead": "The one number you can control.",
+  "keyPoints": [
+   "Expense ratios are charged every year.",
+   "Trading costs add up with frequency.",
+   "Advisory fees are often a % of assets.",
+   "Fees compound like growth does, in reverse."
+  ],
+  "notice": "Education only. Not financial, legal, tax, or investment advice.",
+  "intro": "Returns are uncertain. Fees are certain. Drag the fee and watch the gap grow.",
+  "sections": [
+   {
+    "h": "Expense ratios",
+    "b": "A fund's yearly operating cost as a percentage of your investment. Investor.gov explains how it reduces returns."
+   },
+   {
+    "h": "Trading costs",
+    "b": "Commissions, spreads and other costs each time you buy or sell. More trades mean more costs."
+   },
+   {
+    "h": "Advisory fees",
+    "b": "Advisers often charge a percentage of assets each year, a flat fee or hourly. Ask for every fee in writing."
+   },
+   {
+    "h": "Hidden in plain sight",
+    "b": "A fee that sounds small is charged on the whole balance, every year, for as long as you hold.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is a good fee?",
+    "a": "We do not recommend products. Compare total costs in writing and use the chart to see their effect."
+   },
+   {
+    "q": "Where do I find a fund's fees?",
+    "a": "In its prospectus and fee table. Investor.gov explains what to look for."
+   }
+  ]
+ },
+ "ivflags": {
+  "title": "Trading Guru Red Flags: Signals, Pumps and Fake Gains",
+  "desc": "Red flags in trading-course and signal-group pitches: guaranteed returns, pump groups, prop-firm challenge upsells and fake gain screenshots.",
+  "crumb": "Guru Red Flags",
+  "h1": "Trading Guru Red Flags",
+  "lead": "If it sounds guaranteed, it isn't.",
+  "keyPoints": [
+   "Guaranteed returns are a classic fraud sign.",
+   "Group buy calls can be pump and dumps.",
+   "Gain screenshots are easy to fake.",
+   "Paid challenges make money on fees."
+  ],
+  "notice": "General information, not advice. Check any offer carefully and use official sources.",
+  "intro": "Regulators warn about many of these pitches by name. Here is what to watch for.",
+  "sections": [
+   {
+    "h": "“Guaranteed returns”",
+    "b": "All investments carry risk. A promise of guaranteed high returns is a classic warning sign. Investor.gov explains how to avoid fraud.",
+    "tab": "risks"
+   },
+   {
+    "h": "Signal groups and chat pumps",
+    "b": "Groups that tell members what to buy at the same moment can be pump-and-dump schemes. Investor.gov explains how they work.",
+    "tab": "risks"
+   },
+   {
+    "h": "Fake screenshots of gains",
+    "b": "Screens of big wins are easy to edit, cherry-pick or show from demo accounts. The SEC warns about investment fraud on social media.",
+    "tab": "risks"
+   },
+   {
+    "h": "Prop-firm challenge upsells",
+    "b": "You pay a fee to try for a “funded account”, and resets cost more. Read the rules and refund terms; ask how many paying users ever get paid.",
+    "tab": "risks"
+   },
+   {
+    "h": "Pressure and secrecy",
+    "b": "“Last chance”, “VIP only”, “don't tell anyone”. Pressure is a sales tool, not a strategy.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Are all trading courses scams?",
+    "a": "No. But no course can guarantee returns, and income or return promises are a warning sign."
+   },
+   {
+    "q": "Where can I check a person or firm?",
+    "a": "Investor.gov and FINRA offer tools to check registration. The CFTC has resources for futures and other markets."
+   }
+  ]
+ }
+});
+
 if (typeof module === "object" && module.exports) module.exports = L;
 else { root.CL_I18N = root.CL_I18N || {}; root.CL_I18N.en = L; }
 })(typeof window !== "undefined" ? window : this);

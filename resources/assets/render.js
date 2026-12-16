@@ -28,6 +28,16 @@ var PAGES = {
   fintypes: { path: "/resources/financing/loan-types/", kind: "guide", tags: ["tagGuide"] },
   finopm: { path: "/resources/financing/opm-myth/", kind: "guide", tags: ["tagGuide"] },
   finflags: { path: "/resources/financing/guru-red-flags/", kind: "guide", tags: ["tagGuide"] },
+  sbcalc: { path: "/resources/side-business/", kind: "guide", tags: ["tagCalculator"] },
+  sbbasics: { path: "/resources/side-business/basics/", kind: "guide", tags: ["tagGuide"] },
+  sbtaxes: { path: "/resources/side-business/taxes-and-records/", kind: "guide", tags: ["tagGuide"] },
+  sbvalidate: { path: "/resources/side-business/validate-before-you-spend/", kind: "guide", tags: ["tagGuide"] },
+  sbflags: { path: "/resources/side-business/guru-red-flags/", kind: "guide", tags: ["tagGuide"] },
+  ivcalc: { path: "/resources/investing-basics/", kind: "guide", tags: ["tagCalculator"] },
+  ivbasics: { path: "/resources/investing-basics/basics/", kind: "guide", tags: ["tagGuide"] },
+  ivtrade: { path: "/resources/investing-basics/trading-vs-investing/", kind: "guide", tags: ["tagGuide"] },
+  ivfees: { path: "/resources/investing-basics/fees-and-costs/", kind: "guide", tags: ["tagGuide"] },
+  ivflags: { path: "/resources/investing-basics/guru-red-flags/", kind: "guide", tags: ["tagGuide"] },
   packs: { path: "/packs/", kind: "packs" }
 };
 
@@ -284,8 +294,8 @@ function toolPage(key, L, EN, ctx, langs, state) {
   h += learn("state", esc(u.areaTitle), stateBox(key, L, ctx, state.ctxState));
   h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, P.terms || PE.terms));
   h += "</div>";
-  h += viz(key, L) + dropViz(key, L) + finViz(key, L);
-  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "") + finInteractive(key, L);
+  h += viz(key, L) + dropViz(key, L) + finViz(key, L) + tpViz(key, L);
+  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "") + finInteractive(key, L) + (["sbcalc", "ivcalc", "ivfees"].indexOf(key) < 0 ? tpTool(key, L) : "");
   if (key === "deal") h += stateChart(L);
   h += sourcesBox(key, L);
   h += packCard(key, L);
@@ -295,9 +305,9 @@ function toolPage(key, L, EN, ctx, langs, state) {
 function hubCard(L, key, img) {
   var cd = L.hub.cards[key], u = L.ui;
   return '<li><a class="glass hub-card" href="' + PAGES[key].path + '">' +
-    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel", dscalc: "calc", dsbasics: "doc", dsproducts: "search", dsmargins: "calc", dsflags: "shield", fincalc: "calc", finbasics: "doc", fintypes: "doc", finopm: "search", finflags: "shield" }[key] || "doc") + "</span>") +
+    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel", dscalc: "calc", dsbasics: "doc", dsproducts: "search", dsmargins: "calc", dsflags: "shield", fincalc: "calc", finbasics: "doc", fintypes: "doc", finopm: "search", finflags: "shield", sbcalc: "calc", sbbasics: "doc", sbtaxes: "doc", sbvalidate: "search", sbflags: "shield", ivcalc: "calc", ivbasics: "doc", ivtrade: "doc", ivfees: "calc", ivflags: "shield" }[key] || "doc") + "</span>") +
     '<div class="hub-txt"><h3>' + esc(cd.t) + '&nbsp;<span class="hub-go" aria-hidden="true">→</span></h3>' + (cd.d ? '<p class="hub-d">' + esc(cd.d) + '</p>' : "") +
-    '<span class="hub-tag">' + esc(PAGES[key].kind === "tool" ? (L.ui2.hubCalc || "") : (key === "dscalc" || key === "fincalc") ? (L.ui2.hubCalc || "") : (L.ui2.hubGuide || "")) + "</span></div></a></li>";
+    '<span class="hub-tag">' + esc(PAGES[key].kind === "tool" ? (L.ui2.hubCalc || "") : (key === "dscalc" || key === "fincalc" || key === "sbcalc" || key === "ivcalc") ? (L.ui2.hubCalc || "") : (L.ui2.hubGuide || "")) + "</span></div></a></li>";
 }
 function soonCard(L, key) {
   var cd = L.hub.cards[key];
@@ -306,8 +316,8 @@ function soonCard(L, key) {
 var NICHES = [
   { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"], fin: ["fincalc", "finbasics", "fintypes", "finopm", "finflags"], soon: [], chart: true },
   { id: "dropshipping", live: ["dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags"], soon: [] },
-  { id: "sidebusiness", live: [], soon: ["sideideas", "sidecosts"] },
-  { id: "basics", live: [], soon: ["budget", "compound", "risk"] }
+  { id: "sidebusiness", live: ["sbcalc", "sbbasics", "sbtaxes", "sbvalidate", "sbflags"], soon: [] },
+  { id: "basics", live: ["ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags"], soon: [] }
 ];
 var REQUEST_TOPICS = ["realestate", "financing", "dropshipping", "other"];
 function requestForm(L) {
@@ -540,6 +550,38 @@ function fig(t, inner) { return '<figure class="viz" data-viz><figcaption>' + es
 
 /* sources accordion + data chart */
 var SRCL = {
+  irsse: ["IRS: Self-employment tax (Social Security and Medicare taxes)","IRS: Impuesto sobre el trabajo por cuenta propia","https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"],
+  irsest: ["IRS: Estimated taxes","IRS: Impuestos estimados","https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"],
+  irsrec: ["IRS: Recordkeeping","IRS: Mantenimiento de registros","https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping"],
+  irsgig: ["IRS: Gig economy tax center","IRS: Centro tributario de la economía de plataformas","https://www.irs.gov/businesses/gig-economy-tax-center"],
+  irsmile: ["IRS: Standard mileage rates","IRS: Tarifas estándar de millaje","https://www.irs.gov/tax-professionals/standard-mileage-rates"],
+  irs1099k: ["IRS: Understanding your Form 1099-K","IRS: Entender tu Formulario 1099-K","https://www.irs.gov/businesses/understanding-your-form-1099-k"],
+  irshobby: ["IRS: Hobby or business for tax purposes","IRS: Pasatiempo o negocio para fines fiscales","https://www.irs.gov/newsroom/heres-how-to-tell-the-difference-between-a-hobby-and-a-business-for-tax-purposes"],
+  sbamkt: ["SBA: Market research and competitive analysis","SBA: Investigación de mercado y competencia","https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"],
+  sbacost: ["SBA: Calculate your startup costs","SBA: Calcula tus costos iniciales","https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"],
+  ftcmlm: ["FTC: Multi-level marketing businesses and pyramid schemes","FTC: Negocios de mercadeo multinivel y esquemas piramidales","https://consumer.ftc.gov/articles/multi-level-marketing-businesses-and-pyramid-schemes"],
+  ftcbor: ["FTC: Business Opportunity Rule","FTC: Regla sobre oportunidades de negocio","https://www.ftc.gov/legal-library/browse/rules/business-opportunity-rule"],
+  ivcomp: ["SEC Investor.gov: Compound interest calculator","SEC Investor.gov: Calculadora de interés compuesto","https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"],
+  ivcompglos: ["SEC Investor.gov: Compound interest","SEC Investor.gov: Interés compuesto","https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest"],
+  iver: ["SEC Investor.gov: Expense ratio","SEC Investor.gov: Índice de gastos","https://www.investor.gov/introduction-investing/investing-basics/glossary/expense-ratio"],
+  ivstocks: ["SEC Investor.gov: Stocks","SEC Investor.gov: Acciones","https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"],
+  ivbonds: ["SEC Investor.gov: Bonds","SEC Investor.gov: Bonos","https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"],
+  ivdiv: ["SEC Investor.gov: Diversification","SEC Investor.gov: Diversificación","https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification"],
+  ivalloc: ["SEC Investor.gov: Asset allocation","SEC Investor.gov: Asignación de activos","https://www.investor.gov/introduction-investing/getting-started/asset-allocation"],
+  finrastocks: ["FINRA: Stocks","FINRA: Acciones","https://www.finra.org/investors/investing/investment-products/stocks"],
+  finrabonds: ["FINRA: Bonds","FINRA: Bonos","https://www.finra.org/investors/investing/investment-products/bonds"],
+  finrafunds: ["FINRA: Mutual funds","FINRA: Fondos mutuos","https://www.finra.org/investors/investing/investment-products/mutual-funds"],
+  finrarisk: ["FINRA: Risk","FINRA: Riesgo","https://www.finra.org/investors/investing/investing-basics/risk"],
+  finradiv: ["FINRA: Asset allocation and diversification","FINRA: Asignación de activos y diversificación","https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification"],
+  secday: ["SEC: Day trading: your dollars at risk","SEC: Day trading: tu dinero en riesgo","https://www.sec.gov/about/reports-publications/investorpubsdaytipshtm"],
+  finraday: ["FINRA: Frequent intraday trading: understanding the basics","FINRA: Trading intradía frecuente: lo básico","https://www.finra.org/investors/insights/frequent-intraday-trading"],
+  irs409: ["IRS: Topic 409, Capital gains and losses","IRS: Tema 409, Ganancias y pérdidas de capital","https://www.irs.gov/taxtopics/tc409"],
+  ivdaytr: ["SEC Investor.gov: Day trading","SEC Investor.gov: Day trading","https://www.investor.gov/introduction-investing/investing-basics/glossary/day-trading"],
+  ivavoid: ["SEC Investor.gov: How to avoid fraud","SEC Investor.gov: Cómo evitar el fraude","https://www.investor.gov/protect-your-investments/fraud/how-avoid-fraud"],
+  ivpump: ["SEC Investor.gov: Pump and dump schemes","SEC Investor.gov: Esquemas de inflar y vender","https://www.investor.gov/introduction-investing/investing-basics/glossary/pump-and-dump-schemes"],
+  ivsocial: ["SEC Investor.gov: Social media and investment fraud (investor alert)","SEC Investor.gov: Redes sociales y fraude de inversión (alerta)","https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/social-media-and-investment-fraud-investor-alert"],
+  finrains: ["FINRA: Investor insights and alerts","FINRA: Información y alertas para inversionistas","https://www.finra.org/investors/insights"],
+  cftclr: ["CFTC: Learn and protect","CFTC: Aprende y protégete","https://www.cftc.gov/learnandprotect/learningresources"],
   hud: ["HUD User: Fair Market Rents", "HUD User: Rentas Justas de Mercado", "https://www.huduser.gov/portal/datasets/fmr.html"],
   acs: ["U.S. Census Bureau: American Community Survey", "Oficina del Censo de EE. UU.: Encuesta sobre la Comunidad Estadounidense", "https://www.census.gov/programs-surveys/acs"],
   irsllc: ["IRS: Limited liability company (LLC)", "IRS: Compañía de responsabilidad limitada (LLC)", "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc"],
@@ -561,9 +603,10 @@ var SRCL = {
   fhlmc: ["Freddie Mac Single-Family Seller/Servicer Guide", "Guía para vendedores y administradores unifamiliares de Freddie Mac", "https://guide.freddiemac.com/app/guide/"],
   square: ["Square payments fees", "Comisiones de pagos de Square", "https://squareup.com/us/en/payments/our-fees"]
 };
+var SRCMAP_TP = {"sbcalc":["irsse","irsmile","irsgig"],"sbbasics":["sbacost","irshobby"],"sbtaxes":["irsgig","irs1099k","irsest","irsse","irsrec","irsmile","irshobby"],"sbvalidate":["sbamkt","sbacost"],"sbflags":["ftcmlm","ftcbor"],"ivcalc":["ivcomp","ivcompglos","iver"],"ivbasics":["ivstocks","ivbonds","finrastocks","finrabonds","finrafunds","finrarisk","ivdiv","finradiv","ivalloc"],"ivtrade":["secday","finraday","irs409","ivdaytr"],"ivfees":["iver","finrafunds","ivcomp"],"ivflags":["ivavoid","ivpump","ivsocial","finrains","cftclr"]};
 var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: ["irsllc", "irsbs", "sba"], taxdeeds: ["tx", "mi"], dsmargins: ["shopify", "stripe", "square"], dscalc: ["shopify", "stripe", "square"], dsbasics: ["shopify", "stripe", "square"], dsproducts: ["shopify", "stripe", "square"], dsflags: ["shopify", "stripe", "square"], fincalc: ["cfpbcd", "cfppoints", "hudloans", "cfppmi"], finbasics: ["cfpbmtg", "cfpbcd", "cfppoints", "fnmaocc"], fintypes: ["hudloans", "fhahb", "fnmaocc", "fhlmc", "cfppmi"], finopm: ["cfpbmtg", "fnmaocc", "fhlmc"], finflags: ["ftccredit", "cfpbfraud", "fhahb"] };
 function sourcesBox(key, L) {
-  var list = SRCMAP[key]; if (!list || !list.length) return "";
+  var list = SRCMAP[key] || SRCMAP_TP[key]; if (!list || !list.length) return "";
   var es = L.code === "es";
   return '<details class="acc src-acc" id="sources"><summary><span>' + (es ? "Fuentes" : "Sources") + '</span></summary><div class="acc-body"><ul class="src-list">' +
     list.map(function (k) { var s = SRCL[k]; return '<li><a href="' + s[2] + '" target="_blank" rel="noopener">' + esc(s[es ? 1 : 0]) + "</a></li>"; }).join("") + "</ul></div></details>";
@@ -772,6 +815,111 @@ function finInteractive(key, L) {
   return "";
 }
 /* ---------- resources-v2: guide pages, packs, soft pack card ---------- */
+
+/* ---------- side business + investing basics ---------- */
+var TP_KEYS = ["sbcalc", "sbbasics", "sbtaxes", "sbvalidate", "sbflags", "ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags"];
+var SB_DEFAULTS = { gross: 1200, platformPct: 20, materials: 150, miles: 200, mileRate: 0.7, other: 30, seTaxPct: 15.3, otherTaxPct: 0, hours: 40, adminHours: 10, baseline: 15 };
+var IV_DEFAULTS = { start: 1000, monthly: 200, ratePct: 6, feePct: 1, years: 30 };
+var TPX = {
+ en: { sbT: "Your numbers", ivT: "Your what-if", ex: "example", h: "hrs", y: "yrs", mi: "mi",
+  gross: "Gross pay (before fees)", platformPct: "Platform fee", materials: "Materials and supplies", miles: "Miles driven", mileRate: "Cost per mile", other: "Other costs", seTaxPct: "Self-employment tax rate (example estimate)", otherTaxPct: "Extra income tax set-aside", hours: "Paid hours", adminHours: "Unpaid admin hours", baseline: "Baseline hourly wage to compare",
+  start: "Starting amount", monthly: "Monthly contribution", ratePct: "Assumed yearly return (assumption, not a prediction)", feePct: "Annual fee", years: "Years",
+  seNote: "Example estimate: 15.3% applied to 92.35% of net earnings, as described on the IRS self-employment tax page. Your situation may differ.", ivNote: "The return is an assumption you choose. Real returns vary year to year and can be negative.",
+  r: { hourly: "True hourly pay", adv: "Hourly pay the app implies", base: "Your baseline wage", diff: "Difference vs baseline", keep: "You keep", tot: "Total hours", na: "Add hours to see hourly pay.", chart: "Where the money goes · Based on your inputs", fees: "Platform fees", mat: "Materials", mil: "Mileage", oth: "Other costs", se: "SE tax set-aside", it: "Income tax set-aside", kp: "You keep",
+   end: "Ending balance with fees", endNo: "Ending balance with no fees", cost: "What fees cost", contrib: "Total you put in", lineT: "Growth with and without fees · Based on your assumptions", noFee: "No fees", withFee: "With fees", yr: "Year" },
+  valT: "Validation scorecard", valIntro: "Tick what you have actually done. Saved only in this browser.", val: ["I talked to at least ten likely customers.", "Someone paid a deposit or pre-ordered.", "I know my real costs and hours.", "My test budget is small enough to lose.", "I set a stop date and a goal."], valM: ["", "Strong signs. Start small and keep measuring.", "Some proof. Fill the gaps before spending more.", "Not validated yet. Test more before you spend."],
+  pfT: "Is this a pitch?", pfIntro: "Answer about an offer you’re considering.", reset: "Reset",
+  sbpf: ["Does it promise “passive” income?", "Does it show income screenshots but not costs?", "Is the real product a paid mentorship or coaching tier?", "Do you earn by recruiting people or buying inventory?", "Is there a countdown or “limited spots”?"],
+  ivpf: ["Does it promise or imply guaranteed returns?", "Does a group tell members what to buy at the same time?", "Is proof just screenshots of gains?", "Do you pay a fee for a challenge or “funded account”?", "Is there pressure to join now or keep it secret?"],
+  pfM: ["", "No flags ticked. Still check terms and refunds.", "{n} red flag(s). Look closely before paying.", "{n} red flags. Treat it as a sales pitch and take your time."] },
+ es: { sbT: "Tus números", ivT: "Tu hipótesis", ex: "ejemplo", h: "h", y: "años", mi: "mi",
+  gross: "Pago bruto (antes de comisiones)", platformPct: "Comisión de la plataforma", materials: "Materiales e insumos", miles: "Millas recorridas", mileRate: "Costo por milla", other: "Otros costos", seTaxPct: "Tasa de impuesto por cuenta propia (estimación de ejemplo)", otherTaxPct: "Impuesto sobre la renta apartado extra", hours: "Horas pagadas", adminHours: "Horas administrativas no pagadas", baseline: "Salario base por hora para comparar",
+  start: "Monto inicial", monthly: "Aporte mensual", ratePct: "Rendimiento anual supuesto (supuesto, no predicción)", feePct: "Comisión anual", years: "Años",
+  seNote: "Estimación de ejemplo: 15.3% sobre el 92.35% de las ganancias netas, según la página del IRS sobre el impuesto de trabajo por cuenta propia. Tu caso puede variar.", ivNote: "El rendimiento es un supuesto que eliges. Los rendimientos reales varían cada año y pueden ser negativos.",
+  r: { hourly: "Pago real por hora", adv: "Pago por hora que sugiere la app", base: "Tu salario base", diff: "Diferencia vs salario base", keep: "Te queda", tot: "Horas totales", na: "Agrega horas para ver el pago por hora.", chart: "A dónde va el dinero · Según tus datos", fees: "Comisiones", mat: "Materiales", mil: "Millaje", oth: "Otros costos", se: "Impuesto por cuenta propia", it: "Impuesto sobre la renta", kp: "Te queda",
+   end: "Saldo final con comisiones", endNo: "Saldo final sin comisiones", cost: "Lo que cuestan las comisiones", contrib: "Total aportado", lineT: "Crecimiento con y sin comisiones · Según tus supuestos", noFee: "Sin comisiones", withFee: "Con comisiones", yr: "Año" },
+  valT: "Puntuación de validación", valIntro: "Marca lo que de verdad hiciste. Se guarda solo en este navegador.", val: ["Hablé con al menos diez posibles clientes.", "Alguien pagó un depósito o un pedido anticipado.", "Conozco mis costos y horas reales.", "Mi presupuesto de prueba es pequeño y puedo perderlo.", "Fijé una fecha límite y una meta."], valM: ["", "Buenas señales. Empieza en pequeño y sigue midiendo.", "Algo de prueba. Cubre lo que falta antes de gastar más.", "Aún no está validado. Prueba más antes de gastar."],
+  pfT: "¿Es una venta?", pfIntro: "Responde sobre una oferta que estás considerando.", reset: "Reiniciar",
+  sbpf: ["¿Promete ingreso “pasivo”?", "¿Muestra capturas de ingresos pero no costos?", "¿El producto real es una mentoría o coaching pagado?", "¿Ganas por reclutar personas o comprar inventario?", "¿Hay cuenta regresiva o “lugares limitados”?"],
+  ivpf: ["¿Promete o insinúa rendimientos garantizados?", "¿Un grupo dice a todos qué comprar al mismo tiempo?", "¿La prueba son solo capturas de ganancias?", "¿Pagas por un desafío o una “cuenta fondeada”?", "¿Hay presión para unirte ya o guardar el secreto?"],
+  pfM: ["", "No marcaste señales. Aun así revisa condiciones y reembolsos.", "{n} señal(es) de alerta. Revisa bien antes de pagar.", "{n} señales de alerta. Trátalo como una venta y tómate tu tiempo."] }
+};
+function tpx(L) { return TPX[L.code === "es" ? "es" : "en"]; }
+function tpField(k, x, unit, val, extra) {
+  var pre = unit === "$" ? '<span class="pre" aria-hidden="true">$</span>' : "";
+  var suf = unit && unit !== "$" ? '<span class="affix" aria-hidden="true">' + esc(unit) + "</span>" : "";
+  return '<div class="field"><label for="tp-' + k + '">' + esc(x[k]) + (extra ? ' <span class="guru-opt">(' + esc(x.ex) + ")</span>" : "") + '</label><div class="inp' + (pre ? " has-pre" : "") + (suf ? " has-suf" : "") + '">' + pre +
+    '<input id="tp-' + k + '" name="' + k + '" type="number" inputmode="decimal" min="0" step="' + (unit === "%" ? "0.05" : (k === "mileRate" ? "0.01" : "1")) + '" value="' + val + '">' + suf + "</div></div>";
+}
+function tpCheck(store, mode, title, intro, items, msgs, reset) {
+  return '<section class="glass ix" data-tp-check data-store="' + store + '" data-mode="' + mode + '" data-m="' + esc(JSON.stringify(msgs)) + '" id="interactive"><p class="ix-t">' + esc(title) + '</p><p class="muted small">' + esc(intro) + "</p>" +
+    (mode === "score" ? '<div class="ix-bar" aria-hidden="true"><span data-tp-bar></span></div>' : "") + '<ul class="ix-check">' +
+    items.map(function (c, i) { return '<li><label><input type="checkbox" data-tp-i="' + i + '"><span>' + esc(c) + "</span></label></li>"; }).join("") + "</ul>" +
+    (reset ? '<div class="ix-act"><button type="button" class="btn btn-outline btn-sm" data-tp-reset>' + esc(reset) + "</button></div>" : "") + '<p class="ix-out" data-tp-out-msg role="status" aria-live="polite"></p></section>';
+}
+function tpTool(key, L) {
+  var x = tpx(L);
+  if (key === "sbcalc") {
+    var D = SB_DEFAULTS;
+    return '<section class="sec glass ds-calc" id="calc" data-tp-calc data-kind="sb" data-store="cl-sb-calc" data-t="' + esc(JSON.stringify(x.r)) + '" aria-labelledby="tp-calc-h"><h2 id="tp-calc-h" class="accent-h">' + esc(x.sbT) + '</h2><form class="ds-form" onsubmit="return false" novalidate><div class="ds-fields">' +
+      tpField("gross", x, "$", D.gross) + tpField("platformPct", x, "%", D.platformPct, 1) + tpField("materials", x, "$", D.materials) + tpField("miles", x, x.mi, D.miles) + tpField("mileRate", x, "$", D.mileRate, 1) + tpField("other", x, "$", D.other) +
+      tpField("seTaxPct", x, "%", D.seTaxPct) + tpField("otherTaxPct", x, "%", D.otherTaxPct, 1) + tpField("hours", x, x.h, D.hours) + tpField("adminHours", x, x.h, D.adminHours) + tpField("baseline", x, "$", D.baseline) +
+      '</div><p class="muted small fin-note">' + esc(x.seNote) + ' <a href="' + SRCL.irsse[2] + '" target="_blank" rel="noopener">IRS</a></p></form><div class="ds-out" data-tp-out aria-live="polite"></div><figure class="viz chart" data-tp-chart></figure></section>';
+  }
+  if (key === "ivcalc" || key === "ivfees") {
+    var I = IV_DEFAULTS;
+    return '<section class="sec glass ds-calc" id="calc" data-tp-calc data-kind="iv" data-store="cl-' + key + '" data-t="' + esc(JSON.stringify(x.r)) + '" aria-labelledby="tp-calc-h"><h2 id="tp-calc-h" class="accent-h">' + esc(x.ivT) + '</h2><form class="ds-form" onsubmit="return false" novalidate><div class="ds-fields">' +
+      tpField("start", x, "$", I.start) + tpField("monthly", x, "$", I.monthly) + tpField("ratePct", x, "%", I.ratePct) + tpField("feePct", x, "%", I.feePct) + tpField("years", x, x.y, I.years) +
+      (key === "ivfees" ? '<div class="field tp-range"><label for="tp-fee-range">' + esc(x.feePct) + ' <output data-tp-feeout>' + I.feePct + '%</output></label><input id="tp-fee-range" type="range" min="0" max="3" step="0.05" value="' + I.feePct + '" data-tp-fee></div>' : "") +
+      '</div><p class="muted small fin-note">' + esc(x.ivNote) + '</p></form><div class="ds-out" data-tp-out aria-live="polite"></div><figure class="viz chart" data-tp-chart></figure></section>';
+  }
+  if (key === "sbvalidate") return tpCheck("cl-sb-val", "score", x.valT, x.valIntro, x.val, x.valM, "");
+  if (key === "sbflags") return tpCheck("cl-sb-pitch", "pitch", x.pfT, x.pfIntro, x.sbpf, x.pfM, x.reset);
+  if (key === "ivflags") return tpCheck("cl-iv-pitch", "pitch", x.pfT, x.pfIntro, x.ivpf, x.pfM, x.reset);
+  return "";
+}
+var TPV = {
+ en: { mT: "Side business ideas by time and startup cost (examples)", tl: "Less time", th: "More time", cl: "Low startup cost", ch: "Higher startup cost", q: [["Freelancing a skill you have", "Tutoring or lessons"], ["Local services (cleaning, yard work)", "Pet sitting"], ["Reselling with small inventory", "Printing on demand"], ["Food or product business", "Equipment rental"]], start: "Start here",
+  qT: "Estimated taxes: generally four payment periods a year", qs: ["Period 1", "Period 2", "Period 3", "Period 4"], qn: "Check the IRS estimated taxes page for current due dates.",
+  rT: "Risk vs potential return (general concept, not to scale)", rx: "More risk", ry: "More potential return", r: ["Cash savings", "Bonds", "Diversified funds", "Single stocks"], rn: "Higher potential return generally comes with more risk of loss." },
+ es: { mT: "Ideas de negocio extra por tiempo y costo inicial (ejemplos)", tl: "Menos tiempo", th: "Más tiempo", cl: "Bajo costo inicial", ch: "Mayor costo inicial", q: [["Ofrecer una habilidad que tienes", "Clases particulares"], ["Servicios locales (limpieza, jardín)", "Cuidado de mascotas"], ["Reventa con poco inventario", "Impresión bajo demanda"], ["Negocio de comida o productos", "Renta de equipo"]], start: "Empieza aquí",
+  qT: "Impuestos estimados: generalmente cuatro periodos de pago al año", qs: ["Periodo 1", "Periodo 2", "Periodo 3", "Periodo 4"], qn: "Revisa las fechas actuales en la página de impuestos estimados del IRS.",
+  rT: "Riesgo vs rendimiento potencial (concepto general, sin escala)", rx: "Más riesgo", ry: "Más rendimiento potencial", r: ["Ahorro en efectivo", "Bonos", "Fondos diversificados", "Acciones individuales"], rn: "Más rendimiento potencial generalmente implica más riesgo de pérdida." }
+};
+function tpViz(key, L) {
+  var v = TPV[L.code === "es" ? "es" : "en"];
+  if (key === "sbflags" || key === "ivflags") {
+    var P = L.guides[key];
+    return '<ul class="flag-cards" data-viz>' + P.sections.map(function (s) { return '<li class="glass flag-card"><p class="flag-h"><span aria-hidden="true">⚑</span> ' + esc(s.h) + "</p><p>" + esc(s.b) + "</p></li>"; }).join("") + "</ul>";
+  }
+  if (key === "sbbasics") {
+    var cells = [[0, 0, "#FF5A1F", 0.28], [1, 0, "#FFB15C", 0.16], [0, 1, "#FFB15C", 0.16], [1, 1, "#8a6a55", 0.18]];
+    var s = '<svg viewBox="0 0 340 300" role="img" aria-label="' + esc(v.mT) + '">';
+    cells.forEach(function (c, i) {
+      var x = 40 + c[0] * 150, y = 10 + c[1] * 130;
+      s += '<rect x="' + x + '" y="' + y + '" width="146" height="126" rx="10" fill="' + c[2] + '" fill-opacity="' + c[3] + '" stroke="' + c[2] + '" stroke-opacity=".6"/>';
+      v.q[i].forEach(function (t, j) { s += '<foreignObject x="' + (x + 6) + '" y="' + (y + 8 + j * 52) + '" width="134" height="50"><p xmlns="http://www.w3.org/1999/xhtml" style="margin:0;font-size:12.5px;line-height:1.25;color:#F5F3EE">' + esc(t) + "</p></foreignObject>"; });
+    });
+    s += '<text x="44" y="128" fill="#FF5A1F" font-size="12" font-weight="700">★ ' + esc(v.start) + "</text>";
+    s += '<text x="113" y="285" fill="#BDB6AC" font-size="12" text-anchor="middle">' + esc(v.cl) + '</text><text x="263" y="285" fill="#BDB6AC" font-size="12" text-anchor="middle">' + esc(v.ch) + "</text>";
+    s += '<text transform="translate(26 73) rotate(-90)" fill="#BDB6AC" font-size="12" text-anchor="middle">' + esc(v.tl) + '</text><text transform="translate(26 203) rotate(-90)" fill="#BDB6AC" font-size="12" text-anchor="middle">' + esc(v.th) + "</text></svg>";
+    return fig(v.mT, s);
+  }
+  if (key === "sbtaxes") {
+    var q = '<svg viewBox="0 0 340 90" role="img" aria-label="' + esc(v.qT) + '"><line x1="30" y1="34" x2="310" y2="34" stroke="#BDB6AC" stroke-width="2"/>';
+    v.qs.forEach(function (t, i) { var cx = 40 + i * 87; q += '<circle cx="' + cx + '" cy="34" r="12" fill="#FF5A1F"/><text x="' + cx + '" y="39" fill="#0B0B0B" font-size="12" font-weight="700" text-anchor="middle">' + (i + 1) + '</text><text x="' + cx + '" y="68" fill="#F5F3EE" font-size="12" text-anchor="middle">' + esc(t) + "</text>"; });
+    return fig(v.qT, q + "</svg>") + '<p class="muted small">' + esc(v.qn) + "</p>";
+  }
+  if (key === "ivbasics") {
+    var g = '<svg viewBox="0 0 340 250" role="img" aria-label="' + esc(v.rT + ": " + v.r.join(", ")) + '"><line x1="40" y1="210" x2="320" y2="210" stroke="#BDB6AC"/><line x1="40" y1="210" x2="40" y2="20" stroke="#BDB6AC"/>' +
+      '<line x1="60" y1="195" x2="300" y2="40" stroke="#FF5A1F" stroke-dasharray="5 5" stroke-opacity=".6"/>';
+    v.r.forEach(function (t, i) { var cx = 70 + i * 74, cy = 188 - i * 46; g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (9 + i * 2) + '" fill="#FF5A1F" fill-opacity="' + (0.35 + i * 0.2) + '"/><text x="' + cx + '" y="' + (cy - 18 - i * 2) + '" fill="#F5F3EE" font-size="12" text-anchor="middle">' + esc(t) + "</text>"; });
+    g += '<text x="180" y="236" fill="#BDB6AC" font-size="12" text-anchor="middle">' + esc(v.rx) + ' →</text><text transform="translate(24 115) rotate(-90)" fill="#BDB6AC" font-size="12" text-anchor="middle">' + esc(v.ry) + " →</text></svg>";
+    return fig(v.rT, g) + '<p class="muted small">' + esc(v.rn) + "</p>";
+  }
+  if (key === "ivfees") return tpTool(key, L);
+  return "";
+}
 function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
   if (!c) return "";
@@ -799,17 +947,18 @@ function guidePage(key, L, EN, langs) {
   h += '<div class="guide g-read"><p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" + "</div>";
   if (key === "dscalc") h += dropTool(key, L);
   if (key === "fincalc") h += finTool(L);
-  if (key !== "dsflags" && key !== "finflags") h += '<div class="g-list">' + P.sections.map(function (s, i) {
+  if (key === "sbcalc" || key === "ivcalc") h += tpTool(key, L);
+  if (key !== "dsflags" && key !== "finflags" && key !== "sbflags" && key !== "ivflags") h += '<div class="g-list">' + P.sections.map(function (s, i) {
     var inner = prosecons(s.b, L, c, EN);
-    if (key.indexOf("ds") === 0 || key.indexOf("fin") === 0) return '<section class="g-sec g-open" data-tab="' + esc(s.tab || "overview") + '"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
+    if (key.indexOf("ds") === 0 || key.indexOf("fin") === 0 || TP_KEYS.indexOf(key) >= 0) return '<section class="g-sec g-open" data-tab="' + esc(s.tab || "overview") + '"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
     if (key === "sourcing") return '<section class="g-sec g-open"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
     if (key === "taxdeeds" && i === 5) return '<section class="g-sec g-open" id="sec-5"><h2 class="accent-h">' + esc(s.h) + "</h2>" + stepCards(L.code === "es" ? TD_STEPS.es : TD_STEPS.en, L, c, EN) + "</section>";
     return '<details class="acc g-acc" id="sec-' + i + '"><summary><span>' + esc(s.h) + '</span></summary><div class="acc-body">' + inner + "</div></details>";
   }).join("") + "</div>";
   if (key !== "dsflags") {} else { /* flags rendered as cards */ }
   if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h" class="accent-h">' + esc(L.ui2.stepsTitle) + "</h2>" + stepCards(P.steps, L, c, EN) + "</section>";
-  h += viz(key, L) + dropViz(key, L) + finViz(key, L);
-  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "") + finInteractive(key, L);
+  h += viz(key, L) + dropViz(key, L) + finViz(key, L) + tpViz(key, L);
+  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "") + finInteractive(key, L) + (["sbcalc", "ivcalc", "ivfees"].indexOf(key) < 0 ? tpTool(key, L) : "");
   if (key === "sourcing") h += tracker(L);
   h += learn("faq", esc(u.faqTitle), faqBlock(P));
   var used = Object.keys(c.used);
