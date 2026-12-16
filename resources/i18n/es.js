@@ -352,7 +352,7 @@ var L = {
     },
     privacy: {
       title: "Privacidad: tus números se quedan en tu navegador",
-      desc: "Cómo maneja Courseless Labs la privacidad: las calculadoras funcionan en tu navegador y nada de lo que escribes se guarda ni se nos envía.",
+      desc: "Cómo maneja Courseless Labs la privacidad: las calculadoras funcionan en tu navegador y nada de lo que escribes en ellas se guarda ni se nos envía.",
       h1: "Privacidad",
       sections: [
         { h: "Las calculadoras funcionan en tu navegador", b: "Todo lo que escribes en nuestras calculadoras se queda en tu navegador. No lo guardamos ni lo enviamos a ninguna parte." },
@@ -360,6 +360,7 @@ var L = {
         { h: "Archivos de datos", b: "Cuando consultas las Rentas Justas de Mercado, tu navegador descarga de nuestro sitio un archivo de datos públicos para ese estado o rango de códigos postales. Como cualquier visita a una página, el proveedor de hospedaje puede registrarla." },
         { h: "Hospedaje", b: "Este sitio está hospedado en GitHub Pages. GitHub puede recopilar información técnica, como direcciones IP, para operar y proteger el servicio. Consulta la declaración de privacidad de GitHub para más detalles." },
         { h: "Sin rastreadores ni contenido incrustado", b: "No usamos analítica, anuncios, cookies, píxeles de rastreo ni contenido incrustado de terceros. Nuestras fuentes tipográficas se sirven desde nuestro propio sitio. Los enlaces a Instagram y otros sitios solo te llevan ahí si haces clic." },
+        { h: "Formulario de sugerencias", b: "Si envías una sugerencia a través del formulario “¿Qué está vendiendo tu gurú?”, el mensaje y el correo opcional se envían mediante un servicio de formularios de terceros (FormSubmit) a nuestra bandeja de entrada, y se usan solo para leer las sugerencias y, si dejaste tu correo, avisarte cuando la herramienta esté disponible." },
         { h: "Preguntas", b: "Escríbenos por <a href=\"https://www.instagram.com/courselesslabs/\" rel=\"noopener\">Instagram</a>. Agregaremos un correo de contacto después de la revisión legal." }
       ]
     },

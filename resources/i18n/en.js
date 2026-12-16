@@ -358,7 +358,7 @@ var L = {
     },
     privacy: {
       title: "Privacy Policy: Your Numbers Stay in Your Browser",
-      desc: "How Courseless Labs handles privacy: calculators run in your browser, and nothing you enter is stored or sent to us. No signup needed.",
+      desc: "How Courseless Labs handles privacy: calculators run in your browser, and nothing you type into them is stored or sent to us. No signup needed.",
       h1: "Privacy",
       sections: [
         { h: "Calculators run in your browser", b: "Everything you type into our calculators stays in your browser. We don’t store it and don’t send it anywhere." },
@@ -366,6 +366,7 @@ var L = {
         { h: "Data files", b: "When you look up Fair Market Rents, your browser downloads a public data file from our site for that state or ZIP code range. Like any page request, the hosting provider may log it." },
         { h: "Hosting", b: "This site is hosted on GitHub Pages. GitHub may collect technical information, such as IP addresses, to run and secure the service. See GitHub’s privacy statement for details." },
         { h: "No trackers or embeds", b: "We don’t use analytics, ads, cookies, tracking pixels or third-party embeds. Our fonts are served from our own site. Links to Instagram and other sites only take you there when you click them." },
+        { h: "Suggestion form", b: "If you send a suggestion through the “What’s your guru selling?” form, the message and optional email are sent through a third-party form service (FormSubmit) to our inbox and used only to read suggestions and, if you gave an email, tell you when the tool is live." },
         { h: "Questions", b: "Message us on <a href=\"https://www.instagram.com/courselesslabs/\" rel=\"noopener\">Instagram</a>. A contact email will be added after legal review." }
       ]
     },
