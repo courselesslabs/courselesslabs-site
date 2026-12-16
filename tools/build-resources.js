@@ -25,7 +25,7 @@ function extraLd(key) {
   if (key === "hub") {
     crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" });
     out.push({ "@context": "https://schema.org", "@type": "CollectionPage", name: EN.hub.title, description: EN.hub.desc, url: SITE + "/resources/", inLanguage: ["en", "es"],
-      mainEntity: { "@type": "ItemList", itemListElement: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"].map((k, i) => ({ "@type": "ListItem", position: i + 1, name: EN.hub.cards[k].t, url: SITE + R.PAGES[k].path })) } });
+      mainEntity: { "@type": "ItemList", itemListElement: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds", "dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags"].map((k, i) => ({ "@type": "ListItem", position: i + 1, name: EN.hub.cards[k].t, url: SITE + R.PAGES[k].path })) } });
   }
   const P = EN.pages[key];
   if (P && P.howto) {
@@ -35,6 +35,7 @@ function extraLd(key) {
     out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: P.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   }
   if (R.PAGES[key] && R.PAGES[key].kind === "guide") crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" }, { "@type": "ListItem", position: 3, name: EN.guides[key].crumb, item: SITE + R.PAGES[key].path });
+  if (R.PAGES[key] && R.PAGES[key].kind === "guide" && EN.guides[key] && EN.guides[key].faq) out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: EN.guides[key].faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   if (key === "packs") crumbs.push({ "@type": "ListItem", position: 2, name: "Packs", item: SITE + "/packs/" });
   if (R.PAGES[key] && R.PAGES[key].kind === "legal") crumbs.push({ "@type": "ListItem", position: 2, name: EN.pages[key].crumb || EN.pages[key].h1, item: SITE + R.PAGES[key].path });
   if (crumbs.length > 1) out.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs });

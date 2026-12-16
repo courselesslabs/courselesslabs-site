@@ -116,7 +116,24 @@
   function fmrRange(fmr) { var f = num(fmr); return { low: Math.round(f * 0.9), high: Math.round(f * 1.1) }; }
   function section8Margin(rent, costsMonthly) { return num(rent) - num(costsMonthly); }
 
-  var api = { monthlyPayment: monthlyPayment, maxOffer: maxOffer, deal: deal, brrrr: brrrr, wholesale: wholesale, fmrRange: fmrRange, section8Margin: section8Margin };
+  /* Dropshipping profit per order. Fees are user inputs (percent of sale price + optional fixed fee).
+     Refunds: expected lost revenue = refund rate x sale price (example assumption; product may not be recoverable). */
+  function dropship(i) {
+    var cost = num(i.cost), ship = num(i.ship), price = num(i.price);
+    var platform = price * pct(i.platformPct), processing = price * pct(i.procPct) + num(i.procFixed);
+    var ads = num(i.ads), refunds = price * pct(i.refundPct);
+    var beforeAds = price - cost - ship - platform - processing - refunds;
+    var profit = beforeAds - ads;
+    var target = num(i.target);
+    return {
+      price: price, cost: cost, ship: ship, platform: platform, processing: processing, ads: ads, refunds: refunds,
+      profit: profit, margin: price > 0 ? profit / price * 100 : null,
+      breakEvenAds: beforeAds,
+      ordersNeeded: profit > 0 && target > 0 ? Math.ceil(target / profit) : null
+    };
+  }
+
+  var api = { monthlyPayment: monthlyPayment, maxOffer: maxOffer, deal: deal, brrrr: brrrr, wholesale: wholesale, fmrRange: fmrRange, section8Margin: section8Margin, dropship: dropship };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.CLCalc = api;
 })(typeof window !== "undefined" ? window : this);

@@ -5,7 +5,7 @@ var app = document.getElementById("app");
 if (!app) return;
 var KEY = document.body.getAttribute("data-page");
 var mq = window.matchMedia("(max-width: 767px)");
-var TABPAGES = ["sourcing", "llc", "taxdeeds", "deal", "brrrr", "wholesaling", "section8"];
+var TABPAGES = ["sourcing", "llc", "taxdeeds", "dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags", "deal", "brrrr", "wholesaling", "section8"];
 var ORDER = ["overview", "tool", "steps", "risks", "faq"];
 var LBL = { en: { overview: "Overview", tool: "Tool", steps: "Steps", risks: "Risks", faq: "FAQ", tabs: "Page sections" },
             es: { overview: "Resumen", tool: "Herramienta", steps: "Pasos", risks: "Riesgos", faq: "Preguntas", tabs: "Secciones" } };
@@ -21,16 +21,19 @@ function plan(root) {
   function add(n, t) { out.push([n, t]); }
   if (!isTool()) {
     kids.forEach(function (n) {
-      if (n.matches(".callout, .guide, [data-ix], [data-viz]")) add(n, "overview");
+      if (n.matches(".flag-cards")) add(n, "risks");
+      else if (n.matches(".callout, .guide, [data-ix], [data-viz]")) add(n, "overview");
       else if (n.matches(".g-list")) {
         Array.prototype.forEach.call(n.children, function (s, i) {
           var t = "overview";
           if (RISK[KEY] && RISK[KEY].indexOf(i) >= 0) t = "risks";
           if (KEY === "taxdeeds" && i === 5) t = "steps";
+          if (s.getAttribute("data-tab")) t = s.getAttribute("data-tab");
           add(s, t);
         });
         n.setAttribute("data-mholder", "");
-      } else if (n.matches("#tracker")) add(n, "tool");
+      } else if (n.matches("#tracker, [data-ds-calc], [data-ds-score], [data-ds-pitch]")) add(n, "tool");
+      else if (n.matches(".flag-cards")) add(n, "risks");
       else if (n.matches("section[aria-labelledby='steps-h']")) add(n, "steps");
       else if (n.matches("#faq, #glossary")) add(n, "faq");
     });
@@ -155,7 +158,7 @@ function direct() { return true; }
 /* ---- swipe dots ---- */
 function dots() {
   if (!mq.matches) { app.querySelectorAll(".swipe-dots").forEach(function (d) { d.remove(); }); return; }
-  app.querySelectorAll(".step-cards, .pc, .pack-grid").forEach(function (row) {
+  app.querySelectorAll(".step-cards, .pc, .pack-grid, .flag-cards").forEach(function (row) {
     var d = row.nextElementSibling && row.nextElementSibling.classList.contains("swipe-dots") ? row.nextElementSibling : null;
     var n = row.children.length;
     if (!d) {
@@ -390,4 +393,74 @@ new MutationObserver(function () { if (pend) return; pend = true; setTimeout(fun
 app.addEventListener("input", function () { setTimeout(cf, 0); });
 app.addEventListener("click", function () { setTimeout(cf, 0); });
 document.addEventListener("DOMContentLoaded", run); window.addEventListener("load", run); run();
+})();
+
+/* ---------- dropshipping: calculator, scorecard, pitch checker ---------- */
+(function () {
+"use strict";
+var app = document.getElementById("app"); if (!app) return;
+function es() { return document.documentElement.lang === "es"; }
+function money(n) { return (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+var DS_DEFAULTS = { cost: 8, ship: 4, price: 29.99, platformPct: 2, procPct: 3, procFixed: 0.3, ads: 8, refundPct: 5, target: 1000 };
+function calc() {
+  var box = app.querySelector("[data-ds-calc]"), C = window.CLCalc; if (!box || !C) return;
+  var v = {}; box.querySelectorAll("input[name]").forEach(function (el) { v[el.name] = el.value; });
+  var d = C.dropship(v), e = es();
+  var t = e ? { p: "Ganancia real por pedido", m: "Margen", b: "Costo de anuncios de equilibrio por venta", o: "Pedidos necesarios al mes", n: "No alcanzable: la ganancia por pedido es cero o menos.", c: "A dónde va cada venta · Según tus datos", pc: "Costo del producto", sh: "Envío", fe: "Comisiones de plataforma y pago", ad: "Anuncios", rf: "Reembolsos esperados", lf: "Ganancia" }
+            : { p: "Real profit per order", m: "Margin", b: "Break-even ad cost per sale", o: "Orders needed per month", n: "Not reachable: profit per order is zero or less.", c: "Where each sale goes · Based on your inputs", pc: "Product cost", sh: "Shipping", fe: "Platform and payment fees", ad: "Ads", rf: "Expected refunds", lf: "Profit" };
+  box.querySelector("[data-ds-out]").innerHTML = '<dl class="ds-results">' +
+    '<div class="r-big ' + (d.profit > 0 ? "pos" : "") + '"><span class="r-label">' + t.p + '</span><span class="r-value">' + money(d.profit) + "</span></div>" +
+    '<div class="r-row"><dt>' + t.m + "</dt><dd>" + (d.margin == null ? "—" : d.margin.toFixed(1) + "%") + "</dd></div>" +
+    '<div class="r-row"><dt>' + t.b + "</dt><dd>" + money(d.breakEvenAds) + "</dd></div>" +
+    '<div class="r-row"><dt>' + t.o + "</dt><dd>" + (d.ordersNeeded == null ? '<span class="muted small">' + t.n + "</span>" : d.ordersNeeded.toLocaleString("en-US")) + "</dd></div></dl>";
+  var rows = [[t.pc, d.cost, "#FFB15C"], [t.sh, d.ship, "#FFD2B0"], [t.fe, d.platform + d.processing, "#C98A5A"], [t.ad, d.ads, "#FF5A1F"], [t.rf, d.refunds, "#8a6a55"], [t.lf, d.profit, d.profit < 0 ? "#8a8a8a" : "#4CC38A"]];
+  var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r[1]); }).concat([d.price])) || 1;
+  var W = 600, rh = 42, L = 190, s = '<svg viewBox="0 0 ' + W + " " + (rh * rows.length + 6) + '" role="img" aria-label="' + t.c + ": " + rows.map(function (r) { return r[0] + " " + money(r[1]); }).join(", ") + '">';
+  rows.forEach(function (r, i) {
+    var y = 4 + i * rh, w = Math.abs(r[1]) / max * (W - L - 100);
+    s += '<text x="' + (L - 10) + '" y="' + (y + 23) + '" text-anchor="end" fill="#F5F3EE" font-size="14">' + r[0] + '</text><rect x="' + L + '" y="' + (y + 6) + '" width="' + Math.max(2, w) + '" height="24" rx="6" fill="' + r[2] + '"/><text x="' + (L + Math.max(2, w) + 8) + '" y="' + (y + 24) + '" fill="#F5F3EE" font-size="14" font-weight="700">' + money(r[1]) + "</text>";
+  });
+  box.querySelector("[data-dschart]").innerHTML = "<figcaption>" + t.c + "</figcaption>" + s + "</svg>";
+}
+function score() {
+  var box = app.querySelector("[data-ds-score]"); if (!box) return;
+  var saved = get("cl-ds-score") || [], n = 0, e = es();
+  box.querySelectorAll("input[data-ds-i]").forEach(function (b, i) { b.checked = !!saved[i]; if (b.checked) n++; });
+  box.querySelector("[data-ds-bar]").style.width = n / 5 * 100 + "%";
+  box.querySelector("[data-ds-count]").textContent = (e ? "{n} de 5" : "{n} of 5").replace("{n}", n);
+  var v = box.querySelector("[data-ds-verdict]");
+  var any = saved.some(Boolean) || n > 0;
+  v.textContent = !any ? "" : n >= 4 ? (e ? "Parece valer una prueba pequeña. Pide una muestra primero." : "Looks worth a small test. Order a sample first.") : n >= 2 ? (e ? "Mixto. Arregla los puntos sin marcar antes de gastar en anuncios." : "Mixed. Fix the unticked points before spending on ads.") : (e ? "Varias preocupaciones. Considera descartar este producto." : "Several concerns. Consider skipping this product.");
+  v.className = "ix-out" + (any ? (n >= 4 ? " is-ok" : " is-warn") : "");
+}
+function pitch() {
+  var box = app.querySelector("[data-ds-pitch]"); if (!box) return;
+  var saved = get("cl-ds-pitch") || [], n = 0, e = es();
+  box.querySelectorAll("input[data-ds-p]").forEach(function (b, i) { b.checked = !!saved[i]; if (b.checked) n++; });
+  var o = box.querySelector("[data-ds-pout]");
+  o.textContent = !saved.some(Boolean) ? "" : n >= 3 ? (e ? "{n} señales de alerta. Trátalo como una venta y tómate tu tiempo." : "{n} red flags. Treat it as a sales pitch and take your time.") .replace("{n}", n) : n >= 1 ? (e ? "{n} señal(es) de alerta. Revisa bien antes de pagar." : "{n} red flag(s). Look closely before paying.").replace("{n}", n) : (e ? "No marcaste señales. Aun así revisa condiciones y reembolsos." : "No red flags ticked. Still check terms and refund policy.");
+  o.className = "ix-out" + (saved.some(Boolean) ? (n >= 1 ? " is-warn" : " is-ok") : "");
+}
+function init() { calc(); score(); pitch(); }
+app.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("[data-ds-calc]")) { var v = {}; app.querySelectorAll("[data-ds-calc] input[name]").forEach(function (el) { v[el.name] = el.value; }); set("cl-ds-calc", v); calc(); } });
+app.addEventListener("change", function (e) {
+  var b = e.target;
+  if (b.matches && b.matches("[data-ds-score] input")) { var a = []; app.querySelectorAll("[data-ds-score] input").forEach(function (x) { a.push(x.checked); }); set("cl-ds-score", a); score(); }
+  if (b.matches && b.matches("[data-ds-pitch] input")) { var p = []; app.querySelectorAll("[data-ds-pitch] input").forEach(function (x) { p.push(x.checked); }); set("cl-ds-pitch", p); pitch(); }
+});
+app.addEventListener("click", function (e) {
+  var r = e.target.closest && e.target.closest("[data-ds-reset]"); if (!r) return;
+  set("cl-ds-pitch", null); pitch();
+});
+// restore saved calculator inputs once per render
+function restore() {
+  var box = app.querySelector("[data-ds-calc]"); if (!box || box.__r) return; box.__r = true;
+  var v = get("cl-ds-calc"); if (v) box.querySelectorAll("input[name]").forEach(function (el) { if (v[el.name] != null) el.value = v[el.name]; });
+  calc();
+}
+var pend = false;
+new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; restore(); score(); pitch(); if (app.querySelector("[data-ds-calc]") && !app.querySelector("[data-dschart] svg")) calc(); }, 0); }).observe(app, { childList: true, subtree: true });
+document.addEventListener("DOMContentLoaded", function () { restore(); init(); }); window.addEventListener("load", function () { restore(); init(); }); restore(); init();
 })();

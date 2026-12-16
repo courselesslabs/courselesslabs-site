@@ -18,6 +18,11 @@ var PAGES = {
   sourcing: { path: "/resources/deal-sourcing/", kind: "guide", tags: ["tagGuide"] },
   llc: { path: "/resources/llc/", kind: "guide", tags: ["tagGuide"] },
   taxdeeds: { path: "/resources/tax-deeds/", kind: "guide", tags: ["tagGuide"] },
+  dscalc: { path: "/resources/dropshipping/", kind: "guide", tags: ["tagCalculator"] },
+  dsbasics: { path: "/resources/dropshipping/basics/", kind: "guide", tags: ["tagGuide"] },
+  dsproducts: { path: "/resources/dropshipping/finding-products/", kind: "guide", tags: ["tagGuide"] },
+  dsmargins: { path: "/resources/dropshipping/margins-and-fees/", kind: "guide", tags: ["tagGuide"] },
+  dsflags: { path: "/resources/dropshipping/guru-red-flags/", kind: "guide", tags: ["tagGuide"] },
   packs: { path: "/packs/", kind: "packs" }
 };
 
@@ -267,8 +272,8 @@ function toolPage(key, L, EN, ctx, langs, state) {
   h += learn("state", esc(u.areaTitle), stateBox(key, L, ctx, state.ctxState));
   h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, P.terms || PE.terms));
   h += "</div>";
-  h += viz(key, L);
-  h += interactive(key, L);
+  h += viz(key, L) + dropViz(key, L);
+  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "");
   if (key === "deal") h += stateChart(L);
   h += sourcesBox(key, L);
   h += packCard(key, L);
@@ -278,9 +283,9 @@ function toolPage(key, L, EN, ctx, langs, state) {
 function hubCard(L, key, img) {
   var cd = L.hub.cards[key], u = L.ui;
   return '<li><a class="glass hub-card" href="' + PAGES[key].path + '">' +
-    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel" }[key] || "doc") + "</span>") +
+    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel", dscalc: "calc", dsbasics: "doc", dsproducts: "search", dsmargins: "calc", dsflags: "shield" }[key] || "doc") + "</span>") +
     '<div class="hub-txt"><h3>' + esc(cd.t) + '&nbsp;<span class="hub-go" aria-hidden="true">→</span></h3>' + (cd.d ? '<p class="hub-d">' + esc(cd.d) + '</p>' : "") +
-    '<span class="hub-tag">' + esc(PAGES[key].kind === "tool" ? (L.ui2.hubCalc || "") : (L.ui2.hubGuide || "")) + "</span></div></a></li>";
+    '<span class="hub-tag">' + esc(PAGES[key].kind === "tool" ? (L.ui2.hubCalc || "") : key === "dscalc" ? (L.ui2.hubCalc || "") : (L.ui2.hubGuide || "")) + "</span></div></a></li>";
 }
 function soonCard(L, key) {
   var cd = L.hub.cards[key];
@@ -289,7 +294,7 @@ function soonCard(L, key) {
 var NICHES = [
   { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"], soon: [] },
   { id: "financing", live: [], soon: ["mortgage", "credit", "ratesbasic"], chart: true },
-  { id: "dropshipping", live: [], soon: ["dsbasics", "dsproducts", "dsmargins"] },
+  { id: "dropshipping", live: ["dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags"], soon: [] },
   { id: "sidebusiness", live: [], soon: ["sideideas", "sidecosts"] },
   { id: "basics", live: [], soon: ["budget", "compound", "risk"] }
 ];
@@ -529,9 +534,12 @@ var SRCL = {
   irsbs: ["IRS: Business structures", "IRS: Estructuras de negocio", "https://www.irs.gov/businesses/small-businesses-self-employed/business-structures"],
   sba: ["SBA: Choose a business structure", "SBA: Elegir una estructura de negocio", "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure"],
   tx: ["Texas Comptroller: Property tax (example state tax-sale rules)", "Contraloría de Texas: Impuesto predial (ejemplo de reglas estatales de ventas fiscales)", "https://comptroller.texas.gov/taxes/property-tax/"],
-  mi: ["Michigan tax-sale info (example state)", "Información de ventas fiscales de Michigan (ejemplo estatal)", "https://tax-sale.info/"]
+  mi: ["Michigan tax-sale info (example state)", "Información de ventas fiscales de Michigan (ejemplo estatal)", "https://tax-sale.info/"],
+  shopify: ["Shopify pricing", "Precios de Shopify", "https://www.shopify.com/pricing"],
+  stripe: ["Stripe pricing", "Precios de Stripe", "https://stripe.com/pricing"],
+  square: ["Square payments fees", "Comisiones de pagos de Square", "https://squareup.com/us/en/payments/our-fees"]
 };
-var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: ["irsllc", "irsbs", "sba"], taxdeeds: ["tx", "mi"] };
+var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: ["irsllc", "irsbs", "sba"], taxdeeds: ["tx", "mi"], dsmargins: ["shopify", "stripe", "square"], dscalc: ["shopify", "stripe", "square"], dsbasics: ["shopify", "stripe", "square"], dsproducts: ["shopify", "stripe", "square"], dsflags: ["shopify", "stripe", "square"] };
 function sourcesBox(key, L) {
   var list = SRCMAP[key]; if (!list || !list.length) return "";
   var es = L.code === "es";
@@ -543,6 +551,75 @@ function stateChart(L) {
   var t = es ? "Renta mediana vs. valor mediano de vivienda, por estado" : "Median rent vs. median home value, by state";
   return '<figure class="viz chart" data-statechart><figcaption>' + esc(t) + '</figcaption><div data-chart-box></div>' +
     '<p class="muted small src-line">' + esc(es ? "Fuente: Oficina del Censo de EE. UU., ACS 2025, estimaciones de 1 año (tablas B25064, B25077). Cada punto es un estado." : "Source: U.S. Census Bureau, ACS 2025 1-year estimates (tables B25064, B25077). Each dot is one state.") + ' <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">census.gov</a></p></figure>';
+}
+
+/* ---------- dropshipping ---------- */
+var DSX = {
+ en: { inT: "Your numbers per order", ex: "example", cost: "Product cost", ship: "Shipping", price: "Sale price", platformPct: "Platform fee (% of sale)", procPct: "Payment processing (% of sale)", procFixed: "Payment processing (fixed per order)", ads: "Ad cost per sale", refundPct: "Refund rate (% of sales)", target: "Target monthly profit",
+  profit: "Real profit per order", margin: "Margin", be: "Break-even ad cost per sale", orders: "Orders needed per month", none: "Not reachable: profit per order is zero or less.", chart: "Where each sale goes · Based on your inputs",
+  fees: "Platform and payment fees", left: "Profit",
+  scT: "Product scorecard", scIntro: "Tick what is true for this product. Saved in your browser.", sc: ["Margin stays healthy after all costs", "Shipping time is acceptable", "Competition is manageable", "Low return or breakage risk", "Supplier seems reliable (sample, reviews, response time)"],
+  scGood: "Looks worth a small test. Order a sample first.", scMid: "Mixed. Fix the unticked points before spending on ads.", scLow: "Several concerns. Consider skipping this product.", score: "{n} of 5",
+  pfT: "Is this a pitch?", pfIntro: "Answer about an offer you’re considering.", pf: ["Does it show income screenshots or lifestyle images?", "Does it promise a monthly income within a set time?", "Does it sell a “winning products” list?", "Is there an upsell to coaching or mentorship?", "Does it use countdown timers or “limited spots”?"],
+  yes: "Yes", no: "No", check: "Check", reset: "Reset", pfMany: "{n} red flags. Treat it as a sales pitch and take your time.", pfSome: "{n} red flag(s). Look closely before paying.", pfNone: "No red flags ticked. Still check terms and refund policy.",
+  cmpH: ["Cost", "What to check", "Official pricing"], cmpRows: [["Store platform plan", "Monthly fee and any transaction fee", "Store platform pricing"], ["Apps", "Monthly app fees", "—"], ["Payment processing", "Percentage plus fixed fee per payment", "Payment processor pricing"], ["Ads", "Cost per sale, not per click", "—"], ["Refunds and chargebacks", "Refund rate and dispute fees", "—"]],
+  cmpNote: "Check current pricing on each provider’s site. Fees vary by plan, country and payment method.", links: "Pricing pages checked Dec 16, 2026:",
+  flow: "Where the money flows", flowN: ["Customer pays", "Your store", "Supplier ships"], flowC: ["Platform and payment fees", "Ads bring the customer", "Product and shipping cost"] },
+ es: { inT: "Tus números por pedido", ex: "ejemplo", cost: "Costo del producto", ship: "Envío", price: "Precio de venta", platformPct: "Comisión de plataforma (% de la venta)", procPct: "Procesamiento de pago (% de la venta)", procFixed: "Procesamiento de pago (fijo por pedido)", ads: "Costo de anuncios por venta", refundPct: "Tasa de reembolso (% de ventas)", target: "Meta de ganancia mensual",
+  profit: "Ganancia real por pedido", margin: "Margen", be: "Costo de anuncios de equilibrio por venta", orders: "Pedidos necesarios al mes", none: "No alcanzable: la ganancia por pedido es cero o menos.", chart: "A dónde va cada venta · Según tus datos",
+  fees: "Comisiones de plataforma y pago", left: "Ganancia",
+  scT: "Tarjeta de evaluación de producto", scIntro: "Marca lo que sea cierto para este producto. Se guarda en tu navegador.", sc: ["El margen sigue siendo bueno tras todos los costos", "El tiempo de envío es aceptable", "La competencia es manejable", "Bajo riesgo de devolución o daño", "El proveedor parece confiable (muestra, reseñas, tiempo de respuesta)"],
+  scGood: "Parece valer una prueba pequeña. Pide una muestra primero.", scMid: "Mixto. Arregla los puntos sin marcar antes de gastar en anuncios.", scLow: "Varias preocupaciones. Considera descartar este producto.", score: "{n} de 5",
+  pfT: "¿Es esto una venta?", pfIntro: "Responde sobre una oferta que estás considerando.", pf: ["¿Muestra capturas de ingresos o imágenes de estilo de vida?", "¿Promete un ingreso mensual en un plazo fijo?", "¿Vende una lista de “productos ganadores”?", "¿Hay una venta adicional de coaching o mentoría?", "¿Usa conteos regresivos o “lugares limitados”?"],
+  yes: "Sí", no: "No", check: "Revisar", reset: "Reiniciar", pfMany: "{n} señales de alerta. Trátalo como una venta y tómate tu tiempo.", pfSome: "{n} señal(es) de alerta. Revisa bien antes de pagar.", pfNone: "No marcaste señales. Aun así revisa condiciones y reembolsos.",
+  cmpH: ["Costo", "Qué revisar", "Precios oficiales"], cmpRows: [["Plan de la plataforma de tienda", "Cuota mensual y cualquier comisión por transacción", "Precios de la plataforma"], ["Apps", "Cuotas mensuales de apps", "—"], ["Procesamiento de pagos", "Porcentaje más monto fijo por pago", "Precios del procesador de pagos"], ["Anuncios", "Costo por venta, no por clic", "—"], ["Reembolsos y contracargos", "Tasa de reembolso y comisiones por disputa", "—"]],
+  cmpNote: "Revisa los precios actuales en el sitio de cada proveedor. Las comisiones varían por plan, país y método de pago.", links: "Páginas de precios revisadas el 16 dic 2026:",
+  flow: "Cómo fluye el dinero", flowN: ["El cliente paga", "Tu tienda", "El proveedor envía"], flowC: ["Comisiones de plataforma y pago", "Los anuncios traen al cliente", "Costo de producto y envío"] }
+};
+var DS_DEFAULTS = { cost: 8, ship: 4, price: 29.99, platformPct: 2, procPct: 3, procFixed: 0.3, ads: 8, refundPct: 5, target: 1000 };
+var DS_LINKS = [["Shopify", "https://www.shopify.com/pricing"], ["Stripe", "https://stripe.com/pricing"], ["Square", "https://squareup.com/us/en/payments/our-fees"]];
+function dsField(k, x, unit) {
+  return '<div class="field"><label for="ds-' + k + '">' + esc(x[k]) + (["platformPct", "procPct", "procFixed", "refundPct"].indexOf(k) >= 0 ? ' <span class="guru-opt">(' + esc(x.ex) + ")</span>" : "") + '</label><div class="inp' + (unit === "$" ? " has-pre" : " has-suf") + '">' +
+    (unit === "$" ? '<span class="pre" aria-hidden="true">$</span>' : "") + '<input id="ds-' + k + '" name="' + k + '" type="number" inputmode="decimal" min="0" step="' + (unit === "%" ? "0.1" : "0.5") + '" value="' + DS_DEFAULTS[k] + '">' + (unit === "%" ? '<span class="suf" aria-hidden="true">%</span>' : "") + "</div></div>";
+}
+function dropTool(key, L) {
+  var x = DSX[L.code === "es" ? "es" : "en"];
+  if (key === "dscalc") {
+    return '<section class="sec glass ds-calc" id="calc" data-ds-calc aria-labelledby="ds-calc-h"><h2 id="ds-calc-h" class="accent-h">' + esc(x.inT) + '</h2><form class="ds-form" onsubmit="return false" novalidate><div class="ds-fields">' +
+      dsField("cost", x, "$") + dsField("ship", x, "$") + dsField("price", x, "$") + dsField("platformPct", x, "%") + dsField("procPct", x, "%") + dsField("procFixed", x, "$") + dsField("ads", x, "$") + dsField("refundPct", x, "%") + dsField("target", x, "$") +
+      '</div></form><div class="ds-out" data-ds-out aria-live="polite"></div><figure class="viz chart" data-dschart></figure><noscript><p class="muted small">' + esc(x.notice || "") + "</p></noscript></section>";
+  }
+  if (key === "dsproducts") {
+    return '<section class="glass ix" data-ds-score id="interactive"><p class="ix-t">' + esc(x.scT) + '</p><p class="muted small">' + esc(x.scIntro) + '</p><div class="ix-bar" aria-hidden="true"><span data-ds-bar></span></div><p class="muted small" data-ds-count></p><ul class="ix-check">' +
+      x.sc.map(function (c, i) { return '<li><label><input type="checkbox" data-ds-i="' + i + '"><span>' + esc(c) + "</span></label></li>"; }).join("") + '</ul><p class="ix-out" data-ds-verdict role="status" aria-live="polite"></p></section>';
+  }
+  if (key === "dsflags") {
+    return '<section class="glass ix" data-ds-pitch id="interactive"><p class="ix-t">' + esc(x.pfT) + '</p><p class="muted small">' + esc(x.pfIntro) + '</p><ul class="ix-check">' +
+      x.pf.map(function (c, i) { return '<li><label><input type="checkbox" data-ds-p="' + i + '"><span>' + esc(c) + "</span></label></li>"; }).join("") + '</ul><div class="ix-act"><button type="button" class="btn btn-outline btn-sm" data-ds-reset>' + esc(x.reset) + '</button></div><p class="ix-out" data-ds-pout role="status" aria-live="polite"></p></section>';
+  }
+  return "";
+}
+function dropViz(key, L) {
+  var x = DSX[L.code === "es" ? "es" : "en"];
+  if (key === "dsbasics") {
+    var box = function (i, label) { return '<rect x="' + (8 + i * 230) + '" y="14" width="180" height="52" rx="12" fill="#161616" stroke="#FF5A1F" stroke-width="1.5"/><text x="' + (98 + i * 230) + '" y="45" text-anchor="middle" fill="#F5F3EE" font-size="14" font-weight="700">' + esc(label) + "</text>"; };
+    var body = '<defs><marker id="dah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF5A1F"/></marker></defs>' +
+      x.flowN.map(function (l, i) { return box(i, l); }).join("") +
+      [0, 1].map(function (i) { var xx = 188 + i * 230; return '<line x1="' + (xx + 44) + '" y1="40" x2="' + xx + '" y2="40" stroke="#FF5A1F" stroke-width="2" marker-end="url(#dah)"/>'; }).join("") +
+      '<line x1="418" y1="40" x2="374" y2="40" stroke="#FFB15C" stroke-width="2" marker-end="url(#dah)"/>' +
+      '<text x="328" y="92" text-anchor="middle" fill="#FFB15C" font-size="12">' + esc(x.flowC[0]) + '</text><text x="98" y="92" text-anchor="middle" fill="#BDBAB3" font-size="12">' + esc(x.flowC[1]) + '</text><text x="558" y="92" text-anchor="middle" fill="#BDBAB3" font-size="12">' + esc(x.flowC[2]) + "</text>";
+    return fig(x.flow, '<svg viewBox="0 0 684 104" role="img" aria-label="' + esc(x.flow + ": " + x.flowN.join(", ") + ". " + x.flowC.join(". ")) + '">' + body + "</svg>");
+  }
+  if (key === "dsmargins") {
+    return fig(L.code === "es" ? "Costos a revisar" : "Costs to check", '<div class="cmp"><table><thead><tr>' + x.cmpH.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      x.cmpRows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("") + '</tbody></table></div><p class="muted small">' + esc(x.cmpNote) + '</p><p class="muted small src-line">' + esc(x.links) + " " +
+      DS_LINKS.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + "</a>"; }).join(" · ") + "</p>");
+  }
+  if (key === "dsflags") {
+    var P = L.guides.dsflags;
+    return '<ul class="flag-cards" data-viz>' + P.sections.map(function (s) { return '<li class="glass flag-card"><p class="flag-h"><span aria-hidden="true">⚑</span> ' + esc(s.h) + "</p><p>" + esc(s.b) + "</p></li>"; }).join("") + "</ul>";
+  }
+  return "";
 }
 /* ---------- resources-v2: guide pages, packs, soft pack card ---------- */
 function packCard(key, L) {
@@ -570,14 +647,18 @@ function guidePage(key, L, EN, langs) {
   h += keyPoints(P, L);
   if (P.notice) h += callout(esc(P.notice));
   h += '<div class="guide g-read"><p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" + "</div>";
-  h += '<div class="g-list">' + P.sections.map(function (s, i) {
+  if (key === "dscalc") h += dropTool(key, L);
+  if (key !== "dsflags") h += '<div class="g-list">' + P.sections.map(function (s, i) {
     var inner = prosecons(s.b, L, c, EN);
+    if (key.indexOf("ds") === 0) return '<section class="g-sec g-open" data-tab="' + esc(s.tab || "overview") + '"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
     if (key === "sourcing") return '<section class="g-sec g-open"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
     if (key === "taxdeeds" && i === 5) return '<section class="g-sec g-open" id="sec-5"><h2 class="accent-h">' + esc(s.h) + "</h2>" + stepCards(L.code === "es" ? TD_STEPS.es : TD_STEPS.en, L, c, EN) + "</section>";
     return '<details class="acc g-acc" id="sec-' + i + '"><summary><span>' + esc(s.h) + '</span></summary><div class="acc-body">' + inner + "</div></details>";
   }).join("") + "</div>";
+  if (key !== "dsflags") {} else { /* flags rendered as cards */ }
   if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h" class="accent-h">' + esc(L.ui2.stepsTitle) + "</h2>" + stepCards(P.steps, L, c, EN) + "</section>";
-  h += viz(key, L);
+  h += viz(key, L) + dropViz(key, L);
+  h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "");
   h += interactive(key, L);
   if (key === "sourcing") h += tracker(L);
   h += learn("faq", esc(u.faqTitle), faqBlock(P));

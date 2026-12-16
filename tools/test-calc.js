@@ -58,3 +58,19 @@ t("bad input is treated as 0, never NaN", () => { const x = C.deal({ price: "abc
 
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
+
+// Dropshipping: cost 8, ship 4, price 29.99, platform 2%, processing 3% + 0.30, ads 8, refunds 5%
+// platform 0.5998; processing 0.8997 + 0.30 = 1.1997; refunds 1.4995
+// before ads = 29.99 - 8 - 4 - 0.5998 - 1.1997 - 1.4995 = 14.691
+// profit = 6.691; margin = 22.3108%; orders for $1,000 = ceil(149.4545) = 150
+t("dropship: hand-checked example", () => {
+  const d = C.dropship({ cost: 8, ship: 4, price: 29.99, platformPct: 2, procPct: 3, procFixed: 0.3, ads: 8, refundPct: 5, target: 1000 });
+  near(d.profit, 6.691, 0.001, "profit");
+  near(d.margin, 22.3108, 0.001, "margin");
+  near(d.breakEvenAds, 14.691, 0.001, "break-even ads");
+  assert.strictEqual(d.ordersNeeded, 150);
+});
+t("dropship: no profit means no order count", () => {
+  const d = C.dropship({ cost: 20, ship: 5, price: 25, platformPct: 2, procPct: 3, procFixed: 0.3, ads: 5, refundPct: 5, target: 1000 });
+  assert.strictEqual(d.ordersNeeded, null);
+});

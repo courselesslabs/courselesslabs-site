@@ -472,3 +472,18 @@ a.hub-card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .src-list a,.src-line a{color:var(--amber)}
 .chart{max-width:760px}
 @media(max-width:767px){.mpanel>.sec,.mpanel>.tracker{padding-top:0;margin-top:0}.mpanel>.sec>h2{margin-top:0}.mpanel>.learn{padding-top:0}.mpanel>details.learn>summary{padding-top:4px}}
+/* dropshipping */
+.ds-calc{margin-top:28px;padding:22px;max-width:860px}
+.ds-fields{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.ds-fields{grid-template-columns:repeat(3,1fr)}}
+.ds-results{display:grid;gap:8px;margin:18px 0 0}
+.ds-results .r-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.ds-results .r-big{margin-bottom:6px}
+.flag-cards{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flag-card{padding:16px 18px;border-top:3px solid #FF5A1F}
+.flag-h{font-weight:800;margin:0 0 6px}
+.flag-h span{color:#FF5A1F}
+.flag-card p{margin:0;font-size:.94rem}
+@media(max-width:767px){.flag-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px}.flag-cards>li{flex:0 0 84%;scroll-snap-align:start}}
+.hub-grid.is-live .hub-card h3 .hub-go{pointer-events:none}
+@media(max-width:767px){.hub-grid.is-live .hub-card h3{padding-right:26px}.hub-grid.is-live .hub-card h3 .hub-go{right:0}}
