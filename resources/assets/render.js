@@ -1032,8 +1032,8 @@ var UP_LINE = {
 };
 var UP_TIER = { starter: ["Starter", "$2.47", "Inicial"], toolkit: ["Toolkit", "$5.97", "Kit"], everything: ["Everything", "$9.97", "Todo"] };
 var UP_WHAT = {
-  sheet: ["Ready-made spreadsheet", "Hoja de cálculo lista"],
-  deal: ["Deal Analyzer spreadsheet", "Hoja Deal Analyzer"],
+  sheet: ["Ready-made spreadsheet", "Hoja de cálculo lista para usar"],
+  deal: ["Ready-made spreadsheet", "Hoja de cálculo lista para usar"],
   kitL: ["Landlord Toolkit", "Landlord Toolkit"],
   kitD: ["Dropshipping Research Kit", "Dropshipping Research Kit"],
   kitS: ["Side Business Kit", "Side Business Kit"]
@@ -1042,7 +1042,7 @@ var UP_BTN = ["Get the spreadsheet", "Obtén la hoja"];
 function upLine(key, L) {
   var u = UP_LINE[key]; if (!u) return "";
   var es = L.code === "es", t = UP_TIER[u[0]], w = UP_WHAT[u[3]];
-  return '<div class="up-call"><div class="up-call-t"><p class="up-call-h">' + esc(u[es ? 2 : 1]) + '</p><p class="up-call-s">' + esc(w[es ? 1 : 0]) + " · " + esc(es ? t[2] : t[0]) + " " + t[1] + '</p></div>' +
+  return '<div class="up-call"><div class="up-call-t"><p class="up-call-h">' + esc(u[es ? 2 : 1]) + '</p><p class="up-call-s">' + esc(w[es ? 1 : 0]) + '</p></div>' +
     '<a class="up-call-b" href="/packs/#' + u[0] + '">' + esc(UP_BTN[es ? 1 : 0]) + ' <span aria-hidden="true">→</span></a></div>';
 }
 function upDisc(L) { return '<p class="disc-small">' + esc(L.ui.disclaimerSmall) + "</p>"; }
