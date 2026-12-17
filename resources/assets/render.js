@@ -430,7 +430,7 @@ var IX = {
   llcT: "Do I need an LLC? Quick helper", llcIntro: "General information, not legal or tax advice.",
   llcQ: ["Do you own, or plan to own, a rental property?", "Do you want the rental’s finances kept separate from your own?", "Do you have landlord liability insurance?", "Does the property have a mortgage?", "Are you comfortable with state fees and annual filings?"],
   llcEnd: "Talk to a CPA or attorney before forming an LLC or moving a property into one.",
-  llcA: "An LLC is often considered by rental owners who want separation. It is not a substitute for insurance.",
+  llcA: "Many rental owners consider an LLC to keep the rental separate from their own finances. It isn’t a substitute for insurance.",
   llcB: "If you don’t own a rental, an LLC may not be relevant yet.",
   llcIns: "Insurance usually comes first, so ask an insurance agent about coverage.",
   llcMort: "A mortgage can have a due-on-sale clause, so ask your lender in writing.",
@@ -795,10 +795,10 @@ function finViz(key, L) {
       ["Financiamiento del vendedor", "Se negocia", "Cuando el vendedor acepta cobrar en pagos", "La hipoteca existente del vendedor puede tener cláusula de vencimiento anticipado; pagos globales"]
     ] : [
       ["Conventional", "Set by the lender; usually higher for investment properties than for a primary home", "Buyers with solid credit and documented income", "Credit and income requirements; private mortgage insurance with a small down payment"],
-      ["FHA", 'As low as 3.5% (<a href="https://www.hud.gov/buying/loans" target="_blank" rel="noopener">HUD</a>)', "People who live in the property: at least one borrower must occupy it within 60 days and for at least one year (" + hb + ")", "Investment properties are not eligible (" + hb + "); FHA mortgage insurance premiums; loan limits"],
+      ["FHA", 'As low as 3.5% (<a href="https://www.hud.gov/buying/loans" target="_blank" rel="noopener">HUD</a>)', "People who live in the property: at least one borrower must occupy it within 60 days and for at least one year (" + hb + ")", "Investment properties aren’t eligible (" + hb + "); FHA mortgage insurance premiums; loan limits"],
       ["DSCR", "Set by the lender", "Investors who qualify on the property’s rent", "Often costs more than a primary-home loan; rent must cover the payment"],
       ["Hard money", "Set by the lender; based on the property’s value", "Short projects, like fix and sell", "High rates and points; short terms; balloon payment at the end"],
-      ["Private money", "Negotiated", "People with a trusted individual lender", "Terms are not standardized; check the contract and state law"],
+      ["Private money", "Negotiated", "People with a trusted individual lender", "Terms aren’t standardized; check the contract and state law"],
       ["Seller financing", "Negotiated", "When the seller agrees to be paid over time", "The seller’s existing mortgage may have a due-on-sale clause; balloon payments"]
     ];
     var t = esL ? "Comparación de tipos de préstamo" : "Loan types compared";
@@ -988,6 +988,7 @@ function guidePage(key, L, EN, langs) {
   h += packCard(key, L);
   return h;
 }
+var PACK_CHECKOUT = { starter: "https://whop.com/checkout/plan_GBSJ4PyREMRsv", toolkit: "https://whop.com/checkout/plan_jobNF4eMxGp9J", everything: "https://whop.com/checkout/plan_UMitYOG5diXQz" };
 function packsPage(L, langs) {
   var K = L.packs;
   var h = pagebar(L, "packs", langs, null);
@@ -999,13 +1000,8 @@ function packsPage(L, langs) {
     return '<li class="glass pack' + (p.id === "toolkit" ? " is-mid" : "") + '" id="' + esc(p.id) + '"><p class="pack-tag">' + esc(p.tag) + '</p><h2>' + esc(p.name) + '</h2><p class="pack-price">' + esc(p.price) + '</p><p class="muted pack-d">' + esc(p.d) + "</p>" +
       '<h3>' + esc(K.inside) + '</h3><ul class="pack-in">' + p.inside.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
       
-      '<form class="pack-notify" data-notify data-pack="' + esc(p.name) + '" novalidate>' +
-      '<p class="pack-soon">' + esc(K.notify) + "</p>" +
-      '<label for="' + id + '">' + esc(K.emailLabel) + ' <span class="guru-opt">' + esc(K.emailOpt) + "</span></label>" +
-      '<div class="pack-row"><input id="' + id + '" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" aria-describedby="' + id + '-help ' + id + '-err"><button type="submit" class="btn btn-outline btn-sm">' + esc(K.send) + "</button></div>" +
-      '<p class="muted small" id="' + id + '-help">' + esc(K.emailHelp) + '</p><p class="guru-err" id="' + id + '-err" hidden>' + esc(K.errEmail) + '</p>' +
-      '<input type="text" name="_honey" class="guru-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<p class="guru-msg" role="status" aria-live="polite"></p></form></li>';
+      '<div class="pack-buy"><a class="btn btn-dark pack-buy-btn" href="' + esc(PACK_CHECKOUT[p.id] || '/packs/') + '">' + esc(K.buy || 'Buy') + ' — ' + esc(p.price) + '</a>' +
+      '<p class="muted small">' + esc(K.buyNote || '') + '</p></div></li>';
   }).join("") + "</ul>";
   h += '<div class="packs-more"><details class="acc" id="what-not"><summary><span>' + esc(K.notTitle) + '</span></summary><div class="acc-body packs-not"><ul class="packs-not-cols">' + K.items.map(function (p) {
     return '<li><p class="packs-not-h">' + esc(p.name) + '</p><ul class="pack-not">' + p.not.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></li>";

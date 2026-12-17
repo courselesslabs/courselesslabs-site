@@ -216,7 +216,7 @@ function lang() { return document.documentElement.lang === "es" ? "es" : "en"; }
 var T = {
  en: { ok: "No red flags in your answers. Still confirm title, redemption and costs with a title company or attorney before bidding.", warn: "Pause on: {list}. Research these, or price them in, before bidding.",
   flags: ["title and other liens", "occupancy", "redemption rules", "repairs and condition"], done: "{n} of {t} done",
-  a: "An LLC is often considered by rental owners who want separation. It is not a substitute for insurance.", b: "If you don’t own a rental, an LLC may not be relevant yet.",
+  a: "Many rental owners consider an LLC to keep the rental separate from their own finances. It isn’t a substitute for insurance.", b: "If you don’t own a rental, an LLC may not be relevant yet.",
   ins: "Insurance usually comes first, so ask an insurance agent about coverage.", mort: "A mortgage can have a due-on-sale clause, so ask your lender in writing.", cost: "Fees and filings are part of keeping an LLC, so weigh the cost.", end: "Talk to a CPA or attorney before forming an LLC or moving a property into one.",
   ch: ["Driving for dollars", "MLS and agents", "Wholesalers", "Direct mail", "Probate", "Expired listings"] },
  es: { ok: "No hay alertas en tus respuestas. Aun así, confirma título, rescate y costos con una compañía de títulos o un abogado antes de ofertar.", warn: "Detente en: {list}. Investiga estos puntos, o inclúyelos en el precio, antes de ofertar.",

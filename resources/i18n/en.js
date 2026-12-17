@@ -1058,7 +1058,7 @@ var L = {
   "hubGuide": "Guide",
   "navPacks": "Packs",
   "trackerTitle": "Lead tracker",
-  "trackerIntro": "Keep a simple list of leads. It is saved only in this browser.",
+  "trackerIntro": "Keep a simple list of leads. It’s saved only in this browser.",
   "trAddress": "Address or lead",
   "trSource": "Source",
   "trStatus": "Status",
@@ -1155,7 +1155,7 @@ var L = {
    "lead": "What an LLC does and doesn’t do for a rental.",
    "keyPoints": [
     "An LLC can help separate a rental from your personal finances.",
-    "It is not a substitute for insurance.",
+    "It isn’t a substitute for insurance.",
     "Moving a mortgaged property into an LLC can raise the due-on-sale clause.",
     "Talk to a CPA or attorney first."
    ],
@@ -1290,7 +1290,7 @@ var L = {
     },
     {
      "q": "Does this include monthly app or plan costs?",
-     "a": "No. It is per order. Subtract fixed monthly costs from your monthly profit."
+     "a": "No. It’s per order. Subtract fixed monthly costs from your monthly profit."
     }
    ]
   },
@@ -1415,7 +1415,7 @@ var L = {
     "Monthly plans and apps are fixed costs.",
     "Check current pricing before you plan."
    ],
-   "notice": "Pricing changes. Check each provider’s current pricing page. Examples in the calculator are not quotes.",
+   "notice": "Pricing changes. Check each provider’s current pricing page. Examples in the calculator aren’t quotes.",
    "intro": "Small fees add up on low-priced products. List every cost before you set a price.",
    "sections": [
     {
@@ -1443,7 +1443,7 @@ var L = {
     },
     {
      "q": "What is a good margin?",
-     "a": "There is no single number. It must cover fixed costs and your time."
+     "a": "There’s no single number. It must cover fixed costs and your time."
     }
    ]
   },
@@ -1464,7 +1464,7 @@ var L = {
    "sections": [
     {
      "h": "Income screenshots",
-     "b": "Easy to fake or cherry-pick. Revenue is not profit.",
+     "b": "Easy to fake or cherry-pick. Revenue isn’t profit.",
      "tab": "risks"
     },
     {
@@ -1528,12 +1528,12 @@ var L = {
     },
     {
      "h": "What is left out",
-     "b": "Cash flow here does not subtract vacancy, repairs, management or FHA mortgage insurance premiums. Treat it as a best case. Hard-money loans are short-term, so check the balloon date against your hold period.",
+     "b": "Cash flow here doesn’t subtract vacancy, repairs, management or FHA mortgage insurance premiums. Treat it as a best case. Hard-money loans are short-term, so check the balloon date against your hold period.",
      "tab": "risks"
     },
     {
      "h": "FHA is for homes you live in",
-     "b": "FHA loans require at least one borrower to occupy the property, and investment properties are generally not eligible. It is included so you can compare the math, for example a house hack where you live in one unit.",
+     "b": "FHA loans require at least one borrower to occupy the property, and investment properties are generally not eligible. It’s included so you can compare the math, for example a house hack where you live in one unit.",
      "tab": "risks"
     }
    ],
@@ -1721,7 +1721,7 @@ var L = {
    "faq": [
     {
      "q": "Is using other people’s money bad?",
-     "a": "Not by itself. It is a tool with costs and risks. Run the numbers including a downside case."
+     "a": "Not by itself. It’s a tool with costs and risks. Run the numbers, including a downside case."
     },
     {
      "q": "Does an LLC protect me from a personal guarantee?",
@@ -1810,6 +1810,8 @@ var L = {
   "emailOpt": "(optional)",
   "emailHelp": "Only if you want one email when this pack is available. Leave it blank to just see the details.",
   "send": "Notify me",
+  "buy": "Buy",
+  "buyNote": "One-time purchase. Secure checkout by Whop.",
   "ok": "Thanks. If you left an email, we’ll let you know when it’s available.",
   "okNoEmail": "Noted. Nothing was sent, because no email was entered.",
   "errEmail": "That email doesn’t look right.",
@@ -2021,7 +2023,7 @@ Object.assign(L.guides, {
   "intro": "Enter one month (or one week) of numbers. Results update as you type and are saved only in this browser.",
   "sections": [
    {
-    "h": "Why the app's number is not your pay",
+    "h": "Why the app's number isn’t your pay",
     "b": "Gross earnings ignore platform cuts, gas, supplies and the hours you spend messaging, invoicing and driving between jobs. Those hours are real work."
    },
    {
@@ -2044,7 +2046,7 @@ Object.assign(L.guides, {
   "faq": [
    {
     "q": "Is the 15.3% rate exact for me?",
-    "a": "It is an example estimate based on the IRS self-employment tax page. Your actual tax depends on your situation. Check the IRS page or a tax professional."
+    "a": "It’s an example estimate based on the IRS self-employment tax page. Your actual tax depends on your situation. Check the IRS page or a tax professional."
    },
    {
     "q": "What counts as admin hours?",
@@ -2069,7 +2071,7 @@ Object.assign(L.guides, {
   "sections": [
    {
     "h": "Time",
-    "b": "Be honest about hours after work, family and rest. A plan that needs 25 hours a week will not fit into 6."
+    "b": "Be honest about hours after work, family and rest. A plan that needs 25 hours a week won’t fit into 6."
    },
    {
     "h": "Skill",
@@ -2095,7 +2097,7 @@ Object.assign(L.guides, {
   "faq": [
    {
     "q": "Which side business pays best?",
-    "a": "There is no single answer. Pay depends on your skills, market and costs. Use the Real Pay calculator with your own numbers."
+    "a": "There’s no single answer. Pay depends on your skills, market and costs. Use the Real Pay calculator with your own numbers."
    },
    {
     "q": "Do I need to register a business?",
@@ -2120,7 +2122,7 @@ Object.assign(L.guides, {
   "sections": [
    {
     "h": "1099 forms",
-    "b": "Platforms and clients may send forms like 1099-NEC or 1099-K. The IRS says you must report income even if you do not get a form."
+    "b": "Platforms and clients may send forms like 1099-NEC or 1099-K. The IRS says you must report income even if you don’t get a form."
    },
    {
     "h": "Estimated taxes",
@@ -2150,7 +2152,7 @@ Object.assign(L.guides, {
   "faq": [
    {
     "q": "I earned a little. Do I still report it?",
-    "a": "The IRS says income from side work is generally reportable even if you do not receive a form. Check the IRS gig economy page."
+    "a": "The IRS says income from side work is generally reportable even if you don’t receive a form. Check the IRS gig economy page."
    },
    {
     "q": "How much should I set aside?",
@@ -2171,7 +2173,7 @@ Object.assign(L.guides, {
    "Set a stop date."
   ],
   "notice": "General information. Not financial, legal, tax, or investment advice.",
-  "intro": "Validation means proof that people will pay, not that friends say it is a good idea.",
+  "intro": "Validation means proof that people will pay, not that friends say it’s a good idea.",
   "sections": [
    {
     "h": "Cheap tests",
@@ -2179,7 +2181,7 @@ Object.assign(L.guides, {
    },
    {
     "h": "What counts as proof",
-    "b": "Money or a firm commitment: a deposit, a paid pilot, a booked job. Likes and compliments do not count."
+    "b": "Money or a firm commitment: a deposit, a paid pilot, a booked job. Likes and compliments don’t count."
    },
    {
     "h": "Do the math first",
@@ -2187,7 +2189,7 @@ Object.assign(L.guides, {
    },
    {
     "h": "Warning signs",
-    "b": "Only friends say yes. Nobody will pay before it is finished. You need to buy a course to get started.",
+    "b": "Only friends say yes. Nobody will pay before it’s finished. You need to buy a course to get started.",
     "tab": "risks"
    }
   ],
@@ -2231,7 +2233,7 @@ Object.assign(L.guides, {
    },
    {
     "h": "“Six figures from your phone”",
-    "b": "Big income claims with no typical results or costs shown. Revenue is not profit, and one person's result is not yours.",
+    "b": "Big income claims with no typical results or costs shown. Revenue isn’t profit, and one person's result isn’t yours.",
     "tab": "risks"
    },
    {
@@ -2280,7 +2282,7 @@ Object.assign(L.guides, {
    "Shows total fees cost over time.",
    "Saved only in this browser."
   ],
-  "notice": "Education only. Not financial, legal, tax, or investment advice. The assumed return is not a prediction; real returns vary and can be negative.",
+  "notice": "Education only. Not financial, legal, tax, or investment advice. The assumed return isn’t a prediction; real returns vary and can be negative.",
   "intro": "Change the numbers and watch the two lines. The gap between them is what fees cost.",
   "sections": [
    {
@@ -2293,7 +2295,7 @@ Object.assign(L.guides, {
    },
    {
     "h": "Limits",
-    "b": "Real returns are not steady. Taxes, inflation and timing are not modeled. This is a what-if tool, not a forecast.",
+    "b": "Real returns aren’t steady. Taxes, inflation and timing aren’t modeled. This is a what-if tool, not a forecast.",
     "tab": "risks"
    }
   ],
@@ -2307,7 +2309,7 @@ Object.assign(L.guides, {
   "faq": [
    {
     "q": "What return should I use?",
-    "a": "We do not recommend one. Try several, including low and zero, to see the range. It is an assumption, not a prediction."
+    "a": "We don’t recommend one. Try several, including low and zero, to see the range. It’s an assumption, not a prediction."
    },
    {
     "q": "How are fees modeled?",
@@ -2348,14 +2350,14 @@ Object.assign(L.guides, {
    },
    {
     "h": "Diversification",
-    "b": "Spreading money across different investments can reduce the impact of any one loss. It does not guarantee a profit or protect against all losses.",
+    "b": "Spreading money across different investments can reduce the impact of any one loss. It doesn’t guarantee a profit or protect against all losses.",
     "tab": "risks"
    }
   ],
   "faq": [
    {
     "q": "Which should I buy?",
-    "a": "We do not make recommendations. This page explains concepts only. Consider a licensed professional for advice."
+    "a": "We don’t make recommendations. This page explains concepts only. Consider a licensed professional for advice."
    },
    {
     "q": "Is diversification a guarantee?",
@@ -2443,7 +2445,7 @@ Object.assign(L.guides, {
   "faq": [
    {
     "q": "What is a good fee?",
-    "a": "We do not recommend products. Compare total costs in writing and use the chart to see their effect."
+    "a": "We don’t recommend products. Compare total costs in writing and use the chart to see their effect."
    },
    {
     "q": "Where do I find a fund's fees?",
