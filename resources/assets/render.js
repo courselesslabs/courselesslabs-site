@@ -308,7 +308,7 @@ function toolPage(key, L, EN, ctx, langs, state) {
     '<p class="sr-only" id="calc-status" role="status" aria-live="polite"></p>' +
     '<div class="calc">' +
     (key === "section8" ? s8form(L, state.v, ctx) : form(key, L, state.v)) +
-    '<div class="glass results" id="results" aria-labelledby="res-h"><h3 class="r-title" id="res-h">' + esc(u.resultsTitle) + '</h3><div id="results-body">' + results(key, L, state.v, state.s8) + "</div></div></div></section>";
+    '<div class="glass results" id="results" aria-labelledby="res-h"><h3 class="r-title" id="res-h">' + esc(u.resultsTitle) + '</h3><div id="results-body">' + results(key, L, state.v, state.s8) + "</div>" + upLine(key, L) + "</div></div></section>";
   h += disclaimerBox(L);
   h += '<div class="learn-list">';
   h += learn("how", esc(u.howToTitle), stepCards(P.howto, L, c, EN));
@@ -689,7 +689,7 @@ function dropTool(key, L) {
   if (key === "dscalc") {
     return '<section class="sec glass ds-calc" id="calc" data-ds-calc aria-labelledby="ds-calc-h"><h2 id="ds-calc-h" class="accent-h">' + esc(x.inT) + '</h2><form class="ds-form" onsubmit="return false" novalidate><div class="ds-fields">' +
       dsField("cost", x, "$") + dsField("ship", x, "$") + dsField("price", x, "$") + dsField("platformPct", x, "%") + dsField("procPct", x, "%") + dsField("procFixed", x, "$") + dsField("ads", x, "$") + dsField("refundPct", x, "%") + dsField("target", x, "$") +
-      '</div></form><div class="ds-out" data-ds-out aria-live="polite"></div><figure class="viz chart" data-dschart></figure><noscript><p class="muted small">' + esc(x.notice || "") + "</p></noscript></section>";
+      '</div></form><div class="ds-out" data-ds-out aria-live="polite"></div>' + upLine("dscalc", L) + '<figure class="viz chart" data-dschart></figure><noscript><p class="muted small">' + esc(x.notice || "") + "</p></noscript></section>";
   }
   if (key === "dsproducts") {
     return '<section class="glass ix" data-ds-score id="interactive"><p class="ix-t">' + esc(x.scT) + '</p><p class="muted small">' + esc(x.scIntro) + '</p><div class="ix-bar" aria-hidden="true"><span data-ds-bar></span></div><p class="muted small" data-ds-count></p><ul class="ix-check">' +
@@ -776,7 +776,7 @@ function finTool(L) {
         }).join("") +
         (k === "hard" ? '<label class="fin-io"><input type="checkbox" name="hard.io" checked> ' + esc(x.io) + "</label>" : "") + "</fieldset>";
     }).join("") + '</div><p class="muted small fin-note">' + esc(x.rateNote) + "</p></form>" +
-    '<div class="fin-out" data-fin-out aria-live="polite"></div><figure class="viz chart" data-finchart></figure><noscript><p class="muted small">' + esc(x.rateNote) + "</p></noscript></section>";
+    '<div class="fin-out" data-fin-out aria-live="polite"></div>' + upLine("fincalc", L) + '<figure class="viz chart" data-finchart></figure><noscript><p class="muted small">' + esc(x.rateNote) + "</p></noscript></section>";
   return h;
 }
 function finViz(key, L) {
@@ -901,7 +901,7 @@ function tpTool(key, L) {
     return '<section class="sec glass ds-calc" id="calc" data-tp-calc data-kind="sb" data-store="cl-sb-calc" data-t="' + esc(JSON.stringify(x.r)) + '" aria-labelledby="tp-calc-h"><h2 id="tp-calc-h" class="accent-h">' + esc(x.sbT) + '</h2><form class="ds-form" onsubmit="return false" novalidate><div class="ds-fields">' +
       tpField("gross", x, "$", D.gross) + tpField("platformPct", x, "%", D.platformPct, 1) + tpField("materials", x, "$", D.materials) + tpField("miles", x, x.mi, D.miles) + tpField("mileRate", x, "$", D.mileRate, 1) + tpField("other", x, "$", D.other) +
       tpField("seTaxPct", x, "%", D.seTaxPct) + tpField("otherTaxPct", x, "%", D.otherTaxPct, 1) + tpField("hours", x, x.h, D.hours) + tpField("adminHours", x, x.h, D.adminHours) + tpField("baseline", x, "$", D.baseline) +
-      '</div><p class="muted small fin-note">' + esc(x.seNote) + ' <a href="' + SRCL.irsse[2] + '" target="_blank" rel="noopener">IRS</a></p></form><div class="ds-out" data-tp-out aria-live="polite"></div><figure class="viz chart" data-tp-chart></figure></section>';
+      '</div><p class="muted small fin-note">' + esc(x.seNote) + ' <a href="' + SRCL.irsse[2] + '" target="_blank" rel="noopener">IRS</a></p></form><div class="ds-out" data-tp-out aria-live="polite"></div>' + upLine("sbcalc", L) + '<figure class="viz chart" data-tp-chart></figure></section>';
   }
   if (key === "ivcalc" || key === "ivfees") {
     var I = IV_DEFAULTS;
@@ -1007,10 +1007,63 @@ function trViz(key, L) {
   if (key === "ivcalc") h += '<section class="sec tr-sub"><h3 class="soon-h sub-h" id="g-trading">Trading</h3><ul class="g-tool-list">' + v.links.slice(0, 3).concat([v.links[4]]).map(function (l) { return '<li><a class="glass g-tool" href="' + PAGES[l[0]].path + '">' + esc(l[1]) + ' <span aria-hidden="true">→</span></a></li>'; }).join("") + "</ul></section>";
   return h;
 }
+
+/* ---------- upsells: results-moment lines, previews, free vs pack ---------- */
+var UP_IMG = {
+  deal: ["deal-analyzer-example", 1596, 2489, "Deal Analyzer spreadsheet, Example tab: inputs and results for a made-up property, 123 Maple St", "Hoja Deal Analyzer, pestaña Example: datos y resultados de una propiedad inventada, 123 Maple St"],
+  lead: ["lead-tracker-example", 1600, 257, "Lead Tracker spreadsheet, Example tab: six made-up leads with stages and follow-up dates, plus a summary by stage", "Hoja Lead Tracker, pestaña Example: seis prospectos inventados con etapas y fechas de seguimiento, más un resumen por etapa"],
+  rent: ["rent-ledger-example", 1600, 1189, "Rent Ledger spreadsheet, Example tab: made-up rent payments and expenses for Unit A and Unit B, with a yearly summary", "Hoja Rent Ledger, pestaña Example: pagos de renta y gastos inventados de Unit A y Unit B, con resumen anual"],
+  prod: ["product-scorecard-example", 1600, 205, "Product Scorecard spreadsheet, Example tab: three made-up products with profit per order, margin and scores", "Hoja Product Scorecard, pestaña Example: tres productos inventados con ganancia por pedido, margen y puntuaciones"],
+  side: ["side-hustle-hourly-example", 1600, 1215, "Side Hustle Real Hourly Rate spreadsheet, Example tab: a made-up weekend dog-walking month with costs, hours and real hourly rate", "Hoja Side Hustle Real Hourly Rate, pestaña Example: un mes inventado de paseo de perros con costos, horas y pago real por hora"]
+};
+var UP_TIER_IMGS = { starter: ["deal"], toolkit: ["deal", "lead"], everything: ["deal", "lead", "rent", "prod", "side"] };
+function upPic(k, L, cls, sizes) {
+  var m = UP_IMG[k], es = L && L.code === "es", b = "/assets/img/packs/" + m[0];
+  return '<img class="' + cls + '" src="' + b + '-800.webp" srcset="' + b + '-800.webp 800w, ' + b + '.webp ' + m[1] + 'w" sizes="' + sizes + '" width="' + m[1] + '" height="' + m[2] + '" alt="' + esc(m[es ? 4 : 3]) + '" loading="lazy" decoding="async">';
+}
+var UP_LINE = {
+  deal: ["starter", "Want to save this deal and compare several? Get the spreadsheet:", "¿Quieres guardar este trato y comparar varios? Obtén la hoja:"],
+  brrrr: ["starter", "Want to save this BRRRR deal and compare several? Get the spreadsheet:", "¿Quieres guardar este trato BRRRR y comparar varios? Obtén la hoja:"],
+  wholesaling: ["toolkit", "Want due-diligence checklists for deals like this? Get the Toolkit:", "¿Quieres listas de revisión para tratos como este? Obtén el Kit:"],
+  section8: ["everything", "Want rent ledgers and landlord templates? Get the Landlord Toolkit in Everything:", "¿Quieres libros de renta y plantillas para propietarios? Obtén el Landlord Toolkit en Todo:"],
+  fincalc: ["starter", "Want these loan numbers next to the deal math? Get the Deal Analyzer:", "¿Quieres estos números del préstamo junto al análisis del trato? Obtén el Deal Analyzer:"],
+  dscalc: ["everything", "Want to score and compare products before you spend? Get the Dropshipping Research Kit in Everything:", "¿Quieres puntuar y comparar productos antes de gastar? Obtén el Dropshipping Research Kit en Todo:"],
+  sbcalc: ["everything", "Want this hourly-rate math in a spreadsheet you can keep? Get the Side Business Kit in Everything:", "¿Quieres este cálculo de pago por hora en una hoja para guardar? Obtén el Side Business Kit en Todo:"]
+};
+var UP_TIER = { starter: ["Starter", "$2.47", "Inicial"], toolkit: ["Toolkit", "$5.97", "Kit"], everything: ["Everything", "$9.97", "Todo"] };
+function upLine(key, L) {
+  var u = UP_LINE[key]; if (!u) return "";
+  var es = L.code === "es", t = UP_TIER[u[0]];
+  return '<p class="up-line"><a href="/packs/#' + u[0] + '">' + esc(u[es ? 2 : 1]) + " " + esc(es ? t[2] : t[0]) + ", " + t[1] + ' <span aria-hidden="true">→</span></a></p>';
+}
+var UP_FV = {
+  en: { h: "Free calculator vs spreadsheet", free: "Free calculator", sheet: "Spreadsheet", tab: "Compare",
+    f: ["One deal at a time", "Nothing is saved", "Needs the web"],
+    s: ["Save and compare many deals", "5-year projection", "A filled-in example", "Works offline in Excel or Google Sheets", "Yours to keep"],
+    pv: "Previews: Example tabs with made-up numbers", swipe: "Swipe to see more" },
+  es: { h: "Calculadora gratis vs hoja de cálculo", free: "Calculadora gratis", sheet: "Hoja de cálculo", tab: "Comparar",
+    f: ["Un trato a la vez", "No se guarda nada", "Necesita internet"],
+    s: ["Guarda y compara muchos tratos", "Proyección a 5 años", "Un ejemplo ya lleno", "Funciona sin internet en Excel o Google Sheets", "Tuya para siempre"],
+    pv: "Vistas previas: pestañas Example con números inventados", swipe: "Desliza para ver más" }
+};
+function upGallery(tier, L) {
+  var v = UP_FV[L.code === "es" ? "es" : "en"];
+  return '<div class="up-gal" aria-label="' + esc(v.pv) + '"><ul class="up-strip">' + UP_TIER_IMGS[tier].map(function (k) {
+    return '<li><a href="/assets/img/packs/' + UP_IMG[k][0] + '.webp" target="_blank" rel="noopener">' + upPic(k, L, "up-shot", "(max-width: 767px) 70vw, 220px") + "</a></li>";
+  }).join("") + '</ul><p class="muted small up-cap">' + esc(v.pv) + "</p></div>";
+}
+function upCompare(L) {
+  var v = UP_FV[L.code === "es" ? "es" : "en"];
+  function col(title, items, cls, img) {
+    return '<li class="glass up-col ' + cls + '"><p class="up-col-h">' + esc(title) + "</p><ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + (img ? upPic("deal", L, "up-col-img", "(max-width: 767px) 70vw, 260px") : "") + "</li>";
+  }
+  return '<section class="sec up-fv" aria-labelledby="up-fv-h"><h2 id="up-fv-h" class="accent-h">' + esc(v.h) + '</h2><ul class="up-cols">' + col(v.free, v.f, "is-free", false) + col(v.sheet, v.s, "is-sheet", true) + "</ul></section>";
+}
 function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
   if (!c) return "";
-  return '<aside class="glass pack-card" aria-label="' + esc(K.cardLink) + '"><div><p class="pack-card-t">' + esc(c.t) + '</p><p class="pack-card-p">' + esc(c.p) + '</p><p class="muted small">' + esc(K.cardNote) + '</p></div>' +
+  var th = c.img ? '<span class="pack-card-th">' + upPic(c.img, L, "", "96px") + "</span>" : "";
+  return '<aside class="glass pack-card' + (th ? " has-thumb" : "") + '" aria-label="' + esc(K.cardLink) + '">' + th + '<div><p class="pack-card-t">' + esc(c.t) + '</p><p class="pack-card-p">' + esc(c.p) + '</p><p class="muted small">' + esc(K.cardNote) + '</p></div>' +
     '<a class="btn btn-outline btn-sm" href="/packs/#' + esc(c.tier || "") + '">' + esc(K.cardLink) + ' <span aria-hidden="true">→</span></a></aside>';
 }
 function tracker(L) {
@@ -1067,11 +1120,12 @@ function packsPage(L, langs) {
   h += '<ul class="pack-grid">' + K.items.map(function (p) {
     var id = "pk-" + p.id;
     return '<li class="glass pack' + (p.id === "toolkit" ? " is-mid" : "") + '" id="' + esc(p.id) + '"><p class="pack-tag">' + esc(p.tag) + '</p><h2>' + esc(p.name) + '</h2><p class="pack-price">' + esc(p.price) + '</p><p class="muted pack-d">' + esc(p.d) + "</p>" +
-      '<h3>' + esc(K.inside) + '</h3><ul class="pack-in">' + p.inside.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<h3>' + esc(K.inside) + '</h3><ul class="pack-in">' + p.inside.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + upGallery(p.id, L) +
       
       '<div class="pack-buy"><a class="btn btn-dark pack-buy-btn" href="' + esc(PACK_CHECKOUT[p.id] || '/packs/') + '">' + esc(K.buy || 'Buy') + ' — ' + esc(p.price) + '</a>' +
       '<p class="muted small">' + esc(K.buyNote || '') + '</p></div></li>';
   }).join("") + "</ul>";
+  h += upCompare(L);
   h += '<div class="packs-more"><details class="acc" id="what-not"><summary><span>' + esc(K.notTitle) + '</span></summary><div class="acc-body packs-not"><ul class="packs-not-cols">' + K.items.map(function (p) {
     return '<li><p class="packs-not-h">' + esc(p.name) + '</p><ul class="pack-not">' + p.not.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></li>";
   }).join("") + '</ul></div></details>' +
