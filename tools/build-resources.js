@@ -10,7 +10,7 @@ const EN = require("../resources/i18n/en.js");
 const states = JSON.parse(fs.readFileSync(path.join(ROOT, "resources/data/states.json"), "utf8"));
 const LANGS = [{ code: "en", name: "English" }, { code: "es", name: "Español" }];
 const SITE = "https://courselesslabs.com";
-const BUILD = "20261217u";
+const BUILD = "20261217w";
 
 const ORG = { "@context": "https://schema.org", "@type": "Organization", name: "Courseless Labs", url: SITE + "/", logo: SITE + "/assets/icon-512.png",
   description: "An indie studio building simulators and apps that let you practice real-world investing before you risk real money.", slogan: "Be your own guru", sameAs: ["https://www.instagram.com/courselesslabs/"] };

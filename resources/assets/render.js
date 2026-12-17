@@ -210,7 +210,7 @@ function results(key, L, v, extra) {
     return s8results(L, v, extra || {});
   }
   if (say.length) out += '<div class="verdict"><h3>' + esc(R.verdict) + "</h3><p>" + say.join(" ") + "</p></div>";
-  return out + '<p class="disc-small">' + esc(U.disclaimerSmall) + "</p>";
+  return out;
 }
 
 function s8results(L, v, x) {
@@ -233,7 +233,7 @@ function s8results(L, v, x) {
   var series = x.zip && x.safmr ? x.safmr : a.fmr;
   if (series && series.length) out += '<figure class="viz chart" data-fmrchart data-vals="' + esc(series.slice(0, 5).join(",")) + '" data-area="' + esc(a.name) + '" data-zip="' + (x.zip && x.safmr ? "1" : "") + '" data-bed="' + b + '"></figure>';
   out += '<p class="r-source">' + esc(fill(R.s8Source, { fy: x.fy || 2027, start: (x.fy || 2027) - 1 })) + ' <a href="https://www.huduser.gov/portal/datasets/fmr.html" target="_blank" rel="noopener">huduser.gov</a></p>';
-  return out + '<p class="disc-small">' + esc(U.disclaimerSmall) + "</p>";
+  return out;
 }
 
 function s8form(L, v, ctx) {
@@ -308,7 +308,7 @@ function toolPage(key, L, EN, ctx, langs, state) {
     '<p class="sr-only" id="calc-status" role="status" aria-live="polite"></p>' +
     '<div class="calc">' +
     (key === "section8" ? s8form(L, state.v, ctx) : form(key, L, state.v)) +
-    '<div class="glass results" id="results" aria-labelledby="res-h"><h3 class="r-title" id="res-h">' + esc(u.resultsTitle) + '</h3><div id="results-body">' + results(key, L, state.v, state.s8) + "</div>" + upLine(key, L) + "</div></div></section>";
+    '<div class="glass results" id="results" aria-labelledby="res-h"><h3 class="r-title" id="res-h">' + esc(u.resultsTitle) + '</h3><div id="results-body">' + results(key, L, state.v, state.s8) + "</div>" + upLine(key, L) + upDisc(L) + "</div></div></section>";
   h += disclaimerBox(L);
   h += '<div class="learn-list">';
   h += learn("how", esc(u.howToTitle), stepCards(P.howto, L, c, EN));
@@ -1022,20 +1022,30 @@ function upPic(k, L, cls, sizes) {
   return '<img class="' + cls + '" src="' + b + '-800.webp" srcset="' + b + '-800.webp 800w, ' + b + '.webp ' + m[1] + 'w" sizes="' + sizes + '" width="' + m[1] + '" height="' + m[2] + '" alt="' + esc(m[es ? 4 : 3]) + '" loading="lazy" decoding="async">';
 }
 var UP_LINE = {
-  deal: ["starter", "Want to save this deal and compare several? Get the spreadsheet:", "¿Quieres guardar este trato y comparar varios? Obtén la hoja:"],
-  brrrr: ["starter", "Want to save this BRRRR deal and compare several? Get the spreadsheet:", "¿Quieres guardar este trato BRRRR y comparar varios? Obtén la hoja:"],
-  wholesaling: ["toolkit", "Want due-diligence checklists for deals like this? Get the Toolkit:", "¿Quieres listas de revisión para tratos como este? Obtén el Kit:"],
-  section8: ["everything", "Want rent ledgers and landlord templates? Get the Landlord Toolkit in Everything:", "¿Quieres libros de renta y plantillas para propietarios? Obtén el Landlord Toolkit en Todo:"],
-  fincalc: ["starter", "Want these loan numbers next to the deal math? Get the Deal Analyzer:", "¿Quieres estos números del préstamo junto al análisis del trato? Obtén el Deal Analyzer:"],
-  dscalc: ["everything", "Want to score and compare products before you spend? Get the Dropshipping Research Kit in Everything:", "¿Quieres puntuar y comparar productos antes de gastar? Obtén el Dropshipping Research Kit en Todo:"],
-  sbcalc: ["everything", "Want this hourly-rate math in a spreadsheet you can keep? Get the Side Business Kit in Everything:", "¿Quieres este cálculo de pago por hora en una hoja para guardar? Obtén el Side Business Kit en Todo:"]
+  deal: ["starter", "Save this deal and compare several", "Guarda este trato y compara varios", "sheet"],
+  brrrr: ["starter", "Save this BRRRR deal and compare several", "Guarda este trato BRRRR y compara varios", "sheet"],
+  wholesaling: ["toolkit", "Get due-diligence checklists for deals like this", "Consigue listas de revisión para tratos como este", "sheet"],
+  section8: ["everything", "Get rent ledgers and landlord templates", "Consigue libros de renta y plantillas para propietarios", "kitL"],
+  fincalc: ["starter", "Put these loan numbers next to the deal math", "Pon estos números del préstamo junto al análisis del trato", "deal"],
+  dscalc: ["everything", "Score and compare products before you spend", "Puntúa y compara productos antes de gastar", "kitD"],
+  sbcalc: ["everything", "Keep this hourly-rate math in a spreadsheet", "Guarda este cálculo de pago por hora en una hoja", "kitS"]
 };
 var UP_TIER = { starter: ["Starter", "$2.47", "Inicial"], toolkit: ["Toolkit", "$5.97", "Kit"], everything: ["Everything", "$9.97", "Todo"] };
+var UP_WHAT = {
+  sheet: ["Ready-made spreadsheet", "Hoja de cálculo lista para usar"],
+  deal: ["Ready-made spreadsheet", "Hoja de cálculo lista para usar"],
+  kitL: ["Landlord Toolkit", "Landlord Toolkit"],
+  kitD: ["Dropshipping Research Kit", "Dropshipping Research Kit"],
+  kitS: ["Side Business Kit", "Side Business Kit"]
+};
+var UP_BTN = ["Get the spreadsheet", "Obtén la hoja"];
 function upLine(key, L) {
   var u = UP_LINE[key]; if (!u) return "";
-  var es = L.code === "es", t = UP_TIER[u[0]];
-  return '<p class="up-line"><a href="/packs/#' + u[0] + '">' + esc(u[es ? 2 : 1]) + " " + esc(es ? t[2] : t[0]) + ", " + t[1] + ' <span aria-hidden="true">→</span></a></p>';
+  var es = L.code === "es", t = UP_TIER[u[0]], w = UP_WHAT[u[3]];
+  return '<div class="up-call"><div class="up-call-t"><p class="up-call-h">' + esc(u[es ? 2 : 1]) + '</p><p class="up-call-s">' + esc(w[es ? 1 : 0]) + '</p></div>' +
+    '<a class="up-call-b" href="/packs/#' + u[0] + '">' + esc(UP_BTN[es ? 1 : 0]) + ' <span aria-hidden="true">→</span></a></div>';
 }
+function upDisc(L) { return '<p class="disc-small">' + esc(L.ui.disclaimerSmall) + "</p>"; }
 var UP_FV = {
   en: { h: "Free calculator vs spreadsheet", free: "Free calculator", sheet: "Spreadsheet", tab: "Compare",
     f: ["One deal at a time", "Nothing is saved", "Needs the web"],
