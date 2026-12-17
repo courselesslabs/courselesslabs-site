@@ -430,7 +430,7 @@ var IX = {
   llcT: "Do I need an LLC? Quick helper", llcIntro: "General information, not legal or tax advice.",
   llcQ: ["Do you own, or plan to own, a rental property?", "Do you want the rental’s finances kept separate from your own?", "Do you have landlord liability insurance?", "Does the property have a mortgage?", "Are you comfortable with state fees and annual filings?"],
   llcEnd: "Talk to a CPA or attorney before forming an LLC or moving a property into one.",
-  llcA: "An LLC is often considered by rental owners who want separation. It is not a substitute for insurance.",
+  llcA: "Many rental owners consider an LLC to keep the rental separate from their own finances. It isn’t a substitute for insurance.",
   llcB: "If you don’t own a rental, an LLC may not be relevant yet.",
   llcIns: "Insurance usually comes first, so ask an insurance agent about coverage.",
   llcMort: "A mortgage can have a due-on-sale clause, so ask your lender in writing.",
@@ -795,10 +795,10 @@ function finViz(key, L) {
       ["Financiamiento del vendedor", "Se negocia", "Cuando el vendedor acepta cobrar en pagos", "La hipoteca existente del vendedor puede tener cláusula de vencimiento anticipado; pagos globales"]
     ] : [
       ["Conventional", "Set by the lender; usually higher for investment properties than for a primary home", "Buyers with solid credit and documented income", "Credit and income requirements; private mortgage insurance with a small down payment"],
-      ["FHA", 'As low as 3.5% (<a href="https://www.hud.gov/buying/loans" target="_blank" rel="noopener">HUD</a>)', "People who live in the property: at least one borrower must occupy it within 60 days and for at least one year (" + hb + ")", "Investment properties are not eligible (" + hb + "); FHA mortgage insurance premiums; loan limits"],
+      ["FHA", 'As low as 3.5% (<a href="https://www.hud.gov/buying/loans" target="_blank" rel="noopener">HUD</a>)', "People who live in the property: at least one borrower must occupy it within 60 days and for at least one year (" + hb + ")", "Investment properties aren’t eligible (" + hb + "); FHA mortgage insurance premiums; loan limits"],
       ["DSCR", "Set by the lender", "Investors who qualify on the property’s rent", "Often costs more than a primary-home loan; rent must cover the payment"],
       ["Hard money", "Set by the lender; based on the property’s value", "Short projects, like fix and sell", "High rates and points; short terms; balloon payment at the end"],
-      ["Private money", "Negotiated", "People with a trusted individual lender", "Terms are not standardized; check the contract and state law"],
+      ["Private money", "Negotiated", "People with a trusted individual lender", "Terms aren’t standardized; check the contract and state law"],
       ["Seller financing", "Negotiated", "When the seller agrees to be paid over time", "The seller’s existing mortgage may have a due-on-sale clause; balloon payments"]
     ];
     var t = esL ? "Comparación de tipos de préstamo" : "Loan types compared";
