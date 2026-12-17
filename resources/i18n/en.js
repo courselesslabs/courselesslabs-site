@@ -1040,8 +1040,8 @@ var L = {
      "b": "If you send a suggestion through the “What’s your guru selling?” form, the message and optional email are sent through a third-party form service (FormSubmit) to our inbox and used only to read suggestions and, if you gave an email, tell you when the tool is live."
     },
     {
-     "h": "Pack notifications",
-     "b": "If you choose to leave an email on the Packs page, it is sent with the pack name through the same third-party form service (FormSubmit) to our inbox and used only to tell you when that pack is available. The email is optional."
+     "h": "Pack purchases",
+     "b": "Pack purchases go through Whop checkout. There is no notify form on the Packs page. Whop handles your payment details under its own privacy policy."
     },
     {
      "h": "Questions",

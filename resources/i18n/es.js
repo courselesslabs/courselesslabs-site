@@ -873,8 +873,8 @@ var L = {
      "b": "Si envías una sugerencia a través del formulario “¿Qué está vendiendo tu gurú?”, el mensaje y el correo opcional se envían mediante un servicio de formularios de terceros (FormSubmit) a nuestra bandeja de entrada, y se usan solo para leer las sugerencias y, si dejaste tu correo, avisarte cuando la herramienta esté disponible."
     },
     {
-     "h": "Avisos de paquetes",
-     "b": "Si decides dejar un correo en la página de Paquetes, se envía junto con el nombre del paquete mediante el mismo servicio de formularios de terceros (FormSubmit) a nuestra bandeja de entrada, y se usa solo para avisarte cuando ese paquete esté disponible. El correo es opcional."
+     "h": "Compras de paquetes",
+     "b": "Las compras de paquetes se hacen en el pago de Whop. No hay formulario de aviso en la página de Paquetes. Whop maneja tus datos de pago según su propia política de privacidad."
     },
     {
      "h": "Preguntas",
