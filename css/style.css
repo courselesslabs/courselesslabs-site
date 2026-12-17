@@ -323,3 +323,17 @@ button.rates-chip[aria-pressed="false"] i{border-top-style:dotted}
 .home-suggest{margin:22px 0 0;text-align:center;color:var(--muted);font-size:.95rem}
 .home-suggest a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
 .home-suggest a:hover{color:var(--amber)}
+
+/* spacing-v1: roomier desktop home and shared layout (desktop only) */
+@media (min-width:1024px){
+  body{font-size:1.0625rem}
+  .wrap{max-width:1240px;padding:0 48px}
+  .hero-home{padding:140px 0 88px}
+  .home-res{padding:56px 0 140px}
+  .res-row{gap:24px}
+  .res-tile{padding:32px 28px;min-height:170px}
+  .works{margin-top:36px;padding:20px 26px}
+  .products,.why{padding:112px 0}
+  .card-body{padding:32px}
+  .features li{padding:32px}
+}
