@@ -2711,6 +2711,11 @@ Object.assign(L.guides, {
  }
 });
 
+
+/* upsells: pack card mapping + thumbnails, side business kit in Everything */
+(function(){var C={"section8": {"t": "Want rent ledgers and landlord templates ready to use?", "p": "Everything · $9.97", "tier": "everything", "img": "rent"}, "deal": {"img": "deal"}, "brrrr": {"img": "deal"}, "fincalc": {"img": "deal"}, "finbasics": {"img": "deal"}, "fintypes": {"img": "deal"}, "finopm": {"img": "deal"}, "finflags": {"img": "deal"}, "sourcing": {"img": "lead"}, "wholesaling": {"img": "lead"}, "taxdeeds": {"img": "lead"}, "llc": {"img": "rent"}, "dscalc": {"img": "prod"}, "dsbasics": {"img": "prod"}, "dsproducts": {"img": "prod"}, "dsmargins": {"img": "prod"}, "dsflags": {"img": "prod"}, "sbcalc": {"t": "Want a side business spreadsheet for your hourly rate and records?", "p": "Everything · $9.97", "tier": "everything", "img": "side"}, "sbbasics": {"t": "Want a side business spreadsheet for your hourly rate and records?", "p": "Everything · $9.97", "tier": "everything", "img": "side"}, "sbtaxes": {"t": "Want an income and expense log for your side business?", "p": "Everything · $9.97", "tier": "everything", "img": "side"}, "sbvalidate": {"t": "Want a side business spreadsheet for your hourly rate and records?", "p": "Everything · $9.97", "tier": "everything", "img": "side"}, "sbflags": {"t": "Want a side business spreadsheet for your hourly rate and records?", "p": "Everything · $9.97", "tier": "everything", "img": "side"}};Object.keys(C).forEach(function(k){L.packs.cards[k]=Object.assign({},L.packs.cards[k]||{},C[k]);});
+var E=L.packs.items.filter(function(i){return i.id==='everything';})[0]; if(E){E.d="Everything in the Toolkit, plus the Landlord Toolkit, the Dropshipping Research Kit and the Side Business Kit."; if(E.inside.indexOf("Side Business Kit: real hourly rate calculator, income and expense log, and a start-here guide")<0) E.inside.push("Side Business Kit: real hourly rate calculator, income and expense log, and a start-here guide");}})();
+
 if (typeof module === "object" && module.exports) module.exports = L;
 else { root.CL_I18N = root.CL_I18N || {}; root.CL_I18N.en = L; }
 })(typeof window !== "undefined" ? window : this);

@@ -2544,6 +2544,11 @@ Object.assign(L.guides, {
  }
 });
 
+
+/* upsells: pack card mapping + thumbnails, side business kit in Everything */
+(function(){var C={"section8": {"t": "¿Quieres libros de renta y plantillas para propietarios listos para usar?", "p": "Completo · $9.97", "tier": "everything", "img": "rent"}, "deal": {"img": "deal"}, "brrrr": {"img": "deal"}, "fincalc": {"img": "deal"}, "finbasics": {"img": "deal"}, "fintypes": {"img": "deal"}, "finopm": {"img": "deal"}, "finflags": {"img": "deal"}, "sourcing": {"img": "lead"}, "wholesaling": {"img": "lead"}, "taxdeeds": {"img": "lead"}, "llc": {"img": "rent"}, "dscalc": {"img": "prod"}, "dsbasics": {"img": "prod"}, "dsproducts": {"img": "prod"}, "dsmargins": {"img": "prod"}, "dsflags": {"img": "prod"}, "sbcalc": {"t": "¿Quieres una hoja de negocio extra para tu pago por hora y tus registros?", "p": "Completo · $9.97", "tier": "everything", "img": "side"}, "sbbasics": {"t": "¿Quieres una hoja de negocio extra para tu pago por hora y tus registros?", "p": "Completo · $9.97", "tier": "everything", "img": "side"}, "sbtaxes": {"t": "¿Quieres un registro de ingresos y gastos para tu negocio extra?", "p": "Completo · $9.97", "tier": "everything", "img": "side"}, "sbvalidate": {"t": "¿Quieres una hoja de negocio extra para tu pago por hora y tus registros?", "p": "Completo · $9.97", "tier": "everything", "img": "side"}, "sbflags": {"t": "¿Quieres una hoja de negocio extra para tu pago por hora y tus registros?", "p": "Completo · $9.97", "tier": "everything", "img": "side"}};Object.keys(C).forEach(function(k){L.packs.cards[k]=Object.assign({},L.packs.cards[k]||{},C[k]);});
+var E=L.packs.items.filter(function(i){return i.id==='everything';})[0]; if(E){E.d="Todo lo del Kit, más el kit para arrendadores, el kit de investigación de dropshipping y el kit de negocio extra."; if(E.inside.indexOf("Kit de negocio extra: calculadora de pago real por hora, registro de ingresos y gastos, y una guía para empezar")<0) E.inside.push("Kit de negocio extra: calculadora de pago real por hora, registro de ingresos y gastos, y una guía para empezar");}})();
+
 if (typeof module === "object" && module.exports) module.exports = L;
 else { root.CL_I18N = root.CL_I18N || {}; root.CL_I18N.es = L; }
 })(typeof window !== "undefined" ? window : this);
