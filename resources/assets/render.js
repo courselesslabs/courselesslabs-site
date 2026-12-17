@@ -1011,9 +1011,9 @@ function trViz(key, L) {
 /* ---------- upsells: results-moment lines, previews, free vs pack ---------- */
 var UP_IMG = {
   deal: ["deal-analyzer-example", 1596, 2489, "Deal Analyzer spreadsheet, Example tab: inputs and results for a made-up property, 123 Maple St", "Hoja Deal Analyzer, pestaña Example: datos y resultados de una propiedad inventada, 123 Maple St"],
-  lead: ["lead-tracker-example", 1600, 257, "Lead Tracker spreadsheet, Example tab: six made-up leads with stages and follow-up dates, plus a summary by stage", "Hoja Lead Tracker, pestaña Example: seis prospectos inventados con etapas y fechas de seguimiento, más un resumen por etapa"],
+  lead: ["lead-tracker-example", 1600, 1000, "Lead Tracker spreadsheet, Example tab: six made-up leads with stages and follow-up dates, plus a summary by stage", "Hoja Lead Tracker, pestaña Example: seis prospectos inventados con etapas y fechas de seguimiento, más un resumen por etapa"],
   rent: ["rent-ledger-example", 1600, 1189, "Rent Ledger spreadsheet, Example tab: made-up rent payments and expenses for Unit A and Unit B, with a yearly summary", "Hoja Rent Ledger, pestaña Example: pagos de renta y gastos inventados de Unit A y Unit B, con resumen anual"],
-  prod: ["product-scorecard-example", 1600, 205, "Product Scorecard spreadsheet, Example tab: three made-up products with profit per order, margin and scores", "Hoja Product Scorecard, pestaña Example: tres productos inventados con ganancia por pedido, margen y puntuaciones"],
+  prod: ["product-scorecard-example", 1600, 1000, "Product Scorecard spreadsheet, Example tab: three made-up products with profit per order, margin and scores", "Hoja Product Scorecard, pestaña Example: tres productos inventados con ganancia por pedido, margen y puntuaciones"],
   side: ["side-hustle-hourly-example", 1600, 1215, "Side Hustle Real Hourly Rate spreadsheet, Example tab: a made-up weekend dog-walking month with costs, hours and real hourly rate", "Hoja Side Hustle Real Hourly Rate, pestaña Example: un mes inventado de paseo de perros con costos, horas y pago real por hora"]
 };
 var UP_TIER_IMGS = { starter: ["deal"], toolkit: ["deal", "lead"], everything: ["deal", "lead", "rent", "prod", "side"] };
@@ -1072,7 +1072,7 @@ function upCompare(L) {
 function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
   if (!c) return "";
-  var th = c.img ? '<span class="pack-card-th">' + upPic(c.img, L, "", "96px") + "</span>" : "";
+  var th = c.img ? '<span class="pack-card-th">' + upPic(c.img, L, "", "(max-width: 767px) calc(100vw - 76px), 1000px") + "</span>" : "";
   return '<aside class="glass pack-card' + (th ? " has-thumb" : "") + '" aria-label="' + esc(K.cardLink) + '">' + th + '<div><p class="pack-card-t">' + esc(c.t) + '</p><p class="pack-card-p">' + esc(c.p) + '</p><p class="muted small">' + esc(K.cardNote) + '</p></div>' +
     '<a class="btn btn-outline btn-sm" href="/packs/#' + esc(c.tier || "") + '">' + esc(K.cardLink) + ' <span aria-hidden="true">→</span></a></aside>';
 }
