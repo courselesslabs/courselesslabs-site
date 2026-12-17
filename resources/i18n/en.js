@@ -2507,6 +2507,210 @@ Object.assign(L.guides, {
  }
 });
 
+Object.assign(L.hub.cards, {
+ "trwhat": {
+  "t": "What Trading Is",
+  "d": "Day trading, margin, options and short selling, in plain words."
+ },
+ "trcalc": {
+  "t": "Trading Costs Calculator",
+  "d": "Yearly costs of frequent trading and the gain needed to break even."
+ },
+ "trstudies": {
+  "t": "What the Studies Found",
+  "d": "What regulators and published research report about day traders."
+ },
+ "trmargin": {
+  "t": "Margin and Day Trading Rules",
+  "d": "Borrowed money, and how the pattern day trader rule changed in 2026."
+ }
+});
+Object.assign(L.guides, {
+ "trwhat": {
+  "title": "What Trading Is: Day Trading, Margin, Options, Short Selling",
+  "desc": "Plain-word explanations of day trading, margin, options and short selling, with SEC and FINRA sources. Education only.",
+  "crumb": "What Trading Is",
+  "h1": "What Trading Is",
+  "lead": "The words traders use, explained simply.",
+  "keyPoints": [
+   "Trading means buying and selling often, sometimes within one day.",
+   "Margin means borrowing money from the broker.",
+   "Options are contracts, not shares.",
+   "Short selling bets on a price falling."
+  ],
+  "notice": "Education only. Not financial, legal, tax, or investment advice.",
+  "intro": "Before anyone sells you a trading system, know what the basic words mean.",
+  "sections": [
+   {
+    "h": "Trading vs investing",
+    "b": "Investing usually means holding for years. Trading means buying and selling often to profit from short price moves. See <a href=\"/resources/investing-basics/trading-vs-investing/\">Trading vs Investing</a>."
+   },
+   {
+    "h": "Day trading",
+    "b": "Buying and selling the same investment on the same day. Investor.gov has a plain definition."
+   },
+   {
+    "h": "Margin",
+    "b": "Borrowing money from the broker to buy more than your cash allows. It can make gains bigger, and losses bigger too, even beyond what you put in."
+   },
+   {
+    "h": "Options",
+    "b": "A contract that gives the right, but not the obligation, to buy or sell something at a set price by a set date. Options can expire worthless."
+   },
+   {
+    "h": "Short selling",
+    "b": "Borrowing shares, selling them, and hoping to buy them back cheaper. If the price rises, losses can keep growing.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should I start trading?",
+    "a": "We don’t make recommendations. This page only explains terms. Consider a licensed professional for advice."
+   },
+   {
+    "q": "Where are the red flags?",
+    "a": "See Trading Guru Red Flags for signal groups, guaranteed returns and fake screenshots."
+   }
+  ]
+ },
+ "trcalc": {
+  "title": "Trading Costs Calculator: Yearly Costs and Break-Even Gain",
+  "desc": "Estimate the yearly cost of frequent trading from trades per month, fees, spread and other costs, and the gain needed just to break even. Education only.",
+  "crumb": "Trading Costs",
+  "h1": "Trading Costs Calculator",
+  "lead": "Every trade has a cost. See what a year of them adds up to.",
+  "keyPoints": [
+   "Counts fees, the spread and other costs.",
+   "Shows yearly costs in dollars.",
+   "Shows the yearly gain needed just to break even.",
+   "Saved only in this browser."
+  ],
+  "notice": "Education only. Not financial, legal, tax, or investment advice. All inputs are example values you can change.",
+  "intro": "The spread is the gap between the price to buy and the price to sell. It is a cost on every round trip (a buy plus a sell).",
+  "sections": [
+   {
+    "h": "What counts as a cost",
+    "b": "Commissions or fees per trade, the spread, and other costs such as data or software subscriptions. Taxes can add more; see the IRS page on capital gains."
+   },
+   {
+    "h": "Break-even gain",
+    "b": "The amount your trades must gain in a year just to cover costs, before any profit. Here it is also shown as a percent of the account size."
+   },
+   {
+    "h": "Limits",
+    "b": "Real costs vary by broker, investment and order size. Slippage (getting a worse price than expected) is not included unless you add it to the spread.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Enter trades per month.",
+   "Enter the average amount per trade.",
+   "Add the fee per trade and the spread.",
+   "Add other yearly or monthly costs.",
+   "Compare yearly costs with your account size."
+  ],
+  "faq": [
+   {
+    "q": "Are the default costs real?",
+    "a": "No. They are example values. Check your own broker’s fee schedule."
+   },
+   {
+    "q": "Does breaking even mean profit?",
+    "a": "No. Breaking even means covering costs only."
+   }
+  ]
+ },
+ "trstudies": {
+  "title": "What the Studies Found About Day Trading",
+  "desc": "What the SEC, FINRA and published research report about day trader results, quoted with sources. Education only.",
+  "crumb": "What the Studies Found",
+  "h1": "What the Studies Found",
+  "lead": "What regulators and researchers report, with links.",
+  "keyPoints": [
+   "The SEC calls day trading highly risky.",
+   "One Brazil study found most persistent day traders lost money.",
+   "A Taiwan study looked at day trader skill.",
+   "Results from one market or period may not apply elsewhere."
+  ],
+  "notice": "Education only. Findings below are reported as each source states them. Not financial, legal, tax, or investment advice.",
+  "intro": "Course sellers often show winners. Research looks at everyone.",
+  "sections": [
+   {
+    "h": "The SEC",
+    "b": "The SEC writes that most individual investors do not have the wealth, the time or the temperament to make money and to sustain the devastating losses that day trading can bring."
+   },
+   {
+    "h": "Brazil study (2019)",
+    "b": "In “Day Trading for a Living?”, researchers followed people who began day trading equity futures in Brazil between 2013 and 2015. The study found that 97% of those who kept going for more than 300 days lost money. That is this study’s finding for that market and period."
+   },
+   {
+    "h": "Taiwan study (2014)",
+    "b": "“The Cross-Section of Speculator Skill: Evidence from Day Trading” studied day traders in Taiwan and whether some showed lasting skill. Read it for its methods and results."
+   },
+   {
+    "h": "Limits of studies",
+    "b": "Each study covers one market and period. Past results do not predict anyone’s future results.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do these studies say everyone loses?",
+    "a": "No. They report results for the groups studied. We quote them as their authors report them."
+   },
+   {
+    "q": "Why not quote course results?",
+    "a": "Seller-reported results are hard to check. We use regulators and published research."
+   }
+  ]
+ },
+ "trmargin": {
+  "title": "Margin and the Pattern Day Trader Rule: What Changed in 2026",
+  "desc": "How margin (borrowing from the broker) works and how FINRA replaced the pattern day trader rules with new intraday margin requirements in 2026. Education only.",
+  "crumb": "Margin and Day Trading Rules",
+  "h1": "Margin and Day Trading Rules",
+  "lead": "Borrowed money, and a rule that changed.",
+  "keyPoints": [
+   "Margin is borrowed money and can magnify losses.",
+   "FINRA adopted new intraday margin requirements.",
+   "They took effect June 4, 2026.",
+   "Brokers may transition until October 20, 2027, so ask yours."
+  ],
+  "notice": "Education only. Rules change; check FINRA and your broker. Not financial, legal, tax, or investment advice.",
+  "intro": "Margin lets you trade with borrowed money. The rules around frequent trading changed in 2026.",
+  "sections": [
+   {
+    "h": "How margin works",
+    "b": "You borrow from the broker, using your account as backing. If losses grow, the broker can ask for more money or sell your positions."
+   },
+   {
+    "h": "The old rule",
+    "b": "Under the old FINRA rules, a customer who made four or more day trades in five business days could be marked a “pattern day trader” and needed at least $25,000 in the margin account."
+   },
+   {
+    "h": "What changed",
+    "b": "FINRA says it adopted new intraday margin requirements that replace the old day trading margin requirements, including those for pattern day traders. They took effect June 4, 2026, with a transition period until October 20, 2027. Your broker may still use the old rules during the transition."
+   },
+   {
+    "h": "Intraday margin",
+    "b": "FINRA explains that intraday margin is based on positions during the trading day, not just at the end. If the account falls short, the firm expects the gap to be fixed promptly.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does the $25,000 rule still apply to me?",
+    "a": "It depends on your broker during the transition period, which FINRA says runs until October 20, 2027. Ask your broker which rules it uses."
+   },
+   {
+    "q": "Is margin safe?",
+    "a": "FINRA warns frequent intraday trading carries risks, particularly on margin, including losing some or all of your investment."
+   }
+  ]
+ }
+});
+
 if (typeof module === "object" && module.exports) module.exports = L;
 else { root.CL_I18N = root.CL_I18N || {}; root.CL_I18N.en = L; }
 })(typeof window !== "undefined" ? window : this);

@@ -196,7 +196,16 @@
     return { end: b, endNoFee: a, feeCost: a - b, contributed: start + mo * n, series: series, years: years };
   }
 
-  var api = { monthlyPayment: monthlyPayment, maxOffer: maxOffer, deal: deal, brrrr: brrrr, wholesale: wholesale, fmrRange: fmrRange, section8Margin: section8Margin, dropship: dropship, financing: financing, leverage: leverage, sideHustle: sideHustle, compound: compound };
+  /* Trading costs. A round trip = one buy + one sell. Per trade: fee + amount x spread %. Yearly = trades/month x 12 x per-trade + other/month x 12. Break-even gain = yearly costs. */
+  function tradingCosts(i) {
+    var n = num(i.trades) * 12, size = num(i.size);
+    var per = num(i.fee) + size * pct(i.spreadPct);
+    var fees = n * num(i.fee), spread = n * size * pct(i.spreadPct), other = num(i.other) * 12;
+    var yearly = fees + spread + other, acct = num(i.account);
+    return { tradesYear: n, perTrade: per, feesYear: fees, spreadYear: spread, otherYear: other, yearly: yearly, breakEvenPct: acct > 0 ? yearly / acct * 100 : null };
+  }
+
+  var api = { monthlyPayment: monthlyPayment, maxOffer: maxOffer, deal: deal, brrrr: brrrr, wholesale: wholesale, fmrRange: fmrRange, section8Margin: section8Margin, dropship: dropship, financing: financing, leverage: leverage, sideHustle: sideHustle, compound: compound, tradingCosts: tradingCosts };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.CLCalc = api;
 })(typeof window !== "undefined" ? window : this);

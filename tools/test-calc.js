@@ -64,8 +64,11 @@ t("compound: $10,000, 6%, 1 yr, no fee = $10,616.78", () => near(C.compound({ st
 t("compound: 1% fee over 1 yr = $10,511.10; fee cost = gap", () => { const c = C.compound({ start: 10000, monthly: 0, ratePct: 6, feePct: 1, years: 1 }); near(c.end, 10000 * Math.pow(1.005 * (1 - 0.01 / 12), 12), 1e-6, "fee"); near(c.end, 10511.10, 0.01, "fee $"); near(c.feeCost, c.endNoFee - c.end, 1e-9, "gap"); });
 t("compound: contributions only at 0% return add up exactly", () => { const c = C.compound({ start: 1000, monthly: 200, ratePct: 0, feePct: 0, years: 30 }); near(c.end, 1000 + 200 * 360, 1e-6, "sum"); assert.strictEqual(c.series.length, 31); });
 
-console.log("\n" + passed + " passed, " + failed + " failed");
-process.exit(failed ? 1 : 0);
+
+// trading costs
+t("trading costs: 40 trades/mo x ($0 fee + $1,000 x 0.1%) + $30/mo = $840/yr, 8.4% of $10,000", () => { const d = C.tradingCosts({ trades: 40, size: 1000, fee: 0, spreadPct: 0.1, other: 30, account: 10000 }); near(d.tradesYear, 480, 1e-9, "n"); near(d.perTrade, 1, 1e-9, "per"); near(d.spreadYear, 480, 1e-9, "spread"); near(d.otherYear, 360, 1e-9, "other"); near(d.yearly, 840, 1e-9, "yearly"); near(d.breakEvenPct, 8.4, 1e-9, "pct"); });
+t("trading costs: fees add per round trip; zero account gives null percent", () => { const d = C.tradingCosts({ trades: 10, size: 500, fee: 2, spreadPct: 0.2, other: 0, account: 0 }); near(d.perTrade, 3, 1e-9, "per"); near(d.yearly, 360, 1e-9, "yearly"); assert.strictEqual(d.breakEvenPct, null); });
+
 
 // Dropshipping: cost 8, ship 4, price 29.99, platform 2%, processing 3% + 0.30, ads 8, refunds 5%
 // platform 0.5998; processing 0.8997 + 0.30 = 1.1997; refunds 1.4995
@@ -101,4 +104,7 @@ t("financing: 0% amortizing loan divides principal evenly", () => { const z = C.
 t("financing: hold longer than term counts interest only to the end of the term", () => { const l = C.financing(Object.assign({}, fi, { termYears: 2, holdYears: 5 })).conv; assert.strictEqual(l.holdMonths, 24); near(l.balanceEnd, 0, 0.01, "paid off"); });
 t("financing: negative cash flow gives negative cash-on-cash", () => { const n = C.financing(Object.assign({}, fi, { rent: 900 })).conv; assert.ok(n.cashFlow < 0 && n.cashOnCash < 0); });
 t("leverage: $200,000, 25% down, -10% value = -$20,000, -40% on cash vs -10% all cash", () => { const l = C.leverage(200000, 25, -10); near(l.cash, 50000, 1e-9, "cash"); near(l.change, -20000, 1e-9, "change"); near(l.cashReturnPct, -40, 1e-9, "lev"); near(l.allCashReturnPct, -10, 1e-9, "all"); near(l.equityLeft, 30000, 1e-9, "equity"); });
-t("leverage: +10% value = +40% on cash", () => near(C.leverage(200000, 25, 10).cashReturnPct, 40, 1e-9, "lev up"));
+t("leverage: +10% value = +40% on cash", () => near(C.leverage(200000, 25, 10).cashReturnPct, 40, 1e-9, "lev up"));// trading costs
+
+console.log("\n" + passed + " passed, " + failed + " failed");
+process.exit(failed ? 1 : 0);

@@ -10,7 +10,7 @@ const EN = require("../resources/i18n/en.js");
 const states = JSON.parse(fs.readFileSync(path.join(ROOT, "resources/data/states.json"), "utf8"));
 const LANGS = [{ code: "en", name: "English" }, { code: "es", name: "Español" }];
 const SITE = "https://courselesslabs.com";
-const BUILD = "20261217t";
+const BUILD = "20261217z";
 
 const ORG = { "@context": "https://schema.org", "@type": "Organization", name: "Courseless Labs", url: SITE + "/", logo: SITE + "/assets/icon-512.png",
   description: "An indie studio building simulators and apps that let you practice real-world investing before you risk real money.", slogan: "Be your own guru", sameAs: ["https://www.instagram.com/courselesslabs/"] };
@@ -25,7 +25,7 @@ function extraLd(key) {
   if (key === "hub") {
     crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" });
     out.push({ "@context": "https://schema.org", "@type": "CollectionPage", name: EN.hub.title, description: EN.hub.desc, url: SITE + "/resources/", inLanguage: ["en", "es"],
-      mainEntity: { "@type": "ItemList", itemListElement: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds", "dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags", "fincalc", "finbasics", "fintypes", "finopm", "finflags", "sbcalc", "sbbasics", "sbtaxes", "sbvalidate", "sbflags", "ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags"].map((k, i) => ({ "@type": "ListItem", position: i + 1, name: EN.hub.cards[k].t, url: SITE + R.PAGES[k].path })) } });
+      mainEntity: { "@type": "ItemList", itemListElement: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds", "dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags", "fincalc", "finbasics", "fintypes", "finopm", "finflags", "sbcalc", "sbbasics", "sbtaxes", "sbvalidate", "sbflags", "ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags", "trwhat", "trcalc", "trstudies", "trmargin"].map((k, i) => ({ "@type": "ListItem", position: i + 1, name: EN.hub.cards[k].t, url: SITE + R.PAGES[k].path })) } });
   }
   const P = EN.pages[key];
   if (P && P.howto) {
@@ -38,6 +38,10 @@ function extraLd(key) {
     crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" }, { "@type": "ListItem", position: 3, name: EN.hub.niches.realestate, item: SITE + "/resources/#g-realestate" },
       { "@type": "ListItem", position: 4, name: EN.hub.niches.financing, item: SITE + "/resources/financing/" });
     if (key !== "fincalc") crumbs.push({ "@type": "ListItem", position: 5, name: EN.guides[key].crumb, item: SITE + R.PAGES[key].path });
+  } else if (R.PAGES[key] && R.PAGES[key].kind === "guide" && key.indexOf("tr") === 0) {
+    crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" }, { "@type": "ListItem", position: 3, name: EN.hub.niches.basics, item: SITE + "/resources/investing-basics/" },
+      { "@type": "ListItem", position: 4, name: "Trading", item: SITE + "/resources/investing-basics/trading/" });
+    if (key !== "trwhat") crumbs.push({ "@type": "ListItem", position: 5, name: EN.guides[key].crumb, item: SITE + R.PAGES[key].path });
   } else if (R.PAGES[key] && R.PAGES[key].kind === "guide") crumbs.push({ "@type": "ListItem", position: 2, name: "Resources", item: SITE + "/resources/" }, { "@type": "ListItem", position: 3, name: EN.guides[key].crumb, item: SITE + R.PAGES[key].path });
   if (R.PAGES[key] && R.PAGES[key].kind === "guide" && EN.guides[key] && EN.guides[key].faq) out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: EN.guides[key].faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   if (key === "packs") crumbs.push({ "@type": "ListItem", position: 2, name: "Packs", item: SITE + "/packs/" });

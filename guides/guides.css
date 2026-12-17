@@ -23,3 +23,7 @@
 .g-grid > li{display:flex}
 .g-grid .g-card{width:100%}
 @media(min-width:768px){.g-tool-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* guide pack card: Spanish text shows only when the site language is Spanish */
+.gp-es{display:none}
+html[lang="es"] .gp-es{display:inline}
+html[lang="es"] .gp-en{display:none}

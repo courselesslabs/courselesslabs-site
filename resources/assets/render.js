@@ -38,6 +38,10 @@ var PAGES = {
   ivtrade: { path: "/resources/investing-basics/trading-vs-investing/", kind: "guide", tags: ["tagGuide"] },
   ivfees: { path: "/resources/investing-basics/fees-and-costs/", kind: "guide", tags: ["tagGuide"] },
   ivflags: { path: "/resources/investing-basics/guru-red-flags/", kind: "guide", tags: ["tagGuide"] },
+  trwhat: { path: "/resources/investing-basics/trading/", kind: "guide", tags: ["tagGuide"] },
+  trcalc: { path: "/resources/investing-basics/trading/costs/", kind: "guide", tags: ["tagCalculator"] },
+  trstudies: { path: "/resources/investing-basics/trading/studies/", kind: "guide", tags: ["tagGuide"] },
+  trmargin: { path: "/resources/investing-basics/trading/margin-rules/", kind: "guide", tags: ["tagGuide"] },
   packs: { path: "/packs/", kind: "packs" }
 };
 
@@ -138,6 +142,11 @@ function pagebar(L, key, langs, crumb) {
     var re = '<a href="/resources/#g-realestate">' + esc(L.hub.niches.realestate) + "</a>";
     var fin = key === "fincalc" ? '<span aria-current="page">' + esc(L.hub.niches.financing) + "</span>" : '<a href="/resources/financing/">' + esc(L.hub.niches.financing) + "</a>" + sep + '<span aria-current="page">' + esc(crumb) + "</span>";
     return '<div class="pagebar"><nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">' + esc(L.ui.crumbResources) + "</a>" + sep + re + sep + fin + "</nav>" + langSwitch(L, langs) + "</div>";
+  }
+  if (crumb && TR_KEYS.indexOf(key) >= 0) {
+    var sp = '<span aria-hidden="true">/</span>';
+    var tr = key === "trwhat" ? '<span aria-current="page">Trading</span>' : '<a href="/resources/investing-basics/trading/">Trading</a>' + sp + '<span aria-current="page">' + esc(crumb) + "</span>";
+    return '<div class="pagebar"><nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">' + esc(L.ui.crumbResources) + "</a>" + sp + '<a href="/resources/investing-basics/">' + esc(L.hub.niches.basics) + "</a>" + sp + tr + "</nav>" + langSwitch(L, langs) + "</div>";
   }
   var c = crumb ? '<nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">' + esc(L.ui.crumbResources) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(crumb) + "</span></nav>" : "<span></span>";
   return '<div class="pagebar">' + c + langSwitch(L, langs) + "</div>";
@@ -312,7 +321,7 @@ function toolPage(key, L, EN, ctx, langs, state) {
   h += learn("state", esc(u.areaTitle), stateBox(key, L, ctx, state.ctxState));
   h += learn("glossary", esc(u.glossaryTitle), glossaryList(L, c, EN, P.terms || PE.terms));
   h += "</div>";
-  h += viz(key, L) + dropViz(key, L) + finViz(key, L) + tpViz(key, L);
+  h += viz(key, L) + dropViz(key, L) + finViz(key, L) + tpViz(key, L) + trViz(key, L);
   h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "") + finInteractive(key, L) + (["sbcalc", "ivcalc", "ivfees"].indexOf(key) < 0 ? tpTool(key, L) : "");
   if (key === "deal") h += stateChart(L);
   h += sourcesBox(key, L);
@@ -323,7 +332,7 @@ function toolPage(key, L, EN, ctx, langs, state) {
 function hubCard(L, key, img) {
   var cd = L.hub.cards[key], u = L.ui;
   return '<li><a class="glass hub-card" href="' + PAGES[key].path + '">' +
-    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel", dscalc: "calc", dsbasics: "doc", dsproducts: "search", dsmargins: "calc", dsflags: "shield", fincalc: "calc", finbasics: "doc", fintypes: "doc", finopm: "search", finflags: "shield", sbcalc: "calc", sbbasics: "doc", sbtaxes: "doc", sbvalidate: "search", sbflags: "shield", ivcalc: "calc", ivbasics: "doc", ivtrade: "doc", ivfees: "calc", ivflags: "shield" }[key] || "doc") + "</span>") +
+    (img ? '<img class="hub-img" src="/images/res-icon-' + key + '.webp" width="192" height="192" alt="" loading="lazy" decoding="async">' : '<span class="hub-img hub-ico" aria-hidden="true">' + icon({ sourcing: "search", llc: "shield", taxdeeds: "gavel", dscalc: "calc", dsbasics: "doc", dsproducts: "search", dsmargins: "calc", dsflags: "shield", fincalc: "calc", finbasics: "doc", fintypes: "doc", finopm: "search", finflags: "shield", sbcalc: "calc", sbbasics: "doc", sbtaxes: "doc", sbvalidate: "search", sbflags: "shield", ivcalc: "calc", ivbasics: "doc", ivtrade: "doc", ivfees: "calc", ivflags: "shield", trwhat: "doc", trcalc: "calc", trstudies: "search", trmargin: "shield" }[key] || "doc") + "</span>") +
     '<div class="hub-txt"><h3>' + esc(cd.t) + '&nbsp;<span class="hub-go" aria-hidden="true">→</span></h3>' + (cd.d ? '<p class="hub-d">' + esc(cd.d) + '</p>' : "") +
     '<span class="hub-tag">' + esc(PAGES[key].kind === "tool" ? (L.ui2.hubCalc || "") : (key === "dscalc" || key === "fincalc" || key === "sbcalc" || key === "ivcalc") ? (L.ui2.hubCalc || "") : (L.ui2.hubGuide || "")) + "</span></div></a></li>";
 }
@@ -335,7 +344,7 @@ var NICHES = [
   { id: "realestate", live: ["deal", "brrrr", "wholesaling", "section8", "sourcing", "llc", "taxdeeds"], fin: ["fincalc", "finbasics", "fintypes", "finopm", "finflags"], soon: [], chart: true },
   { id: "dropshipping", live: ["dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags"], soon: [] },
   { id: "sidebusiness", live: ["sbcalc", "sbbasics", "sbtaxes", "sbvalidate", "sbflags"], soon: [] },
-  { id: "basics", live: ["ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags"], soon: [] }
+  { id: "basics", live: ["ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags"], tr: ["trwhat", "trcalc", "trstudies", "trmargin"], soon: [] }
 ];
 var REQUEST_TOPICS = ["realestate", "financing", "dropshipping", "other"];
 function requestForm(L) {
@@ -372,6 +381,7 @@ function hubPage(L, EN, ctx, langs) {
     if (n.chart) h += '<div class="glass rates" data-rates data-chart-lang="' + esc(L.code) + '"></div>';
     if (n.live.length) h += '<ul class="hub-grid is-live">' + n.live.map(function (k) { return hubCard(L, k, ["deal", "brrrr", "wholesaling", "section8"].indexOf(k) >= 0); }).join("") + "</ul>";
     if (n.fin) h += '<h3 class="soon-h sub-h" id="g-financing">' + esc(H.niches.financing) + '</h3><ul class="hub-grid is-live">' + n.fin.map(function (k) { return hubCard(L, k, false); }).join("") + "</ul>";
+    if (n.tr) h += '<h3 class="soon-h sub-h" id="g-trading">Trading</h3><ul class="hub-grid is-live">' + n.tr.map(function (k) { return hubCard(L, k, false); }).join("") + "</ul>";
     if (n.soon.length) h += '<h3 class="soon-h">' + esc(u.comingSoon) + "</h3>" + '<ul class="hub-grid is-soon">' + n.soon.map(function (k) { return soonCard(L, k); }).join("") + "</ul>";
     h += "</section>";
   });
@@ -569,6 +579,14 @@ function fig(t, inner) { return '<figure class="viz" data-viz><figcaption>' + es
 
 /* sources accordion + data chart */
 var SRCL = {
+  ivmarginacct: ["SEC Investor.gov: Margin account","SEC Investor.gov: Cuenta de margen","https://www.investor.gov/introduction-investing/investing-basics/glossary/margin-account"],
+  ivoptions: ["SEC Investor.gov: Options","SEC Investor.gov: Opciones","https://www.investor.gov/introduction-investing/investing-basics/glossary/options"],
+  ivshort: ["SEC Investor.gov: Short selling","SEC Investor.gov: Venta en corto","https://www.investor.gov/introduction-investing/investing-basics/glossary/short-selling"],
+  brazil: ["Chague, De-Losso and Giovannetti (2019): Day Trading for a Living? (SSRN)","Chague, De-Losso y Giovannetti (2019): Day Trading for a Living? (SSRN)","https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3423101"],
+  taiwan: ["Barber, Lee, Liu and Odean (2014): The Cross-Section of Speculator Skill, Journal of Financial Markets","Barber, Lee, Liu y Odean (2014): The Cross-Section of Speculator Skill, Journal of Financial Markets","https://doi.org/10.1016/j.finmar.2013.05.006"],
+  finra2610: ["FINRA Regulatory Notice 26-10: new intraday margin requirements","Aviso regulatorio 26-10 de FINRA: nuevos requisitos de margen intradía","https://www.finra.org/rules-guidance/notices/26-10"],
+  ivpdt: ["SEC Investor.gov: Pattern day trader (rule change notice)","SEC Investor.gov: Pattern day trader (aviso de cambio de regla)","https://www.investor.gov/introduction-investing/investing-basics/glossary/pattern-day-trader"],
+  finraintraday: ["FINRA: Understanding the new intraday margin requirements","FINRA: Entender los nuevos requisitos de margen intradía","https://www.finra.org/investors/insights/intraday-margin-requirements"],
   irsse: ["IRS: Self-employment tax (Social Security and Medicare taxes)","IRS: Impuesto sobre el trabajo por cuenta propia","https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"],
   irsest: ["IRS: Estimated taxes","IRS: Impuestos estimados","https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"],
   irsrec: ["IRS: Recordkeeping","IRS: Mantenimiento de registros","https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping"],
@@ -622,7 +640,7 @@ var SRCL = {
   fhlmc: ["Freddie Mac Single-Family Seller/Servicer Guide", "Guía para vendedores y administradores unifamiliares de Freddie Mac", "https://guide.freddiemac.com/app/guide/"],
   square: ["Square payments fees", "Comisiones de pagos de Square", "https://squareup.com/us/en/payments/our-fees"]
 };
-var SRCMAP_TP = {"sbcalc":["irsse","irsmile","irsgig"],"sbbasics":["sbacost","irshobby"],"sbtaxes":["irsgig","irs1099k","irsest","irsse","irsrec","irsmile","irshobby"],"sbvalidate":["sbamkt","sbacost"],"sbflags":["ftcmlm","ftcbor"],"ivcalc":["ivcomp","ivcompglos","iver"],"ivbasics":["ivstocks","ivbonds","finrastocks","finrabonds","finrafunds","finrarisk","ivdiv","finradiv","ivalloc"],"ivtrade":["secday","finraday","irs409","ivdaytr"],"ivfees":["iver","finrafunds","ivcomp"],"ivflags":["ivavoid","ivpump","ivsocial","finrains","cftclr"]};
+var SRCMAP_TP = {"trwhat":["ivdaytr","ivmarginacct","ivoptions","ivshort","finraday"],"trcalc":["finraday","secday","irs409"],"trstudies":["secday","brazil","taiwan","finraday"],"trmargin":["finra2610","ivpdt","finraintraday","finraday","ivmarginacct"],"sbcalc":["irsse","irsmile","irsgig"],"sbbasics":["sbacost","irshobby"],"sbtaxes":["irsgig","irs1099k","irsest","irsse","irsrec","irsmile","irshobby"],"sbvalidate":["sbamkt","sbacost"],"sbflags":["ftcmlm","ftcbor"],"ivcalc":["ivcomp","ivcompglos","iver"],"ivbasics":["ivstocks","ivbonds","finrastocks","finrabonds","finrafunds","finrarisk","ivdiv","finradiv","ivalloc"],"ivtrade":["secday","finraday","irs409","ivdaytr"],"ivfees":["iver","finrafunds","ivcomp"],"ivflags":["ivavoid","ivpump","ivsocial","finrains","cftclr"]};
 var SRCMAP = { deal: ["acs", "hud"], brrrr: ["acs", "hud"], wholesaling: ["acs"], section8: ["hud"], sourcing: ["acs"], llc: ["irsllc", "irsbs", "sba"], taxdeeds: ["tx", "mi"], dsmargins: ["shopify", "stripe", "square"], dscalc: ["shopify", "stripe", "square"], dsbasics: ["shopify", "stripe", "square"], dsproducts: ["shopify", "stripe", "square"], dsflags: ["shopify", "stripe", "square"], fincalc: ["cfpbcd", "cfppoints", "hudloans", "cfppmi"], finbasics: ["cfpbmtg", "cfpbcd", "cfppoints", "fnmaocc"], fintypes: ["hudloans", "fhahb", "fnmaocc", "fhlmc", "cfppmi"], finopm: ["cfpbmtg", "fnmaocc", "fhlmc"], finflags: ["ftccredit", "cfpbfraud", "fhahb"] };
 function sourcesBox(key, L) {
   var list = SRCMAP[key] || SRCMAP_TP[key]; if (!list || !list.length) return "";
@@ -939,6 +957,56 @@ function tpViz(key, L) {
   if (key === "ivfees") return tpTool(key, L);
   return "";
 }
+
+/* ---------- trading (inside Investing Basics) ---------- */
+var TR_KEYS = ["trwhat", "trcalc", "trstudies", "trmargin"];
+var TR_DEFAULTS = { trades: 40, size: 1000, fee: 0, spreadPct: 0.1, other: 30, account: 10000 };
+var TRX = {
+ en: { t: "Your trading costs", ex: "example", mo: "/mo", trades: "Round-trip trades per month", size: "Average amount per trade", fee: "Fee per trade (buy + sell)", spreadPct: "Spread per round trip", other: "Other costs per month (data, software)", account: "Account size",
+  note: "Example values only. Check your own broker’s costs.", yearly: "Yearly trading costs", be: "Break-even gain per year", bePct: "Break-even as % of account", per: "Cost per round trip", n: "Trades per year", chart: "Where the yearly cost goes · Based on your inputs", fees: "Fees", spread: "Spread", oth: "Other costs" },
+ es: { t: "Tus costos de trading", ex: "ejemplo", mo: "/mes", trades: "Operaciones de ida y vuelta por mes", size: "Monto promedio por operación", fee: "Comisión por operación (compra + venta)", spreadPct: "Diferencial por ida y vuelta", other: "Otros costos por mes (datos, software)", account: "Tamaño de la cuenta",
+  note: "Solo valores de ejemplo. Revisa los costos de tu bróker.", yearly: "Costos anuales de trading", be: "Ganancia anual de equilibrio", bePct: "Equilibrio como % de la cuenta", per: "Costo por ida y vuelta", n: "Operaciones por año", chart: "A dónde va el costo anual · Según tus datos", fees: "Comisiones", spread: "Diferencial", oth: "Otros costos" }
+};
+function trField(k, x, unit) {
+  var pre = unit === "$" ? '<span class="pre" aria-hidden="true">$</span>' : "";
+  var suf = unit && unit !== "$" ? '<span class="affix" aria-hidden="true">' + esc(unit) + "</span>" : "";
+  return '<div class="field"><label for="tr-' + k + '">' + esc(x[k]) + (k !== "account" && k !== "trades" && k !== "size" ? ' <span class="guru-opt">(' + esc(x.ex) + ")</span>" : "") + '</label><div class="inp' + (pre ? " has-pre" : "") + (suf ? " has-suf" : "") + '">' + pre +
+    '<input id="tr-' + k + '" name="' + k + '" type="number" inputmode="decimal" min="0" step="' + (unit === "%" ? "0.01" : "1") + '" value="' + TR_DEFAULTS[k] + '">' + suf + "</div></div>";
+}
+function trTool(L) {
+  var x = TRX[L.code === "es" ? "es" : "en"];
+  return '<section class="sec glass ds-calc" id="calc" data-tr-calc data-t="' + esc(JSON.stringify(x)) + '" aria-labelledby="tr-calc-h"><h2 id="tr-calc-h" class="accent-h">' + esc(x.t) + '</h2><form class="ds-form" onsubmit="return false" novalidate><div class="ds-fields">' +
+    trField("trades", x, x.mo) + trField("size", x, "$") + trField("fee", x, "$") + trField("spreadPct", x, "%") + trField("other", x, "$") + trField("account", x, "$") +
+    '</div><p class="muted small fin-note">' + esc(x.note) + '</p></form><div class="ds-out" data-tr-out aria-live="polite"></div><figure class="viz chart" data-tr-chart></figure></section>';
+}
+var TRV = {
+ en: { wT: "Four trading words, simply", w: [["Day trading", "Buy and sell the same thing on the same day."], ["Margin", "Borrowed money from the broker."], ["Options", "A contract with a right to buy or sell by a date."], ["Short selling", "Selling borrowed shares, hoping to rebuy cheaper."]],
+  sT: "Reported findings, as each source states them", s: [["SEC", "Calls day trading highly risky for most individual investors."], ["Brazil study, 2019", "Found 97% of people who day traded for more than 300 days lost money."], ["Taiwan study, 2014", "Studied whether some day traders showed lasting skill."]], sn: "Each study covers one market and period. Not a prediction.",
+  mT: "Pattern day trader rules: timeline", m: [["Before June 4, 2026", "Old rules: pattern day traders needed at least $25,000 in a margin account."], ["June 4, 2026", "New FINRA intraday margin requirements take effect."], ["Until Oct 20, 2027", "Transition: brokers may still use the old rules."]],
+  more: "More on trading", links: [["trcalc", "Trading Costs Calculator"], ["trstudies", "What the Studies Found"], ["trmargin", "Margin and Day Trading Rules"], ["ivtrade", "Trading vs Investing"], ["ivflags", "Trading Guru Red Flags"]] },
+ es: { wT: "Cuatro palabras del trading, en simple", w: [["Day trading", "Comprar y vender lo mismo el mismo día."], ["Margen", "Dinero prestado por el bróker."], ["Opciones", "Un contrato con derecho a comprar o vender antes de una fecha."], ["Venta en corto", "Vender acciones prestadas esperando recomprarlas más baratas."]],
+  sT: "Hallazgos reportados, como los presenta cada fuente", s: [["SEC", "Califica el day trading como muy riesgoso para la mayoría de los inversionistas individuales."], ["Estudio en Brasil, 2019", "Encontró que el 97% de quienes hicieron day trading por más de 300 días perdieron dinero."], ["Estudio en Taiwán, 2014", "Estudió si algunos day traders mostraban habilidad duradera."]], sn: "Cada estudio cubre un mercado y periodo. No es una predicción.",
+  mT: "Reglas del pattern day trader: línea de tiempo", m: [["Antes del 4 de junio de 2026", "Reglas anteriores: los pattern day traders necesitaban al menos $25,000 en una cuenta de margen."], ["4 de junio de 2026", "Entran en vigor los nuevos requisitos de margen intradía de FINRA."], ["Hasta el 20 de oct de 2027", "Transición: los brókers pueden seguir usando las reglas anteriores."]],
+  more: "Más sobre trading", links: [["trcalc", "Calculadora de costos de trading"], ["trstudies", "Lo que encontraron los estudios"], ["trmargin", "Margen y reglas de day trading"], ["ivtrade", "Trading vs invertir"], ["ivflags", "Señales de alerta de gurús de trading"]] }
+};
+function trCards(title, items) {
+  return '<section class="sec" data-viz aria-labelledby="trv-h"><h2 id="trv-h" class="accent-h">' + esc(title) + '</h2><ul class="step-cards">' + items.map(function (c, i) {
+    return '<li class="glass step-card"><h3>' + esc(c[0]) + '</h3><p>' + esc(c[1]) + "</p></li>"; }).join("") + "</ul></section>";
+}
+function trLinkList(L, keys, title) {
+  var v = TRV[L.code === "es" ? "es" : "en"];
+  var items = v.links.filter(function (l) { return !keys || keys.indexOf(l[0]) >= 0; });
+  return '<section class="sec tr-more"><h2 class="accent-h">' + esc(title) + '</h2><ul class="g-tool-list">' + items.map(function (l) { return '<li><a class="glass g-tool" href="' + PAGES[l[0]].path + '">' + esc(l[1]) + ' <span aria-hidden="true">→</span></a></li>'; }).join("") + "</ul></section>";
+}
+function trViz(key, L) {
+  var v = TRV[L.code === "es" ? "es" : "en"], h = "";
+  if (key === "trwhat") h = trCards(v.wT, v.w) + trLinkList(L, null, v.more);
+  if (key === "trstudies") h = trCards(v.sT, v.s) + '<p class="muted small">' + esc(v.sn) + "</p>";
+  if (key === "trmargin") h = trCards(v.mT, v.m);
+  if (key === "trcalc" || TR_KEYS.indexOf(key) >= 0 && key !== "trwhat") h += trLinkList(L, ["ivflags"], L.code === "es" ? "Señales de alerta" : "Red flags");
+  if (key === "ivcalc") h += '<section class="sec tr-sub"><h3 class="soon-h sub-h" id="g-trading">Trading</h3><ul class="g-tool-list">' + v.links.slice(0, 3).concat([v.links[4]]).map(function (l) { return '<li><a class="glass g-tool" href="' + PAGES[l[0]].path + '">' + esc(l[1]) + ' <span aria-hidden="true">→</span></a></li>'; }).join("") + "</ul></section>";
+  return h;
+}
 function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
   if (!c) return "";
@@ -967,17 +1035,18 @@ function guidePage(key, L, EN, langs) {
   h += '<div class="guide g-read"><p class="guide-intro">' + terms(P.intro, L, c, EN) + "</p>" + "</div>";
   if (key === "dscalc") h += dropTool(key, L);
   if (key === "fincalc") h += finTool(L);
-  if (key === "sbcalc" || key === "ivcalc") h += tpTool(key, L);
+  if (key === "sbcalc" || key === "ivcalc" || key === "trcalc") h += tpTool(key, L);
+  if (key === "trcalc") h += trTool(L);
   if (key !== "dsflags" && key !== "finflags" && key !== "sbflags" && key !== "ivflags") h += '<div class="g-list">' + P.sections.map(function (s, i) {
     var inner = prosecons(s.b, L, c, EN);
-    if (key.indexOf("ds") === 0 || key.indexOf("fin") === 0 || TP_KEYS.indexOf(key) >= 0) return '<section class="g-sec g-open" data-tab="' + esc(s.tab || "overview") + '"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
+    if (key.indexOf("ds") === 0 || key.indexOf("fin") === 0 || TP_KEYS.indexOf(key) >= 0 || TR_KEYS.indexOf(key) >= 0) return '<section class="g-sec g-open" data-tab="' + esc(s.tab || "overview") + '"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
     if (key === "sourcing") return '<section class="g-sec g-open"><h2 class="accent-h">' + esc(s.h) + "</h2>" + inner + "</section>";
     if (key === "taxdeeds" && i === 5) return '<section class="g-sec g-open" id="sec-5"><h2 class="accent-h">' + esc(s.h) + "</h2>" + stepCards(L.code === "es" ? TD_STEPS.es : TD_STEPS.en, L, c, EN) + "</section>";
     return '<details class="acc g-acc" id="sec-' + i + '"><summary><span>' + esc(s.h) + '</span></summary><div class="acc-body">' + inner + "</div></details>";
   }).join("") + "</div>";
   if (key !== "dsflags") {} else { /* flags rendered as cards */ }
   if (P.steps) h += '<section class="sec" aria-labelledby="steps-h"><h2 id="steps-h" class="accent-h">' + esc(L.ui2.stepsTitle) + "</h2>" + stepCards(P.steps, L, c, EN) + "</section>";
-  h += viz(key, L) + dropViz(key, L) + finViz(key, L) + tpViz(key, L);
+  h += viz(key, L) + dropViz(key, L) + finViz(key, L) + tpViz(key, L) + trViz(key, L);
   h += interactive(key, L) + (key !== "dscalc" ? dropTool(key, L) : "") + finInteractive(key, L) + (["sbcalc", "ivcalc", "ivfees"].indexOf(key) < 0 ? tpTool(key, L) : "");
   if (key === "sourcing") h += tracker(L);
   h += learn("faq", esc(u.faqTitle), faqBlock(P));

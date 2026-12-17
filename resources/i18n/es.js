@@ -2340,6 +2340,210 @@ Object.assign(L.guides, {
  }
 });
 
+Object.assign(L.hub.cards, {
+ "trwhat": {
+  "t": "Qué es el trading",
+  "d": "Day trading, margen, opciones y venta en corto, en palabras simples."
+ },
+ "trcalc": {
+  "t": "Calculadora de costos de trading",
+  "d": "Costos anuales del trading frecuente y la ganancia para no perder."
+ },
+ "trstudies": {
+  "t": "Lo que encontraron los estudios",
+  "d": "Lo que informan reguladores e investigaciones sobre los day traders."
+ },
+ "trmargin": {
+  "t": "Margen y reglas de day trading",
+  "d": "Dinero prestado y cómo cambió en 2026 la regla del pattern day trader."
+ }
+});
+Object.assign(L.guides, {
+ "trwhat": {
+  "title": "Qué es el trading: day trading, margen, opciones y venta en corto",
+  "desc": "Explicaciones simples de day trading, margen, opciones y venta en corto, con fuentes de la SEC y FINRA. Solo educación.",
+  "crumb": "Qué es el trading",
+  "h1": "Qué es el trading",
+  "lead": "Las palabras que usan los traders, en simple.",
+  "keyPoints": [
+   "Trading es comprar y vender seguido, a veces en un mismo día.",
+   "Margen es pedir dinero prestado al bróker.",
+   "Las opciones son contratos, no acciones.",
+   "La venta en corto apuesta a que el precio baje."
+  ],
+  "notice": "Solo educación. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "Antes de que alguien te venda un sistema de trading, conoce qué significan las palabras básicas.",
+  "sections": [
+   {
+    "h": "Trading vs invertir",
+    "b": "Invertir suele significar mantener por años. Hacer trading es comprar y vender seguido para aprovechar movimientos cortos. Mira <a href=\"/resources/investing-basics/trading-vs-investing/\">Trading vs invertir</a>."
+   },
+   {
+    "h": "Day trading",
+    "b": "Comprar y vender la misma inversión el mismo día. Investor.gov tiene una definición simple."
+   },
+   {
+    "h": "Margen",
+    "b": "Pedir dinero prestado al bróker para comprar más de lo que permite tu efectivo. Puede ampliar ganancias y también pérdidas, incluso más allá de lo que pusiste."
+   },
+   {
+    "h": "Opciones",
+    "b": "Un contrato que da el derecho, pero no la obligación, de comprar o vender algo a un precio fijo antes de una fecha. Las opciones pueden vencer sin valor."
+   },
+   {
+    "h": "Venta en corto",
+    "b": "Pedir acciones prestadas, venderlas y esperar recomprarlas más baratas. Si el precio sube, las pérdidas pueden seguir creciendo.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Debería empezar a hacer trading?",
+    "a": "No hacemos recomendaciones. Esta página solo explica términos. Considera a un profesional con licencia."
+   },
+   {
+    "q": "¿Dónde están las señales de alerta?",
+    "a": "Mira Señales de alerta de gurús de trading: grupos de señales, rendimientos garantizados y capturas falsas."
+   }
+  ]
+ },
+ "trcalc": {
+  "title": "Calculadora de costos de trading: costos anuales y punto de equilibrio",
+  "desc": "Estima el costo anual del trading frecuente según operaciones por mes, comisiones, diferencial y otros costos, y la ganancia necesaria para no perder. Solo educación.",
+  "crumb": "Costos de trading",
+  "h1": "Calculadora de costos de trading",
+  "lead": "Cada operación tiene un costo. Mira cuánto suma un año.",
+  "keyPoints": [
+   "Cuenta comisiones, el diferencial y otros costos.",
+   "Muestra los costos anuales en dólares.",
+   "Muestra la ganancia anual necesaria solo para no perder.",
+   "Se guarda solo en este navegador."
+  ],
+  "notice": "Solo educación. No es asesoría financiera, legal, fiscal ni de inversión. Todos los valores son ejemplos que puedes cambiar.",
+  "intro": "El diferencial es la diferencia entre el precio de compra y el de venta. Es un costo en cada ida y vuelta (una compra más una venta).",
+  "sections": [
+   {
+    "h": "Qué cuenta como costo",
+    "b": "Comisiones por operación, el diferencial y otros costos como suscripciones de datos o software. Los impuestos pueden sumar más; mira la página del IRS sobre ganancias de capital."
+   },
+   {
+    "h": "Ganancia de equilibrio",
+    "b": "Lo que tus operaciones deben ganar en un año solo para cubrir costos, antes de cualquier ganancia. Aquí también se muestra como porcentaje del tamaño de la cuenta."
+   },
+   {
+    "h": "Límites",
+    "b": "Los costos reales varían según bróker, inversión y tamaño de la orden. El deslizamiento (recibir un precio peor al esperado) no se incluye salvo que lo sumes al diferencial.",
+    "tab": "risks"
+   }
+  ],
+  "steps": [
+   "Ingresa operaciones por mes.",
+   "Ingresa el monto promedio por operación.",
+   "Agrega la comisión por operación y el diferencial.",
+   "Agrega otros costos mensuales.",
+   "Compara los costos anuales con el tamaño de tu cuenta."
+  ],
+  "faq": [
+   {
+    "q": "¿Los costos por defecto son reales?",
+    "a": "No. Son valores de ejemplo. Revisa la tabla de comisiones de tu bróker."
+   },
+   {
+    "q": "¿Llegar al equilibrio es ganar?",
+    "a": "No. El equilibrio significa solo cubrir costos."
+   }
+  ]
+ },
+ "trstudies": {
+  "title": "Lo que encontraron los estudios sobre el day trading",
+  "desc": "Lo que informan la SEC, FINRA e investigaciones publicadas sobre los resultados de los day traders, citado con fuentes. Solo educación.",
+  "crumb": "Lo que encontraron los estudios",
+  "h1": "Lo que encontraron los estudios",
+  "lead": "Lo que informan reguladores e investigadores, con enlaces.",
+  "keyPoints": [
+   "La SEC califica el day trading como muy riesgoso.",
+   "Un estudio en Brasil encontró que la mayoría de los day traders persistentes perdieron dinero.",
+   "Un estudio en Taiwán analizó la habilidad de los day traders.",
+   "Resultados de un mercado o periodo pueden no aplicar en otro."
+  ],
+  "notice": "Solo educación. Los hallazgos se citan como los presenta cada fuente. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "Quienes venden cursos suelen mostrar ganadores. La investigación mira a todos.",
+  "sections": [
+   {
+    "h": "La SEC",
+    "b": "La SEC escribe que la mayoría de los inversionistas individuales no tienen la riqueza, el tiempo ni el temperamento para ganar dinero y soportar las pérdidas devastadoras que el day trading puede traer."
+   },
+   {
+    "h": "Estudio en Brasil (2019)",
+    "b": "En “Day Trading for a Living?”, los investigadores siguieron a personas que empezaron a hacer day trading de futuros de acciones en Brasil entre 2013 y 2015. El estudio encontró que el 97% de quienes siguieron más de 300 días perdieron dinero. Es el hallazgo de este estudio para ese mercado y periodo."
+   },
+   {
+    "h": "Estudio en Taiwán (2014)",
+    "b": "“The Cross-Section of Speculator Skill: Evidence from Day Trading” estudió a day traders en Taiwán y si algunos mostraban habilidad duradera. Léelo para ver sus métodos y resultados."
+   },
+   {
+    "h": "Límites de los estudios",
+    "b": "Cada estudio cubre un mercado y periodo. Los resultados pasados no predicen los resultados futuros de nadie.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Estos estudios dicen que todos pierden?",
+    "a": "No. Informan resultados de los grupos estudiados. Los citamos como los presentan sus autores."
+   },
+   {
+    "q": "¿Por qué no citar resultados de cursos?",
+    "a": "Los resultados que reporta un vendedor son difíciles de verificar. Usamos reguladores e investigación publicada."
+   }
+  ]
+ },
+ "trmargin": {
+  "title": "Margen y la regla del pattern day trader: qué cambió en 2026",
+  "desc": "Cómo funciona el margen (préstamo del bróker) y cómo FINRA reemplazó las reglas del pattern day trader con nuevos requisitos de margen intradía en 2026. Solo educación.",
+  "crumb": "Margen y reglas",
+  "h1": "Margen y reglas de day trading",
+  "lead": "Dinero prestado y una regla que cambió.",
+  "keyPoints": [
+   "El margen es dinero prestado y puede ampliar pérdidas.",
+   "FINRA adoptó nuevos requisitos de margen intradía.",
+   "Entraron en vigor el 4 de junio de 2026.",
+   "Los brókers pueden hacer la transición hasta el 20 de octubre de 2027; pregúntale al tuyo."
+  ],
+  "notice": "Solo educación. Las reglas cambian; revisa FINRA y tu bróker. No es asesoría financiera, legal, fiscal ni de inversión.",
+  "intro": "El margen permite operar con dinero prestado. Las reglas sobre trading frecuente cambiaron en 2026.",
+  "sections": [
+   {
+    "h": "Cómo funciona el margen",
+    "b": "Pides prestado al bróker usando tu cuenta como respaldo. Si las pérdidas crecen, el bróker puede pedir más dinero o vender tus posiciones."
+   },
+   {
+    "h": "La regla anterior",
+    "b": "Con las reglas anteriores de FINRA, un cliente que hacía cuatro o más day trades en cinco días hábiles podía ser marcado como “pattern day trader” y necesitaba al menos $25,000 en la cuenta de margen."
+   },
+   {
+    "h": "Qué cambió",
+    "b": "FINRA dice que adoptó nuevos requisitos de margen intradía que reemplazan los requisitos anteriores de margen para day trading, incluidos los del pattern day trader. Entraron en vigor el 4 de junio de 2026, con un periodo de transición hasta el 20 de octubre de 2027. Tu bróker podría seguir usando las reglas anteriores durante la transición."
+   },
+   {
+    "h": "Margen intradía",
+    "b": "FINRA explica que el margen intradía se basa en las posiciones durante el día de negociación, no solo al cierre. Si la cuenta queda corta, la firma espera que se cubra pronto.",
+    "tab": "risks"
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿La regla de $25,000 todavía me aplica?",
+    "a": "Depende de tu bróker durante el periodo de transición, que según FINRA llega hasta el 20 de octubre de 2027. Pregunta a tu bróker qué reglas usa."
+   },
+   {
+    "q": "¿El margen es seguro?",
+    "a": "FINRA advierte que el trading intradía frecuente tiene riesgos, sobre todo con margen, incluida la pérdida de parte o toda tu inversión."
+   }
+  ]
+ }
+});
+
 if (typeof module === "object" && module.exports) module.exports = L;
 else { root.CL_I18N = root.CL_I18N || {}; root.CL_I18N.es = L; }
 })(typeof window !== "undefined" ? window : this);

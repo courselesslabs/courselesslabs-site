@@ -5,7 +5,7 @@ var app = document.getElementById("app");
 if (!app) return;
 var KEY = document.body.getAttribute("data-page");
 var mq = window.matchMedia("(max-width: 767px)");
-var TABPAGES = ["sourcing", "llc", "taxdeeds", "dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags", "fincalc", "finbasics", "fintypes", "finopm", "finflags", "sbcalc", "sbbasics", "sbtaxes", "sbvalidate", "sbflags", "ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags", "deal", "brrrr", "wholesaling", "section8"];
+var TABPAGES = ["sourcing", "llc", "taxdeeds", "dscalc", "dsbasics", "dsproducts", "dsmargins", "dsflags", "fincalc", "finbasics", "fintypes", "finopm", "finflags", "sbcalc", "sbbasics", "sbtaxes", "sbvalidate", "sbflags", "ivcalc", "ivbasics", "ivtrade", "ivfees", "ivflags", "trwhat", "trcalc", "trstudies", "trmargin", "deal", "brrrr", "wholesaling", "section8"];
 var ORDER = ["overview", "tool", "steps", "risks", "faq"];
 var LBL = { en: { overview: "Overview", tool: "Tool", steps: "Steps", risks: "Risks", faq: "FAQ", tabs: "Page sections" },
             es: { overview: "Resumen", tool: "Herramienta", steps: "Pasos", risks: "Riesgos", faq: "Preguntas", tabs: "Secciones" } };
@@ -32,7 +32,7 @@ function plan(root) {
           add(s, t);
         });
         n.setAttribute("data-mholder", "");
-      } else if (n.matches("#tracker, [data-ds-calc], [data-ds-score], [data-ds-pitch], [data-fin-calc], [data-fin-lev], [data-fin-pitch], [data-tp-calc], [data-tp-check]")) add(n, "tool");
+      } else if (n.matches("#tracker, [data-ds-calc], [data-ds-score], [data-ds-pitch], [data-fin-calc], [data-fin-lev], [data-fin-pitch], [data-tp-calc], [data-tp-check], [data-tr-calc]")) add(n, "tool");
       else if (n.matches(".flag-cards")) add(n, "risks");
       else if (n.matches("section[aria-labelledby='steps-h']")) add(n, "steps");
       else if (n.matches("#faq, #glossary")) add(n, "faq");
@@ -675,5 +675,41 @@ app.addEventListener("click", function (e) { var r = e.target.closest && e.targe
 var pend = false;
 new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; all(); }, 0); }).observe(app, { childList: true, subtree: true });
 var tmq = window.matchMedia("(max-width: 767px)"); if (tmq.addEventListener) tmq.addEventListener("change", function () { app.querySelectorAll("[data-tp-calc]").forEach(calc); });
+window.addEventListener("load", all); all();
+})();
+
+/* ---------- trading costs calculator ---------- */
+(function () {
+"use strict";
+var app = document.getElementById("app"); if (!app) return;
+function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function money(n, d) { d = d == null ? 2 : d; return (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function vals(box) { var v = {}; box.querySelectorAll("input[name]").forEach(function (el) { v[el.name] = el.value; }); return v; }
+function row(a, b) { return '<div class="r-row"><dt>' + a + "</dt><dd>" + b + "</dd></div>"; }
+function draw(box) {
+  var C = window.CLCalc; if (!C || !C.tradingCosts) return;
+  var x = JSON.parse(box.getAttribute("data-t") || "{}"), d = C.tradingCosts(vals(box)), mob = window.innerWidth < 768;
+  var out = box.querySelector("[data-tr-out]");
+  var html = '<dl class="ds-results"><div class="r-big"><span class="r-label">' + x.yearly + '</span><span class="r-value">' + money(d.yearly) + "</span></div>" +
+    row(x.be, money(d.yearly)) + row(x.bePct, d.breakEvenPct == null ? "—" : d.breakEvenPct.toFixed(1) + "%") + row(x.per, money(d.perTrade)) + row(x.n, d.tradesYear.toLocaleString("en-US")) + "</dl>";
+  if (out.__h !== html) { out.innerHTML = html; out.__h = html; }
+  var rows = [[x.fees, d.feesYear, "#FFB15C"], [x.spread, d.spreadYear, "#FF5A1F"], [x.oth, d.otherYear, "#C98A5A"]];
+  var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat([1]));
+  var W = mob ? 320 : 600, rh = mob ? 58 : 42, L = mob ? 0 : 170, s = '<svg viewBox="0 0 ' + W + " " + (rh * rows.length + 6) + '" role="img" aria-label="' + x.chart + ": " + rows.map(function (r) { return r[0] + " " + money(r[1]); }).join(", ") + '">';
+  rows.forEach(function (r, i) {
+    var y = 4 + i * rh;
+    if (mob) { var wm = r[1] / max * (W - 100); s += '<text x="0" y="' + (y + 20) + '" fill="#F5F3EE" font-size="17">' + r[0] + '</text><rect x="0" y="' + (y + 28) + '" width="' + Math.max(2, wm) + '" height="22" rx="6" fill="' + r[2] + '"/><text x="' + (Math.max(2, wm) + 8) + '" y="' + (y + 45) + '" fill="#F5F3EE" font-size="17" font-weight="700">' + money(r[1], 0) + "</text>"; return; }
+    var w = r[1] / max * (W - L - 100);
+    s += '<text x="' + (L - 10) + '" y="' + (y + 23) + '" text-anchor="end" fill="#F5F3EE" font-size="14">' + r[0] + '</text><rect x="' + L + '" y="' + (y + 6) + '" width="' + Math.max(2, w) + '" height="24" rx="6" fill="' + r[2] + '"/><text x="' + (L + Math.max(2, w) + 8) + '" y="' + (y + 24) + '" fill="#F5F3EE" font-size="14" font-weight="700">' + money(r[1], 0) + "</text>";
+  });
+  var fig = "<figcaption>" + x.chart + "</figcaption>" + s + "</svg>", c = box.querySelector("[data-tr-chart]");
+  if (c.__h !== fig) { c.innerHTML = fig; c.__h = fig; }
+}
+function all() { app.querySelectorAll("[data-tr-calc]").forEach(function (box) { if (!box.__r) { box.__r = true; var v = get("cl-tr-calc"); if (v) box.querySelectorAll("input[name]").forEach(function (el) { if (v[el.name] != null) el.value = v[el.name]; }); } draw(box); }); }
+app.addEventListener("input", function (e) { var box = e.target.closest && e.target.closest("[data-tr-calc]"); if (!box) return; set("cl-tr-calc", vals(box)); draw(box); });
+var pend = false;
+new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; all(); }, 0); }).observe(app, { childList: true, subtree: true });
+var q = window.matchMedia("(max-width: 767px)"); if (q.addEventListener) q.addEventListener("change", all);
 window.addEventListener("load", all); all();
 })();
