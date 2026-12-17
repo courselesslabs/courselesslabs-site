@@ -1810,6 +1810,8 @@ var L = {
   "emailOpt": "(optional)",
   "emailHelp": "Only if you want one email when this pack is available. Leave it blank to just see the details.",
   "send": "Notify me",
+  "buy": "Buy",
+  "buyNote": "One-time purchase. Secure checkout by Whop.",
   "ok": "Thanks. If you left an email, we’ll let you know when it’s available.",
   "okNoEmail": "Noted. Nothing was sent, because no email was entered.",
   "errEmail": "That email doesn’t look right.",

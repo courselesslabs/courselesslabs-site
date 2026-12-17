@@ -523,3 +523,8 @@ a.hub-card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .hero-art{margin:18px 0 6px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0B0B0B;max-width:860px}
 .hero-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center}
 @media (max-width:767px){.hero-art{margin:14px 0 4px;border-radius:14px}.hero-art img{height:200px;aspect-ratio:auto}}
+
+/* whop-checkout: buy buttons on /packs/ */
+.pack-buy{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}
+.pack-buy .pack-buy-btn{width:100%;padding:13px 20px;font-size:.95rem}
+.pack-buy .small{margin:0}

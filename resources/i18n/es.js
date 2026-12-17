@@ -1639,6 +1639,8 @@ var L = {
   "inside": "Qué incluye",
   "notTitle": "Qué no es",
   "notify": "Próximamente — avísame",
+  "buy": "Comprar",
+  "buyNote": "Pago único. Pago seguro con Whop.",
   "emailLabel": "Correo",
   "emailOpt": "(opcional)",
   "emailHelp": "Solo si quieres un correo cuando este paquete esté disponible. Déjalo vacío si solo quieres ver los detalles.",
