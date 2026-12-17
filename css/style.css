@@ -337,3 +337,13 @@ button.rates-chip[aria-pressed="false"] i{border-top-style:dotted}
   .card-body{padding:32px}
   .features li{padding:32px}
 }
+
+/* Homepage clip: silent loop, tap for sound */
+.clip-sec{padding:8px 0 28px}
+.clip{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0B0B0B;border:1px solid var(--line)}
+.clip-video{display:block;width:100%;height:100%;object-fit:cover;background:#0B0B0B}
+.clip-actions{display:flex;justify-content:center;max-width:960px;margin:12px auto 0}
+.clip-sound,.clip-replay{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:10px 20px;border-radius:999px;border:0;background:#FF5A1F;color:#0B0B0B;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.8)}
+.clip-sound:hover,.clip-replay:hover{background:#ff7a45}
+.clip-sound[hidden],.clip-replay[hidden]{display:none}
+.clip-caption{max-width:960px;margin:8px auto 0;font-size:.85rem;color:var(--muted);text-align:center}
