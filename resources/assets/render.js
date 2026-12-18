@@ -1072,7 +1072,7 @@ function upCompare(L) {
 function packCard(key, L) {
   var K = L.packs, c = K && K.cards[key];
   if (!c) return "";
-  var th = c.img ? '<span class="pack-card-th">' + upPic(c.img, L, "", "(max-width: 767px) calc(100vw - 76px), 1000px") + "</span>" : "";
+  var th = c.img ? '<span class="pack-card-th">' + upPic(c.img, L, "", "(min-width: 768px) 340px, 92vw") + "</span>" : "";
   return '<aside class="glass pack-card' + (th ? " has-thumb" : "") + '" aria-label="' + esc(K.cardLink) + '">' + th + '<div><p class="pack-card-t">' + esc(c.t) + '</p><p class="pack-card-p">' + esc(c.p) + '</p><p class="muted small">' + esc(K.cardNote) + '</p></div>' +
     '<a class="btn btn-outline btn-sm" href="/packs/#' + esc(c.tier || "") + '">' + esc(K.cardLink) + ' <span aria-hidden="true">→</span></a></aside>';
 }
